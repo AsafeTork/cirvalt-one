@@ -1,0 +1,13 @@
+{
+  "name": "CIRVALT ONE Android build",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "17" }
+  },
+  "postCreateCommand": "gradle --version",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-gradle", "fwcd.kotlin"]
+    }
+  }
+}

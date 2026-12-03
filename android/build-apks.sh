@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+ANDROID="$ROOT/android"
+if command -v gradle >/dev/null 2>&1; then
+  GRADLE=(gradle)
+elif [[ -x "$ANDROID/gradlew" ]]; then
+  GRADLE=("$ANDROID/gradlew")
+else
+  echo "Gradle não encontrado. Abra este repositório no GitHub Codespaces." >&2
+  exit 1
+fi
+cd "$ANDROID"
+"${GRADLE[@]}" --no-daemon :app:assembleMobileDebug :app:assembleAdminDebug
+mkdir -p "$ROOT/apks"
+cp app/build/outputs/apk/mobile/debug/app-mobile-debug.apk "$ROOT/apks/CIRVALT-ONE-mobile-debug.apk"
+cp app/build/outputs/apk/admin/debug/app-admin-debug.apk "$ROOT/apks/CIRVALT-ONE-admin-debug.apk"
+(cd "$ROOT/apks" && sha256sum CIRVALT-ONE-mobile-debug.apk CIRVALT-ONE-admin-debug.apk | tee SHA256SUMS)
+echo "APK debug copiados para $ROOT/apks/"
