@@ -26,6 +26,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import org.eclipse.paho.client.mqttv3.IMqttActionListener
+import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken
 import org.eclipse.paho.client.mqttv3.IMqttToken
 import org.eclipse.paho.client.mqttv3.MqttAsyncClient
 import org.eclipse.paho.client.mqttv3.MqttCallbackExtended
@@ -277,7 +278,7 @@ class AdminActivity : Activity() {
                 }
             }
 
-            override fun deliveryComplete(token: IMqttToken?) = Unit
+            override fun deliveryComplete(token: IMqttDeliveryToken?) = Unit
         })
         setMqttStatus("Broker: conectando em $host:$port…")
         val options = MqttConnectOptions().apply {
