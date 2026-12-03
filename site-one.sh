@@ -6,7 +6,7 @@ set -euo pipefail
 # stays open. No Cloudflare account or credentials are used.
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-SITE_DIR="$ROOT_DIR/site-one"
+SITE_DIR="$ROOT_DIR"
 PORT="${CIRVALT_ONE_PORT:-8787}"
 
 if ! command -v python3 >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ if ! command -v cloudflared >/dev/null 2>&1; then
   exit 1
 fi
 if [[ ! -f "$SITE_DIR/index.html" ]]; then
-  echo "Erro: site-one/index.html não foi encontrado." >&2
+  echo "Erro: index.html não foi encontrado ao lado do script." >&2
   exit 1
 fi
 
@@ -30,7 +30,7 @@ trap cleanup EXIT INT TERM
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$SITE_DIR" &
 SERVER_PID=$!
-cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" 2>&1 &
+cloudflared tunnel --no-autoupdate --protocol http2 --url "http://127.0.0.1:$PORT" 2>&1 &
 TUNNEL_PID=$!
 
 echo "CIRVALT ONE está iniciando. Aguarde o endereço https://*.trycloudflare.com abaixo."
