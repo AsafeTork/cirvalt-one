@@ -33,6 +33,7 @@ import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.eclipse.paho.client.mqttv3.MqttException
 import org.eclipse.paho.client.mqttv3.MqttMessage
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
+import org.json.JSONObject
 import java.nio.charset.StandardCharsets
 import java.security.KeyStore
 import java.util.UUID
@@ -64,7 +65,20 @@ class AdminActivity : Activity() {
     private var mqttStatus: TextView? = null
     private var notebookStatus: TextView? = null
     private var messageView: TextView? = null
+    private var receivedCountView: TextView? = null
+    private var confirmedCountView: TextView? = null
+    private var collectedMassView: TextView? = null
+    private var massReadingView: TextView? = null
+    private var pollutionView: TextView? = null
+    private var localityView: TextView? = null
     private val recentMessages = mutableListOf<String>()
+    private val confirmedEventIds = mutableSetOf<String>()
+    private var receivedMessages = 0
+    private var confirmedDeposits = 0
+    private var currentMassGrams: Double? = null
+    private var collectedMassGrams = 0.0
+    private var currentPollution = "Não disponível · sensor não conectado"
+    private var currentStationState = "aguardando"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,42 +113,48 @@ class AdminActivity : Activity() {
         }
         val scroll = ScrollView(this)
         val content = column().apply { setPadding(pad, pad, pad, pad) }
-        val approvals = column()
+        val monitor = column()
         val integrations = column()
-        val usersButton = button("Aprovações", true)
+        val monitorButton = button("Monitoramento", true)
         val integrationsButton = button("Conexões", false)
-        nav.addView(usersButton, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = pad / 2 })
+        nav.addView(monitorButton, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = pad / 2 })
         nav.addView(integrationsButton, LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(nav)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
         val notice = card()
-        notice.addView(text("PILOTO · SEM CREDENCIAIS DE PRODUÇÃO", 11f, blue, true))
-        notice.addView(text("O monitor MQTT e o teste do notebook usam os dados informados aqui. Senhas e token ficam cifrados no aparelho; aprovação de contas ainda é demonstração.", 13f, ink))
+        notice.addView(text("SAÚDE DO SISTEMA · DADOS RECEBIDOS", 11f, blue, true))
+        notice.addView(text("Este app monitora conexões e telemetria; não aprova usuários. Só sensores conectados produzem métricas de massa ou poluição.", 13f, ink))
         content.addView(notice)
 
-        approvals.addView(text("Aprovação de usuários", 23f, navy, true))
-        approvals.addView(text("Revise o pedido e confirme a identidade antes de habilitar uma conta.", 14f, muted))
-        val sample = card()
-        sample.addView(text("EXEMPLO ILUSTRATIVO · NÃO É UMA CONTA REAL", 10f, muted, true))
-        sample.addView(text("Conta de demonstração", 17f, navy, true))
-        sample.addView(text("Solicitação simulada · sem nome, documento ou contato pessoal", 13f, muted))
-        val state = text("Aguardando revisão (demonstração)", 12f, blue, true).apply { setPadding(0, pad / 2, 0, pad / 2) }
-        sample.addView(state)
-        val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val approve = button("Aprovar", true)
-        val reject = button("Negar", false)
-        actions.addView(approve, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = pad / 2 })
-        actions.addView(reject, LinearLayout.LayoutParams(0, -2, 1f))
-        sample.addView(actions)
-        approve.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; toast("Aprovação ainda não conectada ao servidor") }
-        reject.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; toast("Recusa ainda não conectada ao servidor") }
-        approvals.addView(sample)
-        approvals.addView(text("A decisão de cadastro não libera a estação. O ONE continua dependendo de sensores e intertravamentos.", 13f, muted))
+        monitor.addView(text("Painel operacional", 23f, navy, true))
+        monitor.addView(text("Saúde do broker, notebook e estação; os números abaixo mudam somente quando mensagens reais chegam.", 14f, muted))
+        val health = card()
+        health.addView(text("ESTAÇÃO / LOCALIDADE", 10f, muted, true))
+        localityView = text("Localidade não configurada · estação aguardando", 16f, navy, true)
+        health.addView(localityView)
+        monitor.addView(health)
+        val metrics = card()
+        metrics.addView(text("MÉTRICAS RECEBIDAS", 10f, muted, true))
+        receivedCountView = metricRow(metrics, "Mensagens MQTT", "0")
+        confirmedCountView = metricRow(metrics, "Depósitos confirmados", "0")
+        collectedMassView = metricRow(metrics, "Massa confirmada coletada", "0 g · sem ACK")
+        massReadingView = metricRow(metrics, "Leitura atual da balança", "Não disponível")
+        pollutionView = metricRow(metrics, "Poluição do ar", "Não disponível · sensor não conectado")
+        metrics.addView(text("Massa é uma leitura instantânea; só ACK explícito de depósito conta como coleta. Sem sensor ambiental, poluição permanece indisponível.", 11f, muted))
+        monitor.addView(metrics)
+        val live = card()
+        live.addView(text("ÚLTIMAS MENSAGENS DA ESTAÇÃO", 10f, muted, true))
+        messageView = text("Sem telemetria recebida.", 12f, ink).apply {
+            setPadding(pad / 2, pad / 2, pad / 2, pad / 2)
+            background = rounded(canvas, 6)
+        }
+        live.addView(messageView)
+        monitor.addView(live)
 
         integrations.addView(text("Conexões do ONE", 23f, navy, true))
-        integrations.addView(text("O ESP32 publica telemetria no broker. Este app e o notebook CORE podem assinar os mesmos tópicos; o notebook é quem deve encaminhar os dados para um serviço de internet.", 14f, muted))
+        integrations.addView(text("Configurações do monitor Admin. O app da câmera mantém seus próprios perfis de sistema, separados desta conexão.", 14f, muted))
 
         val notebook = card()
         notebook.addView(text("Notebook · servidor CORE", 17f, navy, true))
@@ -152,6 +172,7 @@ class AdminActivity : Activity() {
         broker.addView(field("mqttHost", "Host do broker", "broker.local", InputType.TYPE_CLASS_TEXT))
         broker.addView(field("mqttPort", "Porta", "8883 (TLS) ou 1883 (LAN)", InputType.TYPE_CLASS_NUMBER))
         broker.addView(field("stationId", "ID da estação", "one-p01", InputType.TYPE_CLASS_TEXT))
+        broker.addView(field("localityName", "Localidade", "Bragança · ponto de coleta", InputType.TYPE_CLASS_TEXT))
         broker.addView(field("mqttUser", "Usuário", "Credencial por estação", InputType.TYPE_CLASS_TEXT))
         broker.addView(field("mqttPassword", "Senha", "Senha do broker", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, secret = true))
         tlsSwitch = Switch(this).apply {
@@ -167,27 +188,22 @@ class AdminActivity : Activity() {
         broker.addView(mqttStatus)
         broker.addView(button("Conectar ao broker", true).apply { setOnClickListener { connectBroker() } })
         broker.addView(button("Desconectar", false).apply { setOnClickListener { disconnectBroker("Desconectado pelo operador") } })
-        messageView = text("Nenhuma mensagem recebida.", 12f, ink).apply {
-            setPadding(pad / 2, pad / 2, pad / 2, pad / 2)
-            background = rounded(canvas, 6)
-        }
-        broker.addView(messageView)
-        broker.addView(text("O notebook CORE precisa estar configurado para assinar o mesmo broker e encaminhar telemetria. Este APK não aciona servo nem decide rotas.", 12f, muted))
+        broker.addView(text("O notebook CORE deve assinar os mesmos tópicos e encaminhar telemetria ao serviço remoto configurado. Este APK não aciona servo nem decide rotas.", 12f, muted))
         integrations.addView(broker)
 
-        usersButton.setOnClickListener {
-            content.removeAllViews(); content.addView(notice); content.addView(approvals)
-            usersButton.background = rounded(blue, 6); usersButton.setTextColor(white)
+        monitorButton.setOnClickListener {
+            content.removeAllViews(); content.addView(notice); content.addView(monitor)
+            monitorButton.background = rounded(blue, 6); monitorButton.setTextColor(white)
             integrationsButton.background = rounded(white, 6); integrationsButton.setTextColor(navy)
             scroll.scrollTo(0, 0)
         }
         integrationsButton.setOnClickListener {
             content.removeAllViews(); content.addView(notice); content.addView(integrations)
             integrationsButton.background = rounded(blue, 6); integrationsButton.setTextColor(white)
-            usersButton.background = rounded(white, 6); usersButton.setTextColor(navy)
+            monitorButton.background = rounded(white, 6); monitorButton.setTextColor(navy)
             scroll.scrollTo(0, 0)
         }
-        content.addView(approvals)
+        content.addView(monitor)
         scroll.addView(content)
     }
 
@@ -228,9 +244,33 @@ class AdminActivity : Activity() {
             override fun messageArrived(topic: String, message: MqttMessage) {
                 val bytes = message.payload ?: return
                 if (bytes.size > 4096 || !topic.startsWith("cirvalt/v1/$station/")) return
-                val payload = String(bytes, StandardCharsets.UTF_8).replace("\n", " ").take(420)
+                val rawPayload = String(bytes, StandardCharsets.UTF_8)
+                val payload = rawPayload.replace("\n", " ").take(420)
+                val data = try { JSONObject(rawPayload) } catch (_: Exception) { JSONObject() }
+                val kind = topic.substringAfterLast('/')
+                val scale = data.optDouble("scale_g", Double.NaN)
+                val depositedMass = data.optDouble("mass_g", Double.NaN)
+                val pm25 = data.optDouble("pm25_ug_m3", Double.NaN)
+                val depositConfirmed = data.optBoolean("deposit_confirmed", false)
+                val eventId = data.optString("event_id", "")
+                val newDeposit = kind == "ack" && depositConfirmed && eventId.isNotBlank() && synchronized(confirmedEventIds) { confirmedEventIds.add(eventId) }
                 val entry = "${topic.substringAfterLast('/')} · ${System.currentTimeMillis()}\n$payload"
                 handler.post {
+                    receivedMessages++
+                    if (scale.isFinite()) currentMassGrams = scale
+                    if (pm25.isFinite()) currentPollution = "PM2.5 · ${"%.1f".format(pm25)} µg/m³"
+                    currentStationState = if (kind == "availability") data.optString("state", "mensagem recebida") else "online · $kind"
+                    if (newDeposit) {
+                        confirmedDeposits++
+                        if (depositedMass.isFinite() && depositedMass > 0) collectedMassGrams += depositedMass
+                    }
+                    val locality = fields["localityName"]?.text?.toString()?.trim().orEmpty().ifBlank { "Localidade não informada" }
+                    localityView?.text = "$locality · $station · $currentStationState"
+                    receivedCountView?.text = receivedMessages.toString()
+                    confirmedCountView?.text = confirmedDeposits.toString()
+                    collectedMassView?.text = "${"%.0f".format(collectedMassGrams)} g · soma de ACKs explícitos"
+                    massReadingView?.text = currentMassGrams?.let { "${"%.0f".format(it)} g · leitura atual" } ?: "Não disponível · sem scale_g"
+                    pollutionView?.text = currentPollution
                     recentMessages.add(0, entry)
                     while (recentMessages.size > 8) recentMessages.removeAt(recentMessages.lastIndex)
                     messageView?.text = recentMessages.joinToString("\n\n")
@@ -293,6 +333,7 @@ class AdminActivity : Activity() {
             .putString("mqttHost", fields["mqttHost"]?.text?.toString()?.trim())
             .putString("mqttPort", fields["mqttPort"]?.text?.toString()?.trim())
             .putString("stationId", fields["stationId"]?.text?.toString()?.trim())
+            .putString("localityName", fields["localityName"]?.text?.toString()?.trim())
             .putString("mqttUser", fields["mqttUser"]?.text?.toString()?.trim())
             .putBoolean("mqttTls", tlsSwitch?.isChecked == true)
             .apply()
@@ -389,6 +430,19 @@ class AdminActivity : Activity() {
 
     private fun rounded(color: Int, radius: Int) = GradientDrawable().apply {
         setColor(color); cornerRadius = (resources.displayMetrics.density * radius).toFloat()
+    }
+
+    private fun metricRow(parent: LinearLayout, label: String, initial: String): TextView {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, pad / 3, 0, pad / 3)
+        }
+        row.addView(text(label, 13f, muted), LinearLayout.LayoutParams(0, -2, 1f))
+        val value = text(initial, 14f, navy, true).apply { gravity = Gravity.END }
+        row.addView(value)
+        parent.addView(row)
+        return value
     }
 
     private fun field(key: String, label: String, hint: String, input: Int, secret: Boolean = false) = column().apply {

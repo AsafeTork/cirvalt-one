@@ -22,7 +22,7 @@ O cadastro e a validação do código ONE ainda são uma prévia sem backend; n�
 
 Os APKs de demonstração ficam nos [Releases](https://github.com/AsafeTork/cirvalt-one/releases). O script remoto `./android/build-apks.sh` compila as variantes ONE em Codespaces. O workflow GitHub Actions permanece configurado para automatizar builds quando a conta permitir execuções.
 
-São APKs debug, não assinados para distribuição Play Store. O Admin não recebe permissão de câmera; agora pode assinar tópicos MQTT e testar o endpoint local do CORE. Aprovação de usuários segue demonstrativa; o encaminhamento do notebook à internet ainda exige configurar o endpoint remoto.
+São APKs debug, não assinados para distribuição Play Store. O Admin não recebe permissão de câmera; agora pode assinar tópicos MQTT e testar o endpoint local do CORE. O painel Admin é de monitoramento operacional, sem aprovação manual de usuários; o encaminhamento do notebook à internet ainda exige configurar o endpoint remoto.
 
 ## Limites
 

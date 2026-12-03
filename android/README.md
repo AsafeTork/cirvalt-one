@@ -17,4 +17,4 @@ O script compila ambos os APKs debug e copia os artefatos para `apks/`. Não sã
 
 ## Limitações importantes
 
-O Admin assina `cirvalt/v1/{station}/#` (QoS 1), limita mensagens a 4 KiB e não publica comandos. Credenciais e token são cifrados com chave do Android Keystore; endereço/ID ficam em preferências locais. TLS é o padrão; `tcp://` só deve ser usado na LAN controlada. O notebook CORE precisa assinar o mesmo broker; o envio de telemetria do notebook à internet ainda não está ligado. Aprovação de usuário continua demonstrativa. O app mobile ONE mantém `unknown` sem modelo ONNX. Nenhum APK envia comando de servo.
+O Admin assina `cirvalt/v1/{station}/#` (QoS 1), limita mensagens a 4 KiB e não publica comandos. Credenciais e token são cifrados com chave do Android Keystore; endereço/ID ficam em preferências locais. TLS é o padrão; `tcp://` só deve ser usado na LAN controlada. O notebook CORE precisa assinar o mesmo broker; o envio de telemetria do notebook à internet ainda não está ligado. O Admin é voltado a monitoramento operacional, sem aprovação manual de usuários. O app mobile ONE mantém `unknown` sem modelo ONNX. Nenhum APK envia comando de servo.
