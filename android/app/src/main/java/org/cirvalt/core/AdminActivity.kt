@@ -5,7 +5,12 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
 import android.text.InputType
+import android.util.Base64
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -15,8 +20,29 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import org.eclipse.paho.client.mqttv3.IMqttActionListener
+import org.eclipse.paho.client.mqttv3.IMqttToken
+import org.eclipse.paho.client.mqttv3.MqttAsyncClient
+import org.eclipse.paho.client.mqttv3.MqttCallbackExtended
+import org.eclipse.paho.client.mqttv3.MqttConnectOptions
+import org.eclipse.paho.client.mqttv3.MqttException
+import org.eclipse.paho.client.mqttv3.MqttMessage
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
+import java.nio.charset.StandardCharsets
+import java.security.KeyStore
+import java.util.UUID
+import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
 
-/** Local UI prototype only. Approval and connection actions are deliberately not wired to a backend. */
+/** Admin preview with an active MQTT monitor and a connectivity check for the local CORE server. */
 class AdminActivity : Activity() {
     private val navy = Color.rgb(16, 39, 70)
     private val blue = Color.rgb(35, 89, 181)
@@ -26,6 +52,19 @@ class AdminActivity : Activity() {
     private val canvas = Color.rgb(245, 247, 250)
     private val white = Color.WHITE
     private val pad get() = (resources.displayMetrics.density * 16).toInt()
+    private val prefs by lazy { getSharedPreferences("cirvalt_admin_config", MODE_PRIVATE) }
+    private val fields = mutableMapOf<String, EditText>()
+    private val handler = Handler(Looper.getMainLooper())
+    private val http by lazy {
+        OkHttpClient.Builder().connectTimeout(6, TimeUnit.SECONDS)
+            .readTimeout(6, TimeUnit.SECONDS).build()
+    }
+    private var mqttClient: MqttAsyncClient? = null
+    private var tlsSwitch: Switch? = null
+    private var mqttStatus: TextView? = null
+    private var notebookStatus: TextView? = null
+    private var messageView: TextView? = null
+    private val recentMessages = mutableListOf<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +86,7 @@ class AdminActivity : Activity() {
             addView(text("ADMINISTRAÇÃO · P01", 10f, Color.rgb(199, 213, 229), true))
         }
         header.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
-        header.addView(text("DEMO", 11f, white, true).apply {
+        header.addView(text("PREVIEW", 10f, white, true).apply {
             setPadding(pad / 2, pad / 3, pad / 2, pad / 3)
             background = rounded(blue, 6)
         })
@@ -71,8 +110,8 @@ class AdminActivity : Activity() {
         setContentView(root)
 
         val notice = card()
-        notice.addView(text("PRÉVIA DE INTERFACE · SEM BACKEND", 11f, blue, true))
-        notice.addView(text("Não há cadastros reais nem conexão com notebook ou broker neste APK. Os botões abaixo só demonstram o fluxo no próprio aparelho.", 13f, ink))
+        notice.addView(text("PILOTO · SEM CREDENCIAIS DE PRODUÇÃO", 11f, blue, true))
+        notice.addView(text("O monitor MQTT e o teste do notebook usam os dados informados aqui. Senhas e token ficam cifrados no aparelho; aprovação de contas ainda é demonstração.", 13f, ink))
         content.addView(notice)
 
         approvals.addView(text("Aprovação de usuários", 23f, navy, true))
@@ -89,35 +128,51 @@ class AdminActivity : Activity() {
         actions.addView(approve, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = pad / 2 })
         actions.addView(reject, LinearLayout.LayoutParams(0, -2, 1f))
         sample.addView(actions)
-        approve.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; Toast.makeText(this, "Demonstração: aprovação não enviada", Toast.LENGTH_SHORT).show() }
-        reject.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; Toast.makeText(this, "Demonstração: recusa não enviada", Toast.LENGTH_SHORT).show() }
+        approve.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; toast("Aprovação ainda não conectada ao servidor") }
+        reject.setOnClickListener { state.text = "Ação simulada · nenhuma conta foi alterada"; toast("Recusa ainda não conectada ao servidor") }
         approvals.addView(sample)
-        approvals.addView(text("Na integração real, aprovação deve passar pelo servidor e manter trilha de auditoria. Não liberar estação só por cadastro aprovado.", 13f, muted))
+        approvals.addView(text("A decisão de cadastro não libera a estação. O ONE continua dependendo de sensores e intertravamentos.", 13f, muted))
 
         integrations.addView(text("Conexões do ONE", 23f, navy, true))
-        integrations.addView(text("Campos de referência. Este APK não testa nem grava conexões.", 14f, muted))
+        integrations.addView(text("O ESP32 publica telemetria no broker. Este app e o notebook CORE podem assinar os mesmos tópicos; o notebook é quem deve encaminhar os dados para um serviço de internet.", 14f, muted))
 
         val notebook = card()
-        notebook.addView(text("Notebook · CORE", 17f, navy, true))
-        notebook.addView(text("A IA e a política permanecem no notebook. Token não deve ir para logs nem ser compartilhado.", 13f, muted))
-        notebook.addView(field("Endereço local", "http://IP_DO_NOTEBOOK", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI))
-        notebook.addView(field("Porta da API", "8765", InputType.TYPE_CLASS_NUMBER))
-        notebook.addView(field("Token local", "Informado fora do demo", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD))
-        notebook.addView(button("Testar notebook · demo", true).apply { setOnClickListener { toastNoConnection() } })
+        notebook.addView(text("Notebook · servidor CORE", 17f, navy, true))
+        notebook.addView(text("O teste verifica /api/state com o token local. O endereço deve ser acessível pela rede atual; use HTTPS fora da LAN.", 13f, muted))
+        notebook.addView(field("notebookUrl", "URL base do notebook", "http://192.168.1.10:8765", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI))
+        notebook.addView(field("notebookToken", "Token local", "Token configurado no servidor", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, secret = true))
+        notebookStatus = text("Notebook: não testado", 12f, muted, true)
+        notebook.addView(notebookStatus)
+        notebook.addView(button("Testar notebook", true).apply { setOnClickListener { testNotebook() } })
         integrations.addView(notebook)
 
         val broker = card()
         broker.addView(text("ESP32 · broker MQTT", 17f, navy, true))
-        broker.addView(text("O ESP32 informa estado e telemetria; a imagem da câmera não trafega por MQTT.", 13f, muted))
-        broker.addView(field("Broker", "broker.local", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI))
-        broker.addView(field("Porta", "1883 (mqtt) · 8883 (mqtts)", InputType.TYPE_CLASS_NUMBER))
-        broker.addView(field("ID da estação", "one-p01", InputType.TYPE_CLASS_TEXT))
-        broker.addView(field("Usuário", "Credencial por estação", InputType.TYPE_CLASS_TEXT))
-        broker.addView(field("Senha", "Não incluída no APK", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD))
-        broker.addView(Switch(this).apply { text = "TLS / MQTT seguro (quando configurado)"; setTextColor(ink); isChecked = false })
-        broker.addView(text("Tópicos: cirvalt/v1/{station}/availability · telemetry · presence · event · ack", 12f, muted))
-        broker.addView(text("Disponibilidade retida/QoS 1 · telemetria QoS 0 · eventos e ACK QoS 1", 12f, muted))
-        broker.addView(button("Testar broker · demo", true).apply { setOnClickListener { toastNoConnection() } })
+        broker.addView(text("A conexão é somente de leitura neste APK: availability, telemetry, presence, event e ack. Imagens não passam por MQTT.", 13f, muted))
+        broker.addView(field("mqttHost", "Host do broker", "broker.local", InputType.TYPE_CLASS_TEXT))
+        broker.addView(field("mqttPort", "Porta", "8883 (TLS) ou 1883 (LAN)", InputType.TYPE_CLASS_NUMBER))
+        broker.addView(field("stationId", "ID da estação", "one-p01", InputType.TYPE_CLASS_TEXT))
+        broker.addView(field("mqttUser", "Usuário", "Credencial por estação", InputType.TYPE_CLASS_TEXT))
+        broker.addView(field("mqttPassword", "Senha", "Senha do broker", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, secret = true))
+        tlsSwitch = Switch(this).apply {
+            text = "TLS / MQTTS (recomendado)"
+            setTextColor(ink)
+            isChecked = prefs.getBoolean("mqttTls", true)
+            setPadding(0, pad / 3, 0, pad / 3)
+            setOnCheckedChangeListener { _, enabled -> prefs.edit().putBoolean("mqttTls", enabled).apply() }
+        }
+        broker.addView(tlsSwitch)
+        broker.addView(text("Inscrição: cirvalt/v1/{station}/# · QoS 1 · mensagens limitadas a 4 KiB · sem publicação de comandos.", 12f, muted))
+        mqttStatus = text("Broker: desconectado", 12f, muted, true).apply { setPadding(0, pad / 2, 0, pad / 4) }
+        broker.addView(mqttStatus)
+        broker.addView(button("Conectar ao broker", true).apply { setOnClickListener { connectBroker() } })
+        broker.addView(button("Desconectar", false).apply { setOnClickListener { disconnectBroker("Desconectado pelo operador") } })
+        messageView = text("Nenhuma mensagem recebida.", 12f, ink).apply {
+            setPadding(pad / 2, pad / 2, pad / 2, pad / 2)
+            background = rounded(canvas, 6)
+        }
+        broker.addView(messageView)
+        broker.addView(text("O notebook CORE precisa estar configurado para assinar o mesmo broker e encaminhar telemetria. Este APK não aciona servo nem decide rotas.", 12f, muted))
         integrations.addView(broker)
 
         usersButton.setOnClickListener {
@@ -136,7 +191,176 @@ class AdminActivity : Activity() {
         scroll.addView(content)
     }
 
-    private fun toastNoConnection() = Toast.makeText(this, "Prévia: nenhum serviço foi contatado", Toast.LENGTH_SHORT).show()
+    private fun connectBroker() {
+        val host = fields["mqttHost"]?.text?.toString()?.trim()?.removePrefix("mqtts://")?.removePrefix("mqtt://").orEmpty()
+        val port = fields["mqttPort"]?.text?.toString()?.trim()?.toIntOrNull()
+        val station = fields["stationId"]?.text?.toString()?.trim().orEmpty()
+        if (host.isBlank() || host.any { it.isWhitespace() } || port !in 1..65535 || !station.matches(Regex("[A-Za-z0-9_-]{1,32}"))) {
+            toast("Confira host, porta e ID da estação")
+            return
+        }
+        saveConfiguration()
+        disconnectBroker("Reconectando…", showToast = false)
+        val tls = tlsSwitch?.isChecked == true
+        val uri = "${if (tls) "ssl" else "tcp"}://$host:$port"
+        val client = try {
+            MqttAsyncClient(uri, "onea-${UUID.randomUUID().toString().take(8)}", MemoryPersistence())
+        } catch (e: Exception) {
+            setMqttStatus("Broker: configuração inválida")
+            toast("Não foi possível criar o cliente MQTT")
+            return
+        }
+        mqttClient = client
+        client.setCallback(object : MqttCallbackExtended {
+            override fun connectComplete(reconnect: Boolean, serverURI: String) {
+                setMqttStatus("Broker: conectado${if (reconnect) " novamente" else ""} · $serverURI")
+                try {
+                    client.subscribe("cirvalt/v1/$station/#", 1)
+                } catch (e: MqttException) {
+                    setMqttStatus("Broker conectado; falha ao assinar tópicos")
+                }
+            }
+
+            override fun connectionLost(cause: Throwable?) {
+                setMqttStatus("Broker: conexão perdida · reconectando")
+            }
+
+            override fun messageArrived(topic: String, message: MqttMessage) {
+                val bytes = message.payload ?: return
+                if (bytes.size > 4096 || !topic.startsWith("cirvalt/v1/$station/")) return
+                val payload = String(bytes, StandardCharsets.UTF_8).replace("\n", " ").take(420)
+                val entry = "${topic.substringAfterLast('/')} · ${System.currentTimeMillis()}\n$payload"
+                handler.post {
+                    recentMessages.add(0, entry)
+                    while (recentMessages.size > 8) recentMessages.removeAt(recentMessages.lastIndex)
+                    messageView?.text = recentMessages.joinToString("\n\n")
+                }
+            }
+
+            override fun deliveryComplete(token: IMqttToken?) = Unit
+        })
+        setMqttStatus("Broker: conectando em $host:$port…")
+        val options = MqttConnectOptions().apply {
+            isAutomaticReconnect = true
+            isCleanSession = true
+            connectionTimeout = 10
+            keepAliveInterval = 30
+            fields["mqttUser"]?.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { userName = it }
+            secret("mqttPassword").takeIf { it.isNotEmpty() }?.let { password = it.toCharArray() }
+        }
+        client.connect(options, null, object : IMqttActionListener {
+            override fun onSuccess(asyncActionToken: IMqttToken?) {
+                setMqttStatus("Broker conectado · assinando tópicos da estação $station")
+            }
+
+            override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
+                setMqttStatus("Broker: falha na conexão · confira host, porta, TLS e credenciais")
+                try { client.close() } catch (_: Exception) { }
+                toast("Falha ao conectar ao broker MQTT")
+            }
+        })
+    }
+
+    private fun testNotebook() {
+        saveConfiguration()
+        val base = fields["notebookUrl"]?.text?.toString()?.trim()?.trimEnd('/').orEmpty()
+        val token = secret("notebookToken")
+        if (!(base.startsWith("http://") || base.startsWith("https://")) || token.length < 24) {
+            notebookStatus?.text = "Notebook: informe URL e token válido (mín. 24 caracteres)"
+            return
+        }
+        notebookStatus?.text = "Notebook: testando…"
+        val request = Request.Builder().url("$base/api/state")
+            .header("Authorization", "Bearer $token").get().build()
+        http.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: java.io.IOException) {
+                handler.post { notebookStatus?.text = "Notebook: indisponível nesta rede" }
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val ok = response.isSuccessful
+                response.close()
+                handler.post {
+                    notebookStatus?.text = if (ok) "Notebook: API autenticada e acessível" else "Notebook: HTTP ${response.code} · confira token e servidor"
+                }
+            }
+        })
+    }
+
+    private fun saveConfiguration() {
+        prefs.edit()
+            .putString("notebookUrl", fields["notebookUrl"]?.text?.toString()?.trim())
+            .putString("mqttHost", fields["mqttHost"]?.text?.toString()?.trim())
+            .putString("mqttPort", fields["mqttPort"]?.text?.toString()?.trim())
+            .putString("stationId", fields["stationId"]?.text?.toString()?.trim())
+            .putString("mqttUser", fields["mqttUser"]?.text?.toString()?.trim())
+            .putBoolean("mqttTls", tlsSwitch?.isChecked == true)
+            .apply()
+        storeSecret("notebookToken", fields["notebookToken"]?.text?.toString().orEmpty())
+        storeSecret("mqttPassword", fields["mqttPassword"]?.text?.toString().orEmpty())
+    }
+
+    private fun disconnectBroker(message: String, showToast: Boolean = true) {
+        val client = mqttClient
+        mqttClient = null
+        if (client != null) {
+            try {
+                if (client.isConnected) client.disconnect()
+                client.close()
+            } catch (_: Exception) { }
+        }
+        setMqttStatus(message)
+        if (showToast) toast(message)
+    }
+
+    private fun setMqttStatus(value: String) = handler.post { mqttStatus?.text = value }
+
+    private fun toast(value: String) = handler.post { Toast.makeText(this, value, Toast.LENGTH_SHORT).show() }
+
+    private fun secret(name: String): String {
+        val encrypted = prefs.getString("secret_$name", null) ?: return ""
+        return try {
+            val bytes = Base64.decode(encrypted, Base64.NO_WRAP)
+            if (bytes.size <= 12) return ""
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, keystoreKey(), GCMParameterSpec(128, bytes.copyOfRange(0, 12)))
+            String(cipher.doFinal(bytes.copyOfRange(12, bytes.size)), StandardCharsets.UTF_8)
+        } catch (_: Exception) { "" }
+    }
+
+    private fun storeSecret(name: String, value: String) {
+        if (value.isEmpty()) {
+            prefs.edit().remove("secret_$name").apply()
+            return
+        }
+        try {
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, keystoreKey())
+            val encrypted = cipher.iv + cipher.doFinal(value.toByteArray(StandardCharsets.UTF_8))
+            prefs.edit().putString("secret_$name", Base64.encodeToString(encrypted, Base64.NO_WRAP)).apply()
+        } catch (_: Exception) {
+            toast("Não foi possível proteger a credencial neste aparelho")
+        }
+    }
+
+    private fun keystoreKey(): SecretKey {
+        val alias = "cirvalt-one-admin-config"
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getKey(alias, null) as? SecretKey)?.let { return it }
+        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        generator.init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+            .setRandomizedEncryptionRequired(true)
+            .build())
+        return generator.generateKey()
+    }
+
+    override fun onDestroy() {
+        disconnectBroker("Desconectado ao fechar o app", showToast = false)
+        http.dispatcher.cancelAll()
+        super.onDestroy()
+    }
 
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
@@ -167,9 +391,9 @@ class AdminActivity : Activity() {
         setColor(color); cornerRadius = (resources.displayMetrics.density * radius).toFloat()
     }
 
-    private fun field(label: String, hint: String, input: Int) = column().apply {
+    private fun field(key: String, label: String, hint: String, input: Int, secret: Boolean = false) = column().apply {
         addView(text(label, 12f, muted, true))
-        addView(EditText(this@AdminActivity).apply {
+        val editor = EditText(this@AdminActivity).apply {
             this.hint = hint
             inputType = input
             textSize = 14f
@@ -181,7 +405,11 @@ class AdminActivity : Activity() {
                 setColor(canvas); cornerRadius = (resources.displayMetrics.density * 6).toFloat()
                 setStroke((resources.displayMetrics.density).toInt().coerceAtLeast(1), line)
             }
-        }, LinearLayout.LayoutParams(-1, (resources.displayMetrics.density * 48).toInt()).apply { bottomMargin = pad / 2 })
+            val saved = if (secret) this@AdminActivity.secret(key) else prefs.getString(key, null).orEmpty()
+            if (saved.isNotEmpty()) setText(saved)
+        }
+        fields[key] = editor
+        addView(editor, LinearLayout.LayoutParams(-1, (resources.displayMetrics.density * 48).toInt()).apply { bottomMargin = pad / 2 })
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 }
     }
 }

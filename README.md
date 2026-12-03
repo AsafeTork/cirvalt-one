@@ -4,7 +4,7 @@ Microsite e apps de demonstração do produto ONE / P01, separados do restante d
 
 ## Conteúdo
 
-- `index.html`: apresentação institucional, prévia navegável do app mobile e console administrativo.
+- `index.html`: site público, fluxo visual de cadastro/código ONE, prévias do app/Admin e visualizador.
 - `admin/index.html`: protótipo responsivo de aprovações e configurações notebook/MQTT.
 - `visualizador/index.html`: visualizador R44 integrado ao sistema de marca CIRVALT.
 - `android/`: aplicativo de câmera e variante do console Admin para Android.
@@ -12,16 +12,18 @@ Microsite e apps de demonstração do produto ONE / P01, separados do restante d
 - `assets/brand/ifpa-campus-braganca-horizontal.svg`: logo vetorial oficial, sem alterações; uso não significa endosso institucional.
 - `site-one.sh`: túnel Quick Tunnel temporário para demonstrações locais; não é hospedagem permanente.
 
-## Abrir o site
+## Site oficial
 
-Prévia pública atual: https://raw.githack.com/AsafeTork/cirvalt-one/main/index.html
+Publicado no Cloudflare Pages: https://cirvalt-one.pages.dev
+
+O cadastro e a validação do código ONE ainda são uma prévia sem backend; não inserir dados reais. O visualizador P01 abre publicamente sem conta.
 
 ## APKs
 
-O workflow GitHub Actions compila `mobileDebug` e `adminDebug` em runner hospedado e envia `apks/CIRVALT-ONE-mobile-debug.apk`, `apks/CIRVALT-ONE-admin-debug.apk` e `apks/SHA256SUMS` de volta a este repositório. Ele roda quando o app/workflow muda e também pode ser acionado manualmente em Actions → Build CIRVALT ONE APKs → Run workflow. O mesmo script pode ser executado em Codespaces com `./android/build-apks.sh`; o Codespaces da conta está sem cota mensal no momento, então Actions é o caminho remoto usado para esta compilação.
+Os APKs de demonstração ficam nos [Releases](https://github.com/AsafeTork/cirvalt-one/releases). O script remoto `./android/build-apks.sh` compila as variantes ONE em Codespaces. O workflow GitHub Actions permanece configurado para automatizar builds quando a conta permitir execuções.
 
-Os APKs são debug, não têm assinatura de distribuição. A variante Admin não recebe permissão de câmera nem internet; aprovação e formulários só demonstram a interface no aparelho.
+São APKs debug, não assinados para distribuição Play Store. O Admin não recebe permissão de câmera; agora pode assinar tópicos MQTT e testar o endpoint local do CORE. Aprovação de usuários segue demonstrativa; o encaminhamento do notebook à internet ainda exige configurar o endpoint remoto.
 
 ## Limites
 
-Projeto de IoT escolar da Turma de Informática 2025, IFPA Campus Bragança. Não é endossado pelo IFPA. A câmera, o modelo ONNX, usuários, autenticação, notebook, broker e ESP32 não estão integrados neste microsite. Não contém dados pessoais ou segredos. O app mobile conserva `unknown` sem um modelo validado; os dados cenográficos da tela Admin não são cadastros reais. Nenhuma UI ativa servo ou concede recompensa.
+Projeto de IoT escolar da Turma de Informática 2025, IFPA Campus Bragança. Não é endossado pelo IFPA. O site não processa cadastros nem armazena dados. O app mobile ONE mantém `unknown` sem modelo integrado; a demonstração móvel CIRVALT CORE é distribuída separadamente. Nenhuma UI ativa servo ou concede recompensa.
