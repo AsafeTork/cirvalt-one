@@ -16,7 +16,7 @@ Microsite e apps de demonstração do produto ONE / P01, separados do restante d
 
 Publicado no Cloudflare Pages: https://cirvalt-one.pages.dev
 
-O workflow `.github/workflows/deploy-cloudflare-pages.yml` publica automaticamente as alterações do site enviadas para `main` (arquivos `index.html`, `admin/`, `visualizador/` e `assets/`). O deploy envia somente esses arquivos estáticos — não inclui código Android, APKs ou evidências. No GitHub, configure os secrets `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN` do projeto `cirvalt-one` (permissão Cloudflare Pages: Edit) para habilitar a publicação.
+O Cloudflare Pages está conectado ao repositório GitHub `AsafeTork/cirvalt-one`, branch `main`, com deploys automáticos habilitados. O build cria `dist/` copiando apenas `index.html`, `admin/`, `visualizador/` e `assets/`; código Android, APKs e evidências não são publicados. Não são necessários tokens de deploy no repositório.
 
 O cadastro e a validação do código ONE ainda são uma prévia sem backend; não inserir dados reais. O visualizador P01 abre publicamente sem conta.
 
