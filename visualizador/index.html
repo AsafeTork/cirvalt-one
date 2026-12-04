@@ -795,4 +795,59 @@ const iso=syncIsolation;syncIsolation=function(){iso();id('pieceIsolate').textCo
 const paint=paintBuild;paintBuild=function(...args){paint(...args);instr.open=true;id('sequenceCount').setAttribute('aria-live','polite')};
 id('cv').setAttribute('aria-label','Modelo 3D: mouse gira, setas movem, roda ou pinça amplia.');document.title='CIRVALT ONE · P01 / R47';requestDraw();
 })();
+</script><style>
+#r47PieceIdentity{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #dce3ea;background:#f5f7fa;min-width:0}
+#r47PieceIdentity .identityText{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;flex:1;min-width:0}
+#r47PieceId{font-size:13px;color:#102746;font-weight:800;overflow-wrap:anywhere}
+#r47PieceName{font-size:12px;color:#40566e;overflow-wrap:anywhere}
+#r47CopyId{flex:none;min-height:34px;white-space:nowrap;padding:5px 8px}
+@media(max-width:820px){#r47PieceIdentity{padding:5px 8px;gap:5px}#r47CopyId{min-height:40px}#r47PieceName{font-size:11px}}
+</style><script>
+(function(){
+'use strict';
+const panel=document.querySelector('aside.panel');
+const bar=document.createElement('div');bar.id='r47PieceIdentity';
+const info=document.createElement('div');info.className='identityText';info.setAttribute('aria-live','polite');info.setAttribute('aria-atomic','true');
+const code=document.createElement('strong');code.id='r47PieceId';
+const name=document.createElement('span');name.id='r47PieceName';
+const copy=document.createElement('button');copy.id='r47CopyId';copy.type='button';copy.textContent='Copiar ID';
+info.append(code,name);bar.append(info,copy);panel.prepend(bar);
+let shown=null,copyGeneration=0;
+function updateIdentity(){
+ const p=parts.find(q=>q.id===selected);
+ const value=p?.id||'';
+ if(shown===value)return;
+ shown=value;copyGeneration++;
+ code.textContent='ID da peça: '+(value||'Nenhuma selecionada');
+ name.textContent=p?.name||'';
+ copy.disabled=!value;copy.textContent='Copiar ID';
+}
+copy.addEventListener('click',async()=>{
+ const p=parts.find(q=>q.id===selected);if(!p)return;
+ const value=p.id,g=++copyGeneration;
+ try{
+  if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);
+  else throw Error('Clipboard indisponível');
+ }catch{
+  const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.cssText='position:fixed;left:0;top:0;opacity:0;';document.body.append(field);field.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}finally{field.remove()}
+  if(!ok){if(g===copyGeneration)copy.textContent='Falha ao copiar';return}
+ }
+ if(g===copyGeneration&&shown===value)copy.textContent='Copiado';
+});
+const selectOriginal=selectPart;
+selectPart=function(id){
+ const p=parts.find(q=>q.id===id);if(!p)return;
+ selectOriginal(id);
+ if(selected!==p.id){
+  selected=p.id;
+  if(buildActive)pieceDetail(p);
+  if(isolateLock){isolated=p.bundle||p.id;syncIsolation()}
+ }
+ updateIdentity();requestDraw();
+};
+const drawOriginal=draw;
+draw=function(...args){const result=drawOriginal(...args);updateIdentity();return result};
+updateIdentity();requestDraw();
+})();
 </script></body></html>
