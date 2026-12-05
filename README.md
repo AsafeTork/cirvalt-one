@@ -24,7 +24,7 @@ As antigas páginas estáticas de demonstração, o painel web de LEDs e o site 
 
 O app da câmera ainda precisa ser revisto antes de integrar a nova API. O classificador está em desenvolvimento experimental no repositório separado `CIRVALT_CORE`; não se afirma que rode no telefone nem que esteja pronto para decidir depósitos. API/plataforma, CORE, Admin, firmware e estação física ainda precisam ser integrados segundo os contratos documentados. O modelo 3D é a referência testada do que se pretende alcançar; não é certificação de fabricação nem substitui ensaios físicos.
 
-O endereço antigo `https://cirvalt-one.pages.dev` e a página corporativa `https://asafetork.github.io/cirvalt-site/p01/` foram identificados para retirada. A conta Cloudflare do proprietário está bloqueada por cobrança e o Pages corporativo é publicado por um repositório espelho; a retirada precisa ser confirmada após publicar as alterações nesses destinos. Não há cadastro, ranking ou coleta reais disponíveis hoje.
+`https://asafetork.github.io/cirvalt-site/p01/` já responde HTTP 404 após a retirada da página no espelho público. `https://cirvalt-one.pages.dev` ainda responde HTTP 200 e serve a publicação antiga; a conta Cloudflare do proprietário está bloqueada por cobrança, então não foi possível desligar o projeto nem publicar o 404. Não há cadastro, ranking ou coleta reais disponíveis hoje.
 
 ## Execução local
 

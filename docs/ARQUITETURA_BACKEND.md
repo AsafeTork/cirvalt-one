@@ -75,4 +75,4 @@ O identificador único será escolhido com minimização de dados: e-mail pode s
 
 ## Limites da implementação presente
 
-O receptor experimental que estava dentro deste repositório foi retirado do caminho ativo; o código fica ignorado localmente em `backend/archive/`. O repositório separado `CIRVALT_CORE` mantém seu serviço local de transporte/revisão e o classificador experimental. A nova plataforma ainda não tem endpoints, integração com esse serviço, instância PostgreSQL, hospedagem ou credenciais. O notebook está acessível pelo terminal local do Canivete; SSH remoto não é necessário neste ambiente.
+O receptor experimental que estava dentro deste repositório foi retirado do caminho ativo; o código fica ignorado localmente em `backend/archive/`. O repositório separado `CIRVALT_CORE` mantém seu serviço local de transporte/revisão e o classificador experimental. A nova plataforma ainda não tem endpoints, integração com esse serviço, instância PostgreSQL, hospedagem ou credenciais. O notebook P01 correto ainda não foi identificado nem conectado; não usar o terminal local de desenvolvimento como se fosse esse notebook.
