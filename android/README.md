@@ -1,20 +1,20 @@
-# Apps Android CIRVALT ONE
+# Apps Android CIRVALT ONE P01
 
-O mesmo projeto Gradle entrega dois APKs de demonstração, com flavors separados:
+O projeto Gradle contém duas variantes de demonstração:
 
-- `mobileDebug`: preview CameraX, captura local e transmissão WebSocket para notebook configurado pela pessoa usuária. Pacote `org.cirvalt.one.mobile`.
-- `adminDebug`: tela de aprovação demonstrativa, conexão MQTT de leitura e teste autenticado de `/api/state` do notebook. Pacote `org.cirvalt.one.admin`; remove permissão de câmera e mantém internet para as integrações.
+- `mobileDebug`: app de câmera com captura/preview e transmissão de quadros ao endereço local configurado. A integração com o backend reconstruído será revista depois; este app ainda não deve ser tratado como cliente operacional completo.
+- `adminDebug`: app separado para monitoramento e configuração experimental de conexões locais.
 
-## Compilar no GitHub Codespaces
+Os APKs são builds `debug`; não estão assinados para distribuição na Play Store. Compile por `./android/build-apks.sh` em ambiente de desenvolvimento com Android SDK configurado.
 
-Abra o repositório `AsafeTork/cirvalt-one` em um Codespace e rode:
+O script de build também pode ser executado em um Codespace do repositório. A execução não conecta o notebook nem a placa física.
 
-```sh
-./android/build-apks.sh
-```
+## Limites confirmados
 
-O script compila ambos os APKs debug e copia os artefatos para `apks/`. Não são assinados para distribuição Play Store. O artefato deve ser revisado antes de instalar.
+- Não existe fluxo implementado de criação de conta, ranking, pontos ou código de acesso no app atual.
+- Não afirmar que a inferência roda no telefone. O modelo de classificação está sendo desenvolvido separadamente e a integração será avaliada depois.
+- A variante Admin atual é uma base técnica, não cobre ainda todo o gerenciamento de usuários/dados/ranking nem o fluxo completo de status descrito em [`../docs/P01_ESPECIFICACAO.md`](../docs/P01_ESPECIFICACAO.md).
+- O app mobile pode transmitir imagens para o notebook configurado; uso com dados reais depende de autenticação, proteção de transporte, consentimento/finalidade e retenção definidos.
+- Nenhum APK atual confirma depósito ou concede pontos. Isso depende do ciclo físico confirmado e da política versionada.
 
-## Limitações importantes
-
-O Admin assina `cirvalt/v1/{station}/#` (QoS 1), limita mensagens a 4 KiB e não publica comandos. Credenciais e token são cifrados com chave do Android Keystore; endereço/ID ficam em preferências locais. TLS é o padrão; `tcp://` só deve ser usado na LAN controlada. O notebook CORE precisa assinar o mesmo broker; o envio de telemetria do notebook à internet ainda não está ligado. O Admin é voltado a monitoramento operacional, sem aprovação manual de usuários. O app mobile ONE mantém `unknown` sem modelo ONNX. Nenhum APK envia comando de servo.
+Consulte [`../docs/ARQUITETURA_BACKEND.md`](../docs/ARQUITETURA_BACKEND.md) para os contratos que o app e Admin deverão adotar.

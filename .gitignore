@@ -2,3 +2,9 @@
 **/.gradle/
 android/local.properties
 android/**/build/
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/data/
+backend/archive/
+firmware/esp32/secrets.h

@@ -1,31 +1,35 @@
-# CIRVALT ONE
+# CIRVALT ONE P01
 
-Microsite e apps de demonstração do produto ONE / P01, separados do restante da CIRVALT.
+Projeto acadêmico de uma estação física para descarte comum e triagem de materiais recicláveis. O app Android de câmera, o CORE local, o firmware ESP32 e o modelo 3D são componentes do mesmo produto; não são quatro serviços independentes.
 
-## Conteúdo
+## Fonte de verdade
 
-- `index.html`: site público, fluxo visual de cadastro/código ONE, prévias do app/Admin e visualizador.
-- `admin/index.html`: protótipo responsivo de aprovações e configurações notebook/MQTT.
-- `visualizador/index.html`: visualizador R44 integrado ao sistema de marca CIRVALT.
-- `android/`: aplicativo de câmera e variante do console Admin para Android.
-- `apks/`: APKs debug compilados, com SHA-256 publicado junto.
-- `assets/brand/ifpa-campus-braganca-horizontal.svg`: logo vetorial oficial, sem alterações; uso não significa endosso institucional.
-- `site-one.sh`: túnel Quick Tunnel temporário para demonstrações locais; não é hospedagem permanente.
+- [`docs/P01_ESPECIFICACAO.md`](docs/P01_ESPECIFICACAO.md): produto, fluxo de uso, ranking, privacidade e limites.
+- [`docs/ARQUITETURA_BACKEND.md`](docs/ARQUITETURA_BACKEND.md): responsabilidades e contratos do backend, plataforma e CORE offline.
+- [`docs/NOTEBOOK_SSH.md`](docs/NOTEBOOK_SSH.md): preparação para acesso remoto autorizado ao notebook do projeto.
+- [`docs/ESP32_SIMULACAO_WOKWI.md`](docs/ESP32_SIMULACAO_WOKWI.md): leitura da representação isolada do ESP32 no Wokwi.
+- Modelo 3D de referência: `site/CIRVALT_P01_Visualizador_R47.html` no repositório corporativo irmão `AsafeTork/cirvalt`.
 
-## Site oficial
+## Componentes
 
-Publicado no Cloudflare Pages: https://cirvalt-one.pages.dev
+- `android/`: app da câmera e app Admin para gerenciamento e acompanhamento.
+- `backend/`: novo contrato e esquema inicial da plataforma; ainda não é uma API executável.
+- `CIRVALT_CORE` (repositório separado): CORE/classificador experimental, com transporte local e revisão; esse trabalho foi preservado.
+- `firmware/esp32/`: base de conectividade e telemetria; ainda não executa o ciclo mecânico completo.
+- O modelo 3D de referência é mantido no repositório corporativo; as páginas web que o publicavam foram retiradas do P01.
 
-O Cloudflare Pages está conectado ao repositório GitHub `AsafeTork/cirvalt-one`, branch `main`, com deploys automáticos habilitados. O build cria `dist/` copiando apenas `index.html`, `admin/`, `visualizador/` e `assets/`; código Android, APKs e evidências não são publicados. Não são necessários tokens de deploy no repositório.
+As antigas páginas estáticas de demonstração, o painel web de LEDs e o site de apresentação foram retirados do conjunto publicável. O app de câmera permanece para avaliação e integração posterior.
 
-O cadastro e a validação do código ONE ainda são uma prévia sem backend; não inserir dados reais. O visualizador P01 abre publicamente sem conta.
+## Estado real
 
-## APKs
+O app da câmera ainda precisa ser revisto antes de integrar a nova API. O classificador está em desenvolvimento experimental no repositório separado `CIRVALT_CORE`; não se afirma que rode no telefone nem que esteja pronto para decidir depósitos. API/plataforma, CORE, Admin, firmware e estação física ainda precisam ser integrados segundo os contratos documentados. O modelo 3D é a referência testada do que se pretende alcançar; não é certificação de fabricação nem substitui ensaios físicos.
 
-Os APKs de demonstração ficam nos [Releases](https://github.com/AsafeTork/cirvalt-one/releases). O script remoto `./android/build-apks.sh` compila as variantes ONE em Codespaces. O workflow GitHub Actions permanece configurado para automatizar builds quando a conta permitir execuções.
+O endereço antigo `https://cirvalt-one.pages.dev` e a página corporativa `https://asafetork.github.io/cirvalt-site/p01/` foram identificados para retirada. A conta Cloudflare do proprietário está bloqueada por cobrança e o Pages corporativo é publicado por um repositório espelho; a retirada precisa ser confirmada após publicar as alterações nesses destinos. Não há cadastro, ranking ou coleta reais disponíveis hoje.
 
-São APKs debug, não assinados para distribuição Play Store. O Admin não recebe permissão de câmera; agora pode assinar tópicos MQTT e testar o endpoint local do CORE. O painel Admin é de monitoramento operacional, sem aprovação manual de usuários; o encaminhamento do notebook à internet ainda exige configurar o endpoint remoto.
+## Execução local
 
-## Limites
+O novo CORE deverá rodar no notebook, persistir dados localmente e continuar o ciclo da estação sem internet. A API pública de contas e ranking é uma responsabilidade separada e não deve transformar o notebook em hospedagem pública. Consulte [`docs/ARQUITETURA_BACKEND.md`](docs/ARQUITETURA_BACKEND.md) antes de implementar uma conexão ou publicar serviço.
 
-Projeto de IoT escolar da Turma de Informática 2025, IFPA Campus Bragança. Não é endossado pelo IFPA. O site não processa cadastros nem armazena dados. O app mobile ONE mantém `unknown` sem modelo integrado; a demonstração móvel CIRVALT CORE é distribuída separadamente. Nenhuma UI ativa servo ou concede recompensa.
+## Segurança e privacidade
+
+Não use dados pessoais reais, credenciais, tokens ou imagens de participantes em demonstrações. A foto de perfil é opcional. Nenhum dado pessoal será público por padrão: perfil e foto no ranking dependem de escolha explícita, com campos públicos limitados ao necessário. O projeto precisa definir finalidade, base legal, retenção, canal de direitos e medidas de segurança antes de operar com participantes. Este documento descreve requisitos do produto; não é parecer jurídico nem declaração de conformidade à LGPD.
