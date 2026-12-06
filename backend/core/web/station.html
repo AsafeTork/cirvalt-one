@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="Painel da estação CIRVALT ONE P01">
+  <title>CIRVALT ONE · P01</title>
+  <style>
+    :root{color-scheme:light;--paper:#f2efe7;--white:#fbfaf6;--ink:#102746;--muted:#526779;--line:#d1d0ca;--blue:#2359b5;--gold:#d9b66f;--green:#28684f;--warning:#8a5a16;--red:#a53d36;--serif:"Newsreader",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{display:grid;grid-template-rows:72px minmax(0,1fr) 8px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans)}
+    header{height:72px;padding:0 clamp(24px,3.4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+    .brand-group{min-width:0;display:flex;align-items:center;gap:10px}
+    .project-tag{max-width:220px;color:#8b692f;font:700 10px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .brand{display:block;width:clamp(175px,17vw,226px);height:auto}
+    .station{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+    .live{width:9px;height:9px;border-radius:50%;background:#599574;box-shadow:0 0 0 4px #59957420}
+    main{min-height:0;padding:clamp(16px,2.5vh,28px) clamp(24px,3.4vw,58px);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,.72fr);gap:clamp(14px,1.6vw,24px)}
+    .panel{min-width:0;min-height:0;border:1px solid var(--line);border-radius:8px;background:var(--white)}
+    .display{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vh,48px) clamp(26px,4vw,66px)}
+    .display::after{position:absolute;z-index:-1;content:"";width:min(52vw,740px);aspect-ratio:1;right:-21%;top:-55%;border:1px solid #b8893c42;border-radius:50%;box-shadow:0 0 0 34px #b8893c0b,0 0 0 68px #b8893c07}
+    .eyebrow{margin:0;color:var(--blue);font:700 12px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .center{width:100%;margin:auto 0;text-align:center}
+    .label{margin:0 0 14px;color:#906a2d;font:700 13px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    #display-code{display:block;color:var(--green);font:600 clamp(80px,11.3vw,178px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.075em;white-space:nowrap;transition:color 240ms ease}
+    .display[data-validity="warning"] #display-code{color:var(--warning)}
+    .display[data-validity="danger"] #display-code{color:var(--red)}
+    .display[data-state="loading"] #display-code{color:#9099a3;font-size:clamp(28px,3vw,46px);letter-spacing:0}
+    .display[data-state="occupied"] #display-code{color:var(--green);font:500 clamp(34px,5vw,76px)/1.05 var(--serif);letter-spacing:0;white-space:normal}
+    .display[data-state="error"] #display-code{color:var(--red);font:500 clamp(25px,3.2vw,42px)/1.15 var(--serif);letter-spacing:0;white-space:normal}
+    .instruction{margin:19px 0 0;color:var(--muted);font-size:clamp(15px,1.4vw,19px)}
+    .bottom{display:flex;justify-content:space-between;align-items:end;gap:18px;color:var(--muted);font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .bottom strong{color:var(--ink);font:600 13px var(--mono)}
+    .side{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1.2fr) minmax(145px,.8fr);gap:clamp(10px,1.4vh,18px)}
+    .rank{min-height:0;display:flex;flex-direction:column;padding:clamp(20px,2.4vw,34px);color:#f7f6f0;background:var(--ink);border-color:var(--ink)}
+    .rank-label{margin:0 0 9px;color:var(--gold);font:700 12px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    h1{margin:0;font:500 clamp(34px,3.4vw,52px)/1.05 var(--serif);letter-spacing:-.03em}
+    .rank-head{display:grid;grid-template-columns:48px 1fr auto;gap:9px;padding:13px 0;border-top:1px solid #ffffff40;border-bottom:1px solid #ffffff40;color:#c0c8d2;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+    .empty{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center}
+    .empty strong{display:block;font:500 clamp(22px,2vw,30px)/1.15 var(--serif)}
+    .empty p{max-width:265px;margin:9px auto 0;color:#c2c9d1;font-size:clamp(14px,1.25vw,16px)}
+    .queue{min-height:0;display:flex;flex-direction:column;padding:clamp(16px,2vw,26px);background:var(--white)}
+    .queue-title{margin:0;font:500 clamp(23px,2.1vw,32px)/1.1 var(--serif)}
+    .queue-empty{flex:1;display:flex;align-items:center;color:var(--muted);font-size:14px}
+    .validity-track{height:8px;width:100%;overflow:hidden;background:var(--line)}
+    #validity-fill{width:100%;height:100%;background:var(--green);transform-origin:left;transition:width 900ms linear,background-color 240ms ease}
+    #validity-fill[data-level="warning"]{background:var(--warning)}
+    #validity-fill[data-level="danger"]{background:var(--red)}
+    @media(max-width:800px){body{grid-template-rows:62px minmax(0,1fr) 8px}header{height:62px;padding:0 20px;gap:10px}.brand{width:150px}.project-tag{max-width:175px;font-size:9px}.station{font-size:10px}main{padding:12px 16px;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);gap:10px}.display{padding:20px}.rank{padding:18px}#display-code{font-size:clamp(65px,10vw,104px);letter-spacing:.04em}.side{grid-template-rows:minmax(0,1.15fr) minmax(130px,.85fr)}}
+    @media(max-width:560px){html,body{height:auto;min-height:100%;overflow:auto}body{grid-template-rows:58px auto 8px}header{height:58px;padding:0 16px;gap:8px}.brand{width:124px}.brand-group{gap:8px}.project-tag{max-width:132px;font-size:8px;letter-spacing:.06em}.station{gap:0;font-size:9px}.station>span:not(.live){display:none}main{padding:10px;grid-template-columns:1fr;grid-template-rows:minmax(310px,48svh) minmax(520px,72svh)}.display{padding:20px}.eyebrow{font-size:10px}#display-code{font-size:clamp(60px,15vw,96px);letter-spacing:.025em}.instruction{margin-top:12px;font-size:14px}.bottom{font-size:11px}.side{grid-template-rows:minmax(300px,1.15fr) minmax(175px,.85fr)}.rank{padding:22px}.empty p{font-size:14px}}
+    @media(max-height:600px) and (min-width:561px){body{grid-template-rows:52px minmax(0,1fr) 8px}header{height:52px}.brand{width:162px}main{padding:10px 20px}.display{padding:16px 28px}.rank{padding:14px}.rank-head{padding:8px 0}.side{grid-template-rows:minmax(0,1fr) minmax(120px,.7fr);gap:8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header><div class="brand-group"><img class="brand" src="/assets/cirvalt-one.svg" alt="CIRVALT One"><span class="project-tag">· P01 · PROJETO ACADÊMICO</span></div><div class="station"><span class="live" aria-hidden="true"></span><span>ESTAÇÃO P01</span></div></header>
+  <main>
+    <section class="panel display" id="display" data-state="loading" aria-label="Código de acesso da estação">
+      <div class="center"><p class="label">Código de participação</p><span id="display-code" aria-live="polite">••••••</span><p class="instruction" id="instruction">Escaneie o QR e digite este número no site.</p></div>
+      <div class="bottom"><span id="code-state">Atualiza em <strong id="countdown">01:00</strong></span></div>
+    </section>
+    <div class="side">
+      <section class="panel rank" aria-labelledby="ranking-title">
+        <h1 id="ranking-title">Ranking</h1>
+        <div class="rank-head" aria-hidden="true"><span>Pos.</span><span>Participante</span><span>Pontos</span></div>
+        <div class="empty" id="ranking-state" role="status" aria-live="polite"><div><strong>Sem pontos</strong></div></div>
+      </section>
+      <section class="panel queue" aria-labelledby="queue-title">
+        <h2 class="queue-title" id="queue-title">Fila</h2>
+        <div class="queue-empty" id="queue-state" role="status" aria-live="polite">Inscrições na fila ainda não conectadas.</div>
+      </section>
+    </div>
+  </main>
+  <div class="validity-track" role="progressbar" aria-label="Validade do código" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><div id="validity-fill" data-level="fresh"></div></div>
+  <script>
+    const panel=document.querySelector('#display'),codeNode=document.querySelector('#display-code'),instruction=document.querySelector('#instruction'),codeState=document.querySelector('#code-state'),validity=document.querySelector('#validity-fill'),progress=document.querySelector('.validity-track');
+    let countdown=document.querySelector('#countdown');
+    let activeCode='',expiresAt=0,claimed=false,timer=null,refreshTimer=null;
+    const setDisplay=(state,text)=>{panel.dataset.state=state;codeNode.textContent=text};
+    async function status(code=''){
+      const response=await fetch('/v1/station/display-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(code?{code}:{}),cache:'no-store'});return response.json();
+    }
+    const displayCode=code=>`${code.slice(0,3)}-${code.slice(3)}`;
+    function updateValidity(left){
+      const ratio=Math.max(0,Math.min(1,left/60));
+      const level=ratio>.5?'fresh':ratio>.2?'warning':'danger';
+      validity.style.width=`${ratio*100}%`;validity.dataset.level=level;panel.dataset.validity=level;progress.setAttribute('aria-valuenow',String(left));
+    }
+    function showOccupied(){
+      activeCode='';claimed=true;clearInterval(timer);clearInterval(refreshTimer);setDisplay('occupied','EM OPERAÇÃO');instruction.textContent='Aguarde o próximo código.';codeState.textContent='Ciclo em operação';validity.style.width='0%';progress.setAttribute('aria-valuenow','0');setTimeout(generateCode,2500);
+    }
+    async function generateCode(){
+      claimed=false;setDisplay('loading','••••••');instruction.textContent='Escaneie o QR da estação e digite este número no site.';codeState.textContent='Preparando código';
+      try{
+        const current=await status();if(current.state==='occupied'){showOccupied();return}
+        const response=await fetch('/v1/station/display-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+        const data=await response.json();if(!response.ok){if(data.error==='station_occupied'){showOccupied();return}throw new Error('Código indisponível')}
+        activeCode=data.code;expiresAt=Date.parse(data.expires_at);setDisplay('ready',displayCode(activeCode));panel.dataset.validity='fresh';instruction.textContent='Escaneie o QR e digite este número no site.';codeState.innerHTML='Atualiza em <strong id="countdown">01:00</strong>';countdown=codeState.querySelector('#countdown');validity.dataset.level='fresh';validity.style.width='100%';progress.setAttribute('aria-valuenow','60');
+        if(timer)clearInterval(timer);timer=setInterval(tick,1000);if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(checkUsed,1200);tick();
+      }catch(error){setDisplay('error','Aguarde');instruction.textContent='Reconectando ao sistema…';codeState.textContent='Aguardando estação';setTimeout(generateCode,3000)}
+    }
+    function tick(){if(!expiresAt||claimed)return;const left=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));countdown.textContent=left?`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`:'00:00';updateValidity(left);if(!left){claimed=true;clearInterval(timer);clearInterval(refreshTimer);generateCode()}}
+    async function checkUsed(){if(!activeCode||claimed)return;try{const state=await status(activeCode);if(state.state==='occupied'){showOccupied()}else if(state.state==='refresh'){claimed=true;generateCode()}}catch(error){}}
+    fetch('/v1/ranking').then(response=>response.json()).then(data=>{if(data.available&&data.entries&&data.entries.length){const region=document.querySelector('#ranking-state');region.replaceChildren();const list=document.createElement('ol');for(const entry of data.entries){const row=document.createElement('li');row.textContent=`${entry.position}. ${entry.display_name} — ${entry.points} pontos`;list.append(row)}region.append(list)}}).catch(()=>{});
+    generateCode();
+  </script>
+</body>
+</html>
