@@ -19,6 +19,18 @@ CREATE TABLE user_roles (
     PRIMARY KEY (user_id, role)
 );
 
+CREATE TABLE account_sessions (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash bytea NOT NULL UNIQUE,
+    csrf_hash bytea NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    expires_at timestamptz NOT NULL,
+    revoked_at timestamptz
+);
+CREATE INDEX account_sessions_active ON account_sessions(user_id, expires_at)
+    WHERE revoked_at IS NULL;
+
 CREATE TABLE profiles (
     user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     public_id uuid NOT NULL UNIQUE DEFAULT gen_random_uuid(),
