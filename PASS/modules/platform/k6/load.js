@@ -1,4 +1,7 @@
-// CIRVALT-ID: CV-P01-PASS-5684673b-d296-4ba8-933b-9f14631dc4fc | DOMAIN: PASS | PURPOSE: PASS/modules/platform/k6/load.js
+// CIRVALT MODULE
+// ID: CV-P01-PASS-5684673b-d296-4ba8-933b-9f14631dc4fc
+// DOMAIN: PASS
+// PURPOSE: PASS/modules/platform/k6/load.js
 import http from 'k6/http';
 import { check } from 'k6';
 

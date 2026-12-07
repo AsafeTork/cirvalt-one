@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-PASS-24743a73-c485-4c58-860a-039d6b5b77f7 | DOMAIN: PASS | PURPOSE: PASS/modules/platform/configure_local.py
+# CIRVALT MODULE
+# ID: CV-P01-PASS-24743a73-c485-4c58-860a-039d6b5b77f7
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/configure_local.py
 """Create private development credentials once; never print them."""
 
 import base64

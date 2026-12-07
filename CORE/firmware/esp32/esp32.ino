@@ -1,4 +1,7 @@
-// CIRVALT-ID: CV-P01-CORE-bf577a10-c794-4f46-bbc6-414fb2f4cad0 | DOMAIN: CORE | PURPOSE: firmware/esp32/esp32.ino
+// CIRVALT MODULE
+// ID: CV-P01-CORE-bf577a10-c794-4f46-bbc6-414fb2f4cad0
+// DOMAIN: CORE
+// PURPOSE: firmware/esp32/esp32.ino
 /* CIRVALT ONE / P01 — conectividade, telemetria e controle de LEDs de teste.
  * Sem comandos de servo, decisões de rota ou créditos.
  * Configure firmware/secrets.h antes de compilar.

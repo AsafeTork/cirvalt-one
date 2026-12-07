@@ -1,1 +1,4 @@
-# CIRVALT-ID: CV-P01-NETWORK-40bb4718-f625-4494-b7b8-ba819a7a3830 | DOMAIN: NETWORK | PURPOSE: NETWORK/modules/transports/mqtt/__init__.py
+# CIRVALT MODULE
+# ID: CV-P01-NETWORK-40bb4718-f625-4494-b7b8-ba819a7a3830
+# DOMAIN: NETWORK
+# PURPOSE: NETWORK/modules/transports/mqtt/__init__.py

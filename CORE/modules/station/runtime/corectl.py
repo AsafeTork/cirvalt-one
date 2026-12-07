@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# CIRVALT-ID: CV-P01-CORE-22d73e5e-c409-4139-bd7d-a7bbb6456b84 | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/corectl.py
+# CIRVALT MODULE
+# ID: CV-P01-CORE-22d73e5e-c409-4139-bd7d-a7bbb6456b84
+# DOMAIN: CORE
+# PURPOSE: CORE/modules/station/runtime/corectl.py
 """Offline administration for the local P01 CORE database."""
 
 import argparse

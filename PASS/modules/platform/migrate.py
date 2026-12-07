@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-PASS-05ba2e10-1b72-4b36-b7a9-31e001ae549d | DOMAIN: PASS | PURPOSE: PASS/modules/platform/migrate.py
+# CIRVALT MODULE
+# ID: CV-P01-PASS-05ba2e10-1b72-4b36-b7a9-31e001ae549d
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/migrate.py
 """Apply versioned PostgreSQL platform migrations once."""
 
 import os

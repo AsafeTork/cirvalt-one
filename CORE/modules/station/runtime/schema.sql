@@ -1,4 +1,7 @@
--- CIRVALT-ID: CV-P01-CORE-604eedfe-914e-4c4c-ae4c-db3c70740a17 | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/schema.sql
+-- CIRVALT MODULE
+-- ID: CV-P01-CORE-604eedfe-914e-4c4c-ae4c-db3c70740a17
+-- DOMAIN: CORE
+-- PURPOSE: CORE/modules/station/runtime/schema.sql
 -- CORE local notebook store. SQLite 3.38+; applied once by the local service.
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;

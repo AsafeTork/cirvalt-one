@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# CIRVALT-ID: CV-P01-IMPACT-f930cbee-bdde-477c-af12-6cf0565b8a49 | DOMAIN: IMPACT | PURPOSE: CORE/specifications/archive/receiver-experiment/cirvalt_core/server.py
+# CIRVALT MODULE
+# ID: CV-P01-IMPACT-f930cbee-bdde-477c-af12-6cf0565b8a49
+# DOMAIN: IMPACT
+# PURPOSE: CORE/specifications/archive/receiver-experiment/cirvalt_core/server.py
 """Small local CIRVALT CORE gateway: authenticated HTTP + bounded WebSocket + SQLite."""
 from __future__ import annotations
 

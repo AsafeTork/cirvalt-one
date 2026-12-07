@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-PASS-1a97876a-2da9-4510-9997-5af27aca1277 | DOMAIN: PASS | PURPOSE: PASS/modules/platform/app.py
+# CIRVALT MODULE
+# ID: CV-P01-PASS-1a97876a-2da9-4510-9997-5af27aca1277
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/app.py
 """Same-origin participant account API backed by PostgreSQL."""
 
 import base64

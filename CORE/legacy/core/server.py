@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-CORE-4a7fddff-53b8-459a-8986-f4a12c1671e3 | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/server.py
+# CIRVALT MODULE
+# ID: CV-P01-CORE-4a7fddff-53b8-459a-8986-f4a12c1671e3
+# DOMAIN: CORE
+# PURPOSE: CORE/modules/station/runtime/server.py
 """Compatibility launcher; implementation is owned by CORE/modules/station/runtime."""
 from pathlib import Path
 import sys

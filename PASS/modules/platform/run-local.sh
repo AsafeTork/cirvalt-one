@@ -1,5 +1,8 @@
 #!/bin/sh
-# CIRVALT-ID: CV-P01-PASS-9b85ab65-2a9b-41b5-8b85-f2bcd3aa40b1 | DOMAIN: PASS | PURPOSE: PASS/modules/platform/run-local.sh
+# CIRVALT MODULE
+# ID: CV-P01-PASS-9b85ab65-2a9b-41b5-8b85-f2bcd3aa40b1
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/run-local.sh
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$HERE/../../.." && pwd)

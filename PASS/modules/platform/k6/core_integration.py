@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-PASS-528924d0-fc37-4e9d-9961-0877111d365d | DOMAIN: PASS | PURPOSE: PASS/modules/platform/k6/core_integration.py
+# CIRVALT MODULE
+# ID: CV-P01-PASS-528924d0-fc37-4e9d-9961-0877111d365d
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/k6/core_integration.py
 """Real local Platform/PostgreSQL ↔ Core integration using disposable fixtures.
 
 Requires the isolated cirvalt_p01_k6 DB, migrated platform schema and the local

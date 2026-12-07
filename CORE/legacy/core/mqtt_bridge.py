@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-CORE-fc00bab8-7a43-447b-b275-305260562033 | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/mqtt_bridge.py
+# CIRVALT MODULE
+# ID: CV-P01-CORE-fc00bab8-7a43-447b-b275-305260562033
+# DOMAIN: CORE
+# PURPOSE: CORE/modules/station/runtime/mqtt_bridge.py
 """Compatibility import; transport implementation is owned by NETWORK."""
 from pathlib import Path
 import sys

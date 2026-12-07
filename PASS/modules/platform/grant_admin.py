@@ -1,4 +1,7 @@
-# CIRVALT-ID: CV-P01-PASS-eac6d223-c8bc-47fc-9d8f-6ca6b4ea393e | DOMAIN: PASS | PURPOSE: PASS/modules/platform/grant_admin.py
+# CIRVALT MODULE
+# ID: CV-P01-PASS-eac6d223-c8bc-47fc-9d8f-6ca6b4ea393e
+# DOMAIN: PASS
+# PURPOSE: PASS/modules/platform/grant_admin.py
 """Grant the admin role to an existing local account by its login e-mail."""
 
 import base64

@@ -1,4 +1,7 @@
-// CIRVALT-ID: CV-P01-NETWORK-d4f4b3cd-e41b-4e58-afd0-5e89abd73ad6 | DOMAIN: NETWORK | PURPOSE: android/app/src/main/java/org/cirvalt/core/MainActivity.kt
+// CIRVALT MODULE
+// ID: CV-P01-NETWORK-d4f4b3cd-e41b-4e58-afd0-5e89abd73ad6
+// DOMAIN: NETWORK
+// PURPOSE: android/app/src/main/java/org/cirvalt/core/MainActivity.kt
 package org.cirvalt.core
 
 import ai.onnxruntime.OnnxTensor

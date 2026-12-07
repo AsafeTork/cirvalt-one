@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# CIRVALT-ID: CV-P01-CORE-4a4403cc-c72b-496c-8ca3-6b0fcb9e90af | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/server.py
+# CIRVALT MODULE
+# ID: CV-P01-CORE-4a4403cc-c72b-496c-8ca3-6b0fcb9e90af
+# DOMAIN: CORE
+# PURPOSE: CORE/modules/station/runtime/server.py
 """Small offline-first HTTP service for the CIRVALT ONE P01 station.
 
 This service records local data and exposes status. It deliberately does not

@@ -1,4 +1,7 @@
-// CIRVALT-ID: CV-P01-NETWORK-e7ad4af7-efcf-43c5-bb7b-aac81949565a | DOMAIN: NETWORK | PURPOSE: android/app/src/main/java/org/cirvalt/core/AdminActivity.kt
+// CIRVALT MODULE
+// ID: CV-P01-NETWORK-e7ad4af7-efcf-43c5-bb7b-aac81949565a
+// DOMAIN: NETWORK
+// PURPOSE: android/app/src/main/java/org/cirvalt/core/AdminActivity.kt
 package org.cirvalt.core
 
 import android.app.Activity
