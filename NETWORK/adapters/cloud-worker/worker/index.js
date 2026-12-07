@@ -1,4 +1,4 @@
-// CIRVALT-ID: CV-P01-NETWORK-bcbe9d75-c947-4e4b-a575-bee061b2b36b | DOMAIN: NETWORK | PURPOSE: backend/cloud-worker/worker/index.js
+// CIRVALT-ID: CV-P01-NETWORK-bcbe9d75-c947-4e4b-a575-bee061b2b36b | DOMAIN: NETWORK | PURPOSE: NETWORK/adapters/cloud-worker/worker/index.js
 const API_PREFIX = "/v1/";
 const SESSION_TTL = 12 * 60 * 60;
 const GH_PAGES_ROOT = "https://asafetork.github.io/cirvalt-site";

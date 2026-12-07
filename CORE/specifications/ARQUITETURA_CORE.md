@@ -1,4 +1,4 @@
-# Backend P01 — arquitetura-alvo
+# CORE P01 — arquitetura-alvo
 
 ## Separação obrigatória
 
@@ -86,12 +86,12 @@ e uma interface em `/participar` para a pessoa digitar esse código; ambas mostr
 o ranking ao lado em telas largas. Também há endpoints para health, códigos,
 sessões, avaliações reportadas, estado da estação e eventos idempotentes. O
 ranking responde vazio enquanto não existir fonte de pontuação validada. O código fica em
-backend/core/; instalação SliTaz em install-slitaz.sh. Ele registra dados e
+CORE/modules/station/runtime/; instalação SliTaz em install-slitaz.sh. Ele registra dados e
 estados informados, mas não comanda atuadores nem valida os sensores físicos.
 
 A plataforma local de contas, login, perfil, adesão ao ranking, consulta pública,
 associação autenticada de código e PostgreSQL está implementada em
-`backend/platform/`. O e-mail fica cifrado no banco e a senha usa Argon2id. O
+`PASS/modules/platform/`. O e-mail fica cifrado no banco e a senha usa Argon2id. O
 servidor local escuta apenas em `127.0.0.1`; portanto a página oficial hospedada
 em GitHub Pages não consegue usar esta API. O ambiente não está pronto para
 cadastro público: faltam verificação/recuperação de e-mail, política operacional

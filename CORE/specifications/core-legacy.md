@@ -1,4 +1,4 @@
-# CIRVALT ONE P01 — backend
+# CIRVALT ONE P01 — CORE
 
 Há dois serviços com responsabilidades distintas:
 
@@ -50,5 +50,5 @@ compartilhada de associação ao código fica em `.env.local` e em
   integrado. Nenhum ponto é concedido até a pesagem e a política serem validadas.
 
 Consulte [`core/README.md`](core/README.md),
-[`../docs/ARQUITETURA_BACKEND.md`](../docs/ARQUITETURA_BACKEND.md) e
-[`../docs/P01_ESPECIFICACAO.md`](../docs/P01_ESPECIFICACAO.md).
+[`../specifications/ARQUITETURA_CORE.md`](../specifications/ARQUITETURA_CORE.md) e
+[`../specifications/P01_ESPECIFICACAO.md`](../specifications/P01_ESPECIFICACAO.md).

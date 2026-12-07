@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# CIRVALT-ID: CV-P01-IMPACT-f930cbee-bdde-477c-af12-6cf0565b8a49 | DOMAIN: IMPACT | PURPOSE: backend/archive/receiver-experiment/cirvalt_core/server.py
+# CIRVALT-ID: CV-P01-IMPACT-f930cbee-bdde-477c-af12-6cf0565b8a49 | DOMAIN: IMPACT | PURPOSE: CORE/specifications/archive/receiver-experiment/cirvalt_core/server.py
 """Small local CIRVALT CORE gateway: authenticated HTTP + bounded WebSocket + SQLite."""
 from __future__ import annotations
 
@@ -204,7 +204,7 @@ class MqttWorker:
             self.status = "not_configured"
             return
         try:
-            import paho.mqtt.client as mqtt  # Optional, isolated in backend/venv.
+            import paho.mqtt.client as mqtt  # Optional, isolated in CORE/venv.
         except ImportError:
             self.status = "dependency_missing"
             LOG.warning("MQTT is configured but paho-mqtt is not installed in this venv")

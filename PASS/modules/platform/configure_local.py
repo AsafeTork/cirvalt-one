@@ -43,7 +43,7 @@ def main():
     ENV_FILE.write_text("".join("{}={}\n".format(k, v) for k, v in values.items()),
                         encoding="utf-8")
     ENV_FILE.chmod(0o600)
-    print("Created private PostgreSQL and account keys in backend/platform/.env.local.")
+    print("Created private PostgreSQL and account keys in PASS/modules/platform/.env.local.")
     print("Install the matching claim key on the station before enabling code claims.")
 
 

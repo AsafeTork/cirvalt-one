@@ -1,5 +1,5 @@
 #!/bin/sh
-# CIRVALT-ID: CV-P01-CORE-b8babe0e-9cf3-431a-be9f-925a9dc6cf1e | DOMAIN: CORE | PURPOSE: backend/core/install-slitaz.sh
+# CIRVALT-ID: CV-P01-CORE-b8babe0e-9cf3-431a-be9f-925a9dc6cf1e | DOMAIN: CORE | PURPOSE: CORE/modules/station/runtime/install-slitaz.sh
 # Install the offline CORE service on the CIRVALT P01 SliTaz notebook.
 set -eu
 cd "$(dirname "$0")"

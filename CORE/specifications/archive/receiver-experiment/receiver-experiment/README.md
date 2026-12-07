@@ -4,10 +4,10 @@ Servidor leve para o notebook Linux: recebe frames do app Android, oferece estad
 
 ## Preparar no notebook
 
-Mantenha o repositório e `backend/data/` no pendrive. Instale apenas Python 3 e o suporte a `venv` pelos meios normais da distribuição Linux. No diretório do repositório:
+Mantenha o repositório e `CORE/runtime-data/` no pendrive. Instale apenas Python 3 e o suporte a `venv` pelos meios normais da distribuição Linux. No diretório do repositório:
 
 ```sh
-cd backend
+cd CORE
 python3 -m venv .venv
 ```
 
@@ -19,7 +19,7 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-Edite `backend/.env`, substitua `COLE_AQUI_...` e mantenha o arquivo no notebook. O token deve ter pelo menos 24 caracteres e precisa ser o mesmo informado no app/Admin. Inicie com:
+Edite `PASS/legacy/.env`, substitua `COLE_AQUI_...` e mantenha o arquivo no notebook. O token deve ter pelo menos 24 caracteres e precisa ser o mesmo informado no app/Admin. Inicie com:
 
 ```sh
 ./run.sh
@@ -49,7 +49,7 @@ Sem broker configurado ou sem esse pacote, a API e o WebSocket continuam dispon�
 - Frames só viram arquivos JPEG quando `consent: true` vier no pacote **e** `CIRVALT_STORE_CONSENTED_IMAGES=1`. O padrão é armazenamento de imagens desligado. A capacidade de amostras é limitada a 512 MiB; metadados de frames ficam limitados aos 20 mil mais recentes; MQTT aos 20 mil registros mais recentes.
 - Os metadados armazenam a sugestão enviada pelo app como observação, nunca como verdade do modelo. `/api/state` declara versão `not-integrated`, classe padrão `unknown` e rota `REVIEW_ONLY`.
 - Sem política de créditos, pagamentos ou controle de atuadores. Não há publicação MQTT, comando de rota ou acionamento de servo. ONE/ESP32 continuam responsáveis por confirmação física no sistema futuro.
-- SQLite/WAL e imagens ficam em `backend/data` por padrão, isto é, junto ao repositório no pendrive. Faça cópias de segurança com o servidor parado. Não sincronize `.env` ou a pasta `data/` para Git/nuvem.
+- SQLite/WAL e imagens ficam em `CORE/data` por padrão, isto é, junto ao repositório no pendrive. Faça cópias de segurança com o servidor parado. Não sincronize `.env` ou a pasta `data/` para Git/nuvem.
 - O servidor é compatível com desktop Linux, mas não usa interface gráfica. Deixe o desktop aberto se precisar monitorar localmente; CORE pode executar em terminal sem motor gráfico.
 
 ## Limites de desempenho

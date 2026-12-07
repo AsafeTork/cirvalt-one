@@ -103,7 +103,7 @@ recente.
 Na reserva, a transação `BEGIN IMMEDIATE` cria primeiro a sessão e depois associa
 o código consumido, preservando a chave estrangeira e a atomicidade. A integração
 de desenvolvimento entre PostgreSQL Platform e este Core pode ser verificada com
-`backend/platform/k6/core_integration.py`; o script usa SQLite temporário e não
+`PASS/modules/platform/k6/core_integration.py`; o script usa SQLite temporário e não
 consome código no notebook P01.
 
 DNS-SD e cirvalt-p01.local ajudam clientes na mesma rede, mas redes convidadas,

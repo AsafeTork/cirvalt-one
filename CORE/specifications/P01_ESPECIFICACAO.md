@@ -39,7 +39,7 @@ Estados conceituais: `AGUARDANDO_CODIGO → SESSAO_RESERVADA → ITEM_PRESENTE �
 
 ### App da câmera
 
-Captura imagens e as envia ao CORE local por um canal autenticado na rede da estação. A integração do app será revista depois da definição do backend. Há um CORE/classificador experimental separado em `CIRVALT_CORE`; não se presume inferência no celular nem que o modelo já esteja validado para decidir a máquina.
+Captura imagens e as envia ao CORE local por um canal autenticado na rede da estação. A integração do app será revista depois da definição do CORE. Há um CORE/classificador experimental separado em `CIRVALT_CORE`; não se presume inferência no celular nem que o modelo já esteja validado para decidir a máquina.
 
 ### CORE local no notebook
 
