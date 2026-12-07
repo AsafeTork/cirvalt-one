@@ -52,6 +52,7 @@ bool greenLedOn = false;
 
 static const uint8_t CIRVALT_RED_LED_PIN = 5;
 static const uint8_t CIRVALT_GREEN_LED_PIN = 4;
+static const char CIRVALT_FIRMWARE_VERSION[] = "p01-telemetry-1";
 
 bool readPresence() {
 #if CIRVALT_ENABLE_PRESENCE
@@ -148,11 +149,13 @@ void publishTelemetry(bool present) {
   presenceJson = present ? "true" : "false";
 #endif
   snprintf(payload, sizeof(payload),
-           "{\"schema_version\":1,\"boot_id\":\"%s\",\"uptime_s\":%lu,"
+           "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":%s,"
-           "\"scale_g\":null,\"pm25_ug_m3\":null}",
-           bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
-           (unsigned long)ESP.getFreeHeap(), presenceJson);
+           "\"scale_g\":null,\"pm25_ug_m3\":null,"
+           "\"capabilities\":{\"led_test\":true,\"presence\":%s,"
+           "\"weight\":false,\"servo_control\":false}}",
+           CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
+           (unsigned long)ESP.getFreeHeap(), presenceJson, presenceJson);
   mqtt.publish(topicTelemetry, payload, false);
 }
 

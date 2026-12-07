@@ -8,6 +8,19 @@ CREATE TABLE IF NOT EXISTS station_state (
     state_json TEXT NOT NULL
 );
 
+-- One station-wide broker profile. It is stored on the notebook so the CORE
+-- can reconnect after internet loss or reboot; credentials never leave this DB
+-- in status responses.
+CREATE TABLE IF NOT EXISTS mqtt_config (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    host TEXT NOT NULL,
+    port INTEGER NOT NULL CHECK (port BETWEEN 1 AND 65535),
+    tls INTEGER NOT NULL CHECK (tls IN (0,1)),
+    username TEXT NOT NULL DEFAULT '',
+    password TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS local_sessions (
     session_id TEXT PRIMARY KEY,
     station_id TEXT NOT NULL,
@@ -21,6 +34,22 @@ CREATE TABLE IF NOT EXISTS local_sessions (
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_local_session_per_station
     ON local_sessions(station_id)
     WHERE state IN ('reserved','item_present','evaluating','accepted','rejected','awaiting_removal','collecting','fault');
+
+-- Random one-use codes can be staged locally before an internet outage.
+-- Only the SHA-256 digest is retained; the clear code is shown once.
+CREATE TABLE IF NOT EXISTS local_access_codes (
+    code_hash TEXT PRIMARY KEY,
+    station_id TEXT NOT NULL,
+    user_ref TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    claim_request_id TEXT UNIQUE,
+    claimed_session_id TEXT REFERENCES local_sessions(session_id),
+    claimed_at TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS local_access_codes_available
+    ON local_access_codes(station_id, expires_at)
+    WHERE claimed_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS evaluations (
     evaluation_id TEXT PRIMARY KEY,

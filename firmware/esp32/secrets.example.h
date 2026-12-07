@@ -1,0 +1,26 @@
+#pragma once
+
+// Copie para secrets.h e preencha localmente. secrets.h está no .gitignore.
+#define CIRVALT_WIFI_SSID "NOME_DA_REDE_LOCAL"
+#define CIRVALT_WIFI_PASSWORD ""
+
+#define CIRVALT_STATION_ID "one-p01"
+#define CIRVALT_MQTT_HOST "broker.local"
+#define CIRVALT_MQTT_PORT 8883
+#define CIRVALT_MQTT_USERNAME ""
+#define CIRVALT_MQTT_PASSWORD ""
+
+// Use 1 com MQTTS e CA correta; TLS sem CA válida não conecta.
+// Use 0/porta 1883 somente em uma LAN isolada e controlada.
+#define CIRVALT_MQTT_TLS 1
+#define CIRVALT_NTP_SERVER "pool.ntp.org"
+static const char CIRVALT_MQTT_ROOT_CA[] PROGMEM = R"EOF(
+-----BEGIN CERTIFICATE-----
+COLE_AQUI_A_CA_RAIZ_DO_BROKER
+-----END CERTIFICATE-----
+)EOF";
+
+// Presença: configure 1 somente depois de escolher sensor e validar o nível lógico.
+#define CIRVALT_ENABLE_PRESENCE 0
+#define CIRVALT_PRESENCE_PIN 27
+#define CIRVALT_PRESENCE_ACTIVE_LEVEL HIGH

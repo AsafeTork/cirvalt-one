@@ -1,22 +1,54 @@
 # CIRVALT ONE P01 — backend
 
-Backend iniciado novamente a partir do fluxo consolidado em [`../docs/P01_ESPECIFICACAO.md`](../docs/P01_ESPECIFICACAO.md). A arquitetura e os contratos estão em [`../docs/ARQUITETURA_BACKEND.md`](../docs/ARQUITETURA_BACKEND.md).
+Há dois serviços com responsabilidades distintas:
 
-## Componentes que serão construídos
+- **Plataforma de participação**: cadastro, login, perfil, ranking e associação
+  da conta autenticada ao código da estação. Implementada para execução local
+  com FastAPI e PostgreSQL; não está publicada na internet.
+- **CORE da estação**: serviço HTTP no notebook, SQLite/WAL e operação local.
+  Coordena os códigos e as sessões; não hospeda a conta nem o ranking.
 
-- **Plataforma API:** cadastro/autenticação, perfis e ranking com adesão pública explícita, códigos de estação, sessões, Admin e pontuação auditável. Persiste em PostgreSQL quando a hospedagem escolhida existir.
-- **CORE local:** coordenador offline no notebook, ligado ao app de câmera e ESP32, com fila persistente e sincronização idempotente. Não é servidor público.
-- **Contratos/migrações:** `migrations/0001_platform.sql` inicia o esquema relacional; `core/` contém o esquema local. Eles não são um serviço pronto.
+## Estado funcional
 
-O receptor experimental que estava dentro deste repositório foi retirado do caminho ativo; o código fica ignorado localmente em `archive/`. O repositório separado `CIRVALT_CORE` tem seu próprio serviço local de transporte/revisão e um classificador experimental. A nova plataforma ainda não tem endpoints, integração com esse serviço, instância PostgreSQL, hospedagem ou credenciais. Não inserir dados reais.
+- A página principal oficial explica o P01 e liga à participação em
+  `site/participar/`.
+- A plataforma cria e autentica contas, guarda perfis e a escolha revogável do
+  ranking, mantém sessões com cookie `HttpOnly` e expõe perfis públicos por ID.
+- A conta usa e-mail privado como identificador único. O e-mail é cifrado no
+  PostgreSQL; a senha usa Argon2id. O ranking só publica perfis que optaram por
+  participar.
+- Depois de entrar, a pessoa pode enviar o código. A plataforma assina a
+  identidade da conta e o CORE verifica a assinatura antes de consumir o código.
+- O ranking não inventa pontos. Sem ledger de pesagem validada, permanece vazio.
 
-## Ordem de implementação
+## Abrir no ambiente local
 
-1. Validar o identificador único mínimo, aviso de privacidade, adesão ao ranking e retenção.
-2. Implementar repositório de contas e API da plataforma sobre PostgreSQL; definir políticas de senha, verificação, recuperação e limites antes de aceitar contas públicas.
-3. Implementar CORE local e fila durável; validar retomada offline e sincronização sem duplicatas.
-4. Revisar o app da câmera depois, conforme solicitado; integrar a interface de inferência em desenvolvimento sem supor execução no Android.
-5. Integrar Admin, firmware e sensores; confirmar que ACK de coleta só existe após evidência física real.
-6. Definir e validar coeficientes de pontos por material e massa. Até haver política aprovada e pesagem calibrada, não creditar pontos operacionais.
+Na raiz deste repositório:
 
-O schema usa `login_key` como campo genérico: não define CPF ou outro documento civil. O valor deve ser normalizado e protegido pela camada de aplicação; nunca pode ser retornado no perfil público. A plataforma não expõe foto, apelido ou pontuação sem participação pública explícita e campos autorizados.
+    ./backend/platform/run-local.sh
+
+O comando cria uma configuração privada em `backend/platform/.env.local`, sobe
+PostgreSQL num volume Docker local, aplica as migrações e serve o mesmo site
+corporativo em `http://localhost:8765/`. A participação fica em
+`http://localhost:8765/participar/`. A aplicação escuta somente em loopback.
+Não abra a porta na rede nem use este ambiente para cadastro público.
+
+O Core local é encontrado pelo anúncio Avahi `_cirvalt-core._tcp`. A chave
+compartilhada de associação ao código fica em `.env.local` e em
+`/etc/cirvalt-core.conf` no notebook; não a copie para Git ou mensagens.
+
+## Limites atuais
+
+- O banco e a API da plataforma existem apenas neste ambiente local; não há
+  deploy público, TLS, envio/verificação de e-mail ou recuperação de senha.
+- Foto de perfil, Admin web, sincronização de eventos e integração ao ledger
+  ainda não estão implementados.
+- Antes do piloto público, definir e publicar controlador, bases legais,
+  retenção e canal privado para solicitações de titulares. O aviso atual informa
+  que a instância é local e não autoriza operação pública.
+- O Core continua sem app de câmera, classificador validado e ciclo físico
+  integrado. Nenhum ponto é concedido até a pesagem e a política serem validadas.
+
+Consulte [`core/README.md`](core/README.md),
+[`../docs/ARQUITETURA_BACKEND.md`](../docs/ARQUITETURA_BACKEND.md) e
+[`../docs/P01_ESPECIFICACAO.md`](../docs/P01_ESPECIFICACAO.md).

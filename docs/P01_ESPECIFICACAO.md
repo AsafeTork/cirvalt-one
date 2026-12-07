@@ -10,7 +10,7 @@ O ONE P01 é uma estação acadêmica que reúne descarte comum e triagem assist
 
 1. A pessoa acessa a página de participação, cria uma conta e fornece um identificador único da conta. O identificador deve ser único no serviço e não pode ser um dado excessivo: a equipe deve escolher o mínimo necessário, documentar finalidade e base legal, proteger o dado e atender aos direitos previstos na LGPD. O projeto não presume CPF ou outro documento civil.
 2. A foto de perfil é opcional. Entrar no ranking e tornar o perfil acessível publicamente são escolhas explícitas, separadas do cadastro e revogáveis. A pessoa pode ver seu perfil ao selecionar seu nome no ranking.
-3. Na estação, a tela inicial mostra o campo do código de acesso, uma explicação curta e instruções visuais simples. As instruções distinguem a bandeja inteligente da entrada de descarte comum localizada abaixo da estação.
+3. O adesivo QR V2 na estação abre a página de participação no celular. O notebook N5 exibe um código temporário de seis dígitos no formato `000-000`: renova após 60 segundos enquanto a estação está livre e mostra ocupação durante uma sessão ativa. A pessoa digita no site o código exibido no notebook. As instruções distinguem a bandeja inteligente da entrada de descarte comum abaixo da estação.
 4. A pessoa informa o código e coloca um item na bandeja. O app de câmera conecta-se ao CORE local e envia imagens para avaliação. A pessoa aguarda a decisão.
 5. Se aceito, a bandeja inclina o item para o saco de recicláveis separado. Depois da confirmação física do ciclo e da pesagem válida, o sistema registra o material e o peso e atribui pontos pela política vigente.
 6. Se rejeitado, a porta abre e o app informa que o item deve ser retirado. A estação não inicia outro ciclo até o sensor confirmar a retirada. O item não é contado como depósito aceito.
@@ -82,4 +82,21 @@ Antes do piloto com participantes, documentar controlador/operador, finalidade e
 
 ## Implementação atual versus intenção
 
-Esta especificação substitui as afirmações de fluxo em simulações e documentos de política anteriores. No código atual não há cadastro real, conta, código de estação, ranking público, pontuação, classificação integrada, notificação de retirada nem ciclo físico completo. O app de câmera, Admin Android, backend local, firmware e modelo 3D têm níveis de prontidão diferentes; o estado de cada um deve ser descrito sem transformar protótipos em funcionalidades operacionais.
+O CORE local agora tem serviço HTTP com SQLite/WAL, status, códigos offline de
+uso único, reserva de sessão, armazenamento de avaliações reportadas e fila
+idempotente de eventos. O painel do notebook exibe o código de acesso, ranking
+e espaço para fila; a inscrição em fila de participantes ainda não está integrada.
+Ele inicia no notebook sem depender da internet nem de
+IP fixo; mDNS anuncia cirvalt-p01.local nas redes que permitem DNS-SD. Sem
+qualquer enlace, outros dispositivos não chegam ao notebook.
+
+O cadastro, login, perfil, escolha revogável de participação no ranking e banco
+PostgreSQL estão implementados em uma plataforma de desenvolvimento local; não
+estão publicados nem prontos para cadastro público. O ranking consulta somente
+perfis que optaram por aparecer e permanece vazio sem um ledger de pontuação
+validada. Não há verificação/recuperação de e-mail, upload de foto, Admin API ou
+sincronização da pontuação. O app da câmera integrado, classificação validada,
+notificação de retirada ou ciclo físico completo também não estão disponíveis.
+O CORE não comanda motores: eventos de sensores só existem quando uma integração real os enviar.
+O Admin Android, firmware e modelo 3D têm níveis de prontidão diferentes; não
+apresentar protótipos como funcionalidades operacionais.

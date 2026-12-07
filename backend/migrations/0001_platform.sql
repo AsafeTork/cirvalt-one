@@ -184,6 +184,6 @@ FROM profiles p
 JOIN users u ON u.id = p.user_id AND u.status = 'active'
 LEFT JOIN score_ledger l ON l.user_id = p.user_id
 WHERE p.ranking_opt_in = true
-GROUP BY p.public_id, p.display_name, p.avatar_object_key;
+GROUP BY p.public_id, p.display_name, p.avatar_object_key, p.public_fields;
 
 REVOKE ALL ON users, privacy_records, privacy_requests, access_codes FROM PUBLIC;
