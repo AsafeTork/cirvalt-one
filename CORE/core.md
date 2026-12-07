@@ -7,9 +7,9 @@ CORE roda no notebook local. É responsável por reserva de sessão, estado do c
 ## Organização
 
 - `modules/station/runtime/`: aplicação HTTP local, armazenamento SQLite/WAL e fluxo de sessão/ciclo.
-- `modules/camera/android/`: captura no cliente Android do produto. O firmware mantém a estrutura `firmware/esp32/` exigida pelo fluxo Arduino/Wokwi; ele é código de responsabilidade CORE e leva ID de módulo, mas a raiz do toolchain é mantida. Segredos reais ficam fora do Git.
+- `modules/camera/android/`: captura no cliente Android do produto. O firmware mantém a estrutura `CORE/firmware/esp32/` exigida pelo fluxo Arduino/Wokwi; ele é código de responsabilidade CORE e leva ID de módulo, mas a raiz do toolchain é mantida. Segredos reais ficam fora do Git.
 - `modules/station/tests/`: contratos locais e recuperação.
-- `backend/core/`: lançadores de compatibilidade da instalação já documentada; encaminham à implementação CORE.
+- `CORE/legacy/core/`: lançadores de compatibilidade da instalação já documentada; encaminham à implementação CORE.
 
 ## Contrato
 

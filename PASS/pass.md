@@ -9,7 +9,7 @@ PASS possui cadastro, autenticação, perfil, escolha pública, associação da 
 - `modules/participants/`: modelo, validação, consentimento e políticas de ranking.
 - `modules/platform/`: API FastAPI, acesso PostgreSQL, migrações e comando de operação local.
 - `modules/platform/tests/`: integração com banco real e contratos API.
-- `backend/platform/`: caminho compatível para configuração local e volume de desenvolvimento; wrappers encaminham às ferramentas em PASS.
+- `PASS/legacy/platform/`: caminho compatível para configuração local e volume de desenvolvimento; wrappers encaminham às ferramentas em PASS.
 
 ## Invariantes
 

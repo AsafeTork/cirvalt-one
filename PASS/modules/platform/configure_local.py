@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-ENV_FILE = REPO / "backend" / "platform" / ".env.local"
+ENV_FILE = REPO / "PASS" / "legacy" / "platform" / ".env.local"
 
 
 def key():
@@ -20,9 +20,9 @@ def main():
         print("Private platform configuration already exists; preserved.")
         return
     password = secrets.token_urlsafe(36)
-    site = REPO.parent / "Cirvalt" / "site"
+    site = REPO.parent / "Cirvalt" / "IMPACT" / "site"
     if not site.is_dir():
-        raise SystemExit("The sibling CIRVALT repository with site/ must be available first.")
+        raise SystemExit("The sibling CIRVALT repository with IMPACT/site/ must be available first.")
     values = {
         "POSTGRES_DB": "cirvalt_p01",
         "POSTGRES_USER": "cirvalt_p01",

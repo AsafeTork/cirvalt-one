@@ -17,4 +17,4 @@ Todo transporte define autenticação, payload tipado e limitado, timeout, erro 
 
 ## Build e adaptadores
 
-`android/` continua dono da configuração Gradle e do empacotamento porque Gradle/Android Studio espera uma raiz convencional. O source set aponta para os módulos Android de CORE e IMPACT; scripts e manifestos de build continuam no local oficial do toolchain.
+`CORE/toolchain-android/` continua dono da configuração Gradle e do empacotamento porque Gradle/Android Studio espera uma raiz convencional. O source set aponta para os módulos Android de CORE e IMPACT; scripts e manifestos de build continuam no local oficial do toolchain.

@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'android/**'
+      - 'CORE/toolchain-android/**'
       - '.github/workflows/android-apks.yml'
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APKs
-        run: ./android/build-apks.sh
+        run: ./CORE/toolchain-android/build-apks.sh
 
       - name: Commit APKs to this repository
         run: |

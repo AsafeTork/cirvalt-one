@@ -4,8 +4,8 @@ set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$HERE/../../.." && pwd)
 REPO=$(CDPATH= cd -- "$HERE/../../.." && pwd)
-ENV_FILE="$REPO/backend/platform/.env.local"
-VENV="$ROOT/backend/.venv"
+ENV_FILE="$REPO/PASS/legacy/platform/.env.local"
+VENV="$ROOT/PASS/legacy/.venv"
 
 if [ ! -f "$ENV_FILE" ]; then
     python3 "$HERE/configure_local.py"
@@ -13,7 +13,7 @@ fi
 set -a
 . "$ENV_FILE"
 set +a
-export CIRVALT_SITE_DIR=${CIRVALT_SITE_DIR:-/home/tork/Projetos/Cirvalt/site}
+export CIRVALT_SITE_DIR=${CIRVALT_SITE_DIR:-/home/tork/Projetos/Cirvalt/IMPACT/site}
 export CIRVALT_TRUSTED_HOSTS=${CIRVALT_TRUSTED_HOSTS:-localhost,127.0.0.1}
 export CIRVALT_PUBLIC_ORIGINS=${CIRVALT_PUBLIC_ORIGINS:-http://localhost:8765,http://127.0.0.1:8765}
 APP_PORT=${CIRVALT_APP_PORT:-8765}

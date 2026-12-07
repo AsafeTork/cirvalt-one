@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # CIRVALT-ID: CV-P01-NETWORK-ef37bae1-8dca-4892-ae84-31605bf92f3f | DOMAIN: NETWORK | PURPOSE: android/build-apks.sh
 set -euo pipefail
-ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-ANDROID="$ROOT/android"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ANDROID="$ROOT/CORE/toolchain-android"
 if command -v gradle >/dev/null 2>&1; then
   GRADLE=(gradle)
 elif [[ -x "$ANDROID/gradlew" ]]; then
@@ -13,8 +13,8 @@ else
 fi
 cd "$ANDROID"
 "${GRADLE[@]}" --no-daemon :app:assembleMobileDebug :app:assembleAdminDebug
-mkdir -p "$ROOT/apks"
+mkdir -p "$ROOT/IMPACT/evidence/apks"
 cp app/build/outputs/apk/mobile/debug/app-mobile-debug.apk "$ROOT/apks/CIRVALT-ONE-mobile-debug.apk"
 cp app/build/outputs/apk/admin/debug/app-admin-debug.apk "$ROOT/apks/CIRVALT-ONE-admin-debug.apk"
-(cd "$ROOT/apks" && sha256sum CIRVALT-ONE-mobile-debug.apk CIRVALT-ONE-admin-debug.apk | tee SHA256SUMS)
+(cd "$ROOT/IMPACT/evidence/apks" && sha256sum CIRVALT-ONE-mobile-debug.apk CIRVALT-ONE-admin-debug.apk | tee SHA256SUMS)
 echo "APK debug copiados para $ROOT/apks/"

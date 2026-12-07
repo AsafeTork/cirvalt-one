@@ -63,7 +63,7 @@ Admin API e sincronização de eventos continuam sendo contratos futuros.
 
 ## Persistência e execução offline
 
-- Plataforma: PostgreSQL local em Docker, iniciado por `backend/platform/run-local.sh`; migrações são versionadas. Não colocar credenciais de banco no site nem no app. Não há serviço público/deploy configurado.
+- Plataforma: PostgreSQL local em Docker, iniciado por `PASS/modules/platform/run-local.sh`; migrações são versionadas. Não colocar credenciais de banco no site nem no app. Não há serviço público/deploy configurado.
 - CORE: serviço HTTP local instalado no notebook, com SQLite/WAL persistente em /var/lib/cirvalt-core, fila local de eventos e credenciais separadas. Backup criptografado e política de acesso físico ainda precisam ser definidos.
 - O serviço escuta em todas as interfaces, sem depender de IP fixo. Avahi anuncia DNS-SD _cirvalt-core._tcp; cirvalt-p01.local é o nome mDNS pretendido. A descoberta depende de a rede local permitir multicast/mDNS.
 - Sem internet, o serviço e a gravação local continuam ativos. Códigos de contingência podem ser provisionados localmente por operador autorizado e são de uso único. Não há criação de contas nem ranking sem a plataforma.

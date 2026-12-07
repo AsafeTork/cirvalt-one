@@ -25,9 +25,9 @@ Há dois serviços com responsabilidades distintas:
 
 Na raiz deste repositório:
 
-    ./backend/platform/run-local.sh
+    ./PASS/modules/platform/run-local.sh
 
-O comando cria uma configuração privada em `backend/platform/.env.local`, sobe
+O comando cria uma configuração privada em `PASS/legacy/platform/.env.local`, sobe
 PostgreSQL num volume Docker local, aplica as migrações e serve o mesmo site
 corporativo em `http://localhost:8765/`. A participação fica em
 `http://localhost:8765/participar/`. A aplicação escuta somente em loopback.

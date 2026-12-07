@@ -1,8 +1,8 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android { namespace = "org.cirvalt.core"; compileSdk = 35
     sourceSets.getByName("main").java.setSrcDirs(listOf(
-        "../../CORE/modules/camera/android",
-        "../../IMPACT/modules/operations/android",
+        "../../modules/camera/android",
+        "../../../IMPACT/modules/operations/android",
     ))
     defaultConfig {
         applicationId = "org.cirvalt.one"

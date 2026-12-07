@@ -1,11 +1,11 @@
 # Plataforma local de participação — P01
 
 Serve a apresentação CIRVALT existente, a página de participação e a API na
-mesma origem. O PostgreSQL usa o esquema versionado em `backend/migrations/`.
+mesma origem. O PostgreSQL usa o esquema versionado em `PASS/modules/platform/migrations/`.
 
 ## Iniciar
 
-    ./backend/platform/run-local.sh
+    ./PASS/modules/platform/run-local.sh
 
 O primeiro início cria `.env.local` com chaves aleatórias e permissões `0600`;
 essa configuração é ignorada pelo Git. Docker mantém a base num volume local.
@@ -30,9 +30,9 @@ terminal do notebook:
 
 ```sh
 set -a
-. backend/platform/.env.local
+. PASS/legacy/platform/.env.local
 set +a
-python backend/platform/grant_admin.py <e-mail-da-conta>
+python PASS/modules/platform/grant_admin.py <e-mail-da-conta>
 ```
 
 Sessões usam cookie HttpOnly, expiram em 12 horas e as operações administrativas validam CSRF.

@@ -31,8 +31,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 PLATFORM_DIR = HERE.parent
 CORE_ENTRY = REPO / "CORE" / "modules" / "station" / "runtime" / "server.py"
-SITE_DIR = REPO.parent / "Cirvalt" / "site"
-ENV_FILE = REPO / "backend" / "platform" / ".env.local"
+SITE_DIR = REPO.parent / "Cirvalt" / "IMPACT" / "site"
+ENV_FILE = REPO / "PASS" / "legacy" / "platform" / ".env.local"
 
 
 def read_private_env():

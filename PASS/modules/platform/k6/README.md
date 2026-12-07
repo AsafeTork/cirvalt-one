@@ -3,7 +3,7 @@
 This fixture is synthetic-only and must stay isolated from `cirvalt_p01` and the physical P01 Core.
 
 1. Create a separate PostgreSQL database named `cirvalt_p01_k6` and apply the normal migration.
-2. Load `backend/platform/.env.local` in a shell, replace only `CIRVALT_DATABASE_URL`'s database with `cirvalt_p01_k6`, then run `migrate.py` and `K6_SEED_COUNT=1000 python PASS/modules/platform/k6/seed.py`.
+2. Load `PASS/legacy/platform/.env.local` in a shell, replace only `CIRVALT_DATABASE_URL`'s database with `cirvalt_p01_k6`, then run `migrate.py` and `K6_SEED_COUNT=1000 python PASS/modules/platform/k6/seed.py`.
 3. Start the same FastAPI app on `127.0.0.1:8766` with trusted host `localhost,127.0.0.1`, origins `http://127.0.0.1:8766,http://localhost:8766`, and `CIRVALT_SITE_DIR` pointing to the main repository's `site/`.
 4. Run `k6 run --summary-export=PASS/modules/platform/k6/../../IMPACT/modules/evidence/load-test/summary.json PASS/modules/platform/k6/load.js`.
 
