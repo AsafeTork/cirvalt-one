@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-eac6d223-c8bc-47fc-9d8f-6ca6b4ea393e
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/grant_admin.py
+# CIRVALT MODULE: CV-PASS-SECTION-0d5f06c6-14b8-4870-89dc-b27625370d6c | Responsabilidade: PASS/modules/platform/grant_admin.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Grant the admin role to an existing local account by its login e-mail."""
 
 import base64

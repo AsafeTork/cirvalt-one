@@ -1,4 +1,5 @@
 -- CIRVALT MODULE
+-- CIRVALT MODULE: CV-CORE-SECTION-b7757fb8-fbc5-447d-842f-99e7f67742cc | Responsabilidade: schema. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 -- ID: CV-P01-CORE-604eedfe-914e-4c4c-ae4c-db3c70740a17
 -- DOMAIN: CORE
 -- PURPOSE: CORE/modules/station/runtime/schema.sql

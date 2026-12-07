@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-1a97876a-2da9-4510-9997-5af27aca1277
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/app.py
+# CIRVALT MODULE: CV-PASS-SECTION-535c58d2-788b-44e4-b113-f5b535789ae4 | Responsabilidade: PASS/modules/platform/app.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Same-origin participant account API backed by PostgreSQL."""
 
 import base64

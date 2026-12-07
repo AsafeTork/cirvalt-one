@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-24743a73-c485-4c58-860a-039d6b5b77f7
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/configure_local.py
+# CIRVALT MODULE: CV-PASS-SECTION-4c7c8c5f-2d9c-4735-a289-e1e41c52a0fc | Responsabilidade: PASS/modules/platform/configure_local.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Create private development credentials once; never print them."""
 
 import base64

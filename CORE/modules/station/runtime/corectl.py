@@ -3,6 +3,7 @@
 # ID: CV-P01-CORE-22d73e5e-c409-4139-bd7d-a7bbb6456b84
 # DOMAIN: CORE
 # PURPOSE: CORE/modules/station/runtime/corectl.py
+# CIRVALT MODULE: CV-CORE-SECTION-ee04d95c-b573-47a6-80f5-d80eaca2f1d0 | Responsabilidade: CORE/modules/station/runtime/corectl.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Offline administration for the local P01 CORE database."""
 
 import argparse

@@ -6,6 +6,7 @@
 
 // Copie para secrets.h e preencha localmente. secrets.h está no .gitignore.
 #define CIRVALT_WIFI_SSID "NOME_DA_REDE_LOCAL"
+// CIRVALT MODULE: CV-CORE-SECTION-86da379c-a3bc-49b8-8f4c-823c64e953b9 | Responsabilidade: firmware/esp32/secrets.example.h. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 #define CIRVALT_WIFI_PASSWORD ""
 
 #define CIRVALT_STATION_ID "one-p01"

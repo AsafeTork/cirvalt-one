@@ -6,6 +6,7 @@
  * Sem comandos de servo, decisões de rota ou créditos.
  * Configure firmware/secrets.h antes de compilar.
  */
+// CIRVALT MODULE: CV-CORE-SECTION-94bc4c63-5677-41be-8f66-ecd3b4edf757 | Responsabilidade: firmware/esp32/esp32.ino. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 #include <WiFi.h>
 #include <WiFiClient.h>
 #include <WiFiClientSecure.h>

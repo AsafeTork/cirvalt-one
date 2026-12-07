@@ -2,6 +2,7 @@
 // ID: CV-P01-NETWORK-bcbe9d75-c947-4e4b-a575-bee061b2b36b
 // DOMAIN: NETWORK
 // PURPOSE: NETWORK/adapters/cloud-worker/worker/index.js
+// CIRVALT MODULE: CV-NETWORK-SECTION-1e091eb7-2033-4d79-a689-6f07af79a543 | Responsabilidade: NETWORK/adapters/cloud-worker/worker/index.js. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 const API_PREFIX = "/v1/";
 const SESSION_TTL = 12 * 60 * 60;
 const GH_PAGES_ROOT = "https://asafetork.github.io/cirvalt-site";

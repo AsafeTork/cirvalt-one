@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-573cf653-1853-4f58-aa91-adc6ab4e09b4
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/k6/seed.py
+# CIRVALT MODULE: CV-PASS-SECTION-051d9af0-360a-44c8-9df5-a373d9c0d78e | Responsabilidade: PASS/modules/platform/k6/seed.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Create an isolated, synthetic-only ranking fixture for local k6 runs."""
 import base64
 import hashlib

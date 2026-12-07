@@ -1,3 +1,8 @@
+// CIRVALT MODULE
+// ID: CV-P01-CORE-FILE-071a0640-2661-46b2-a4e9-fd7677b433e9
+// DOMAIN: CORE
+// PURPOSE: Gradle build configuration for CORE/toolchain-android/app/build.gradle.kts
+// CIRVALT MODULE: CV-P01-CORE-SECTION-c1b39b9b-1396-4b46-b4a6-2c86edb01dca | Responsabilidade: Configure módulos, dependências e variantes do build Android; preserve os limites CORE/IMPACT.
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android { namespace = "org.cirvalt.core"; compileSdk = 35
     sourceSets.getByName("main").java.setSrcDirs(listOf(

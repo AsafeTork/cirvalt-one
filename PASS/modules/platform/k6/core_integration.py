@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-528924d0-fc37-4e9d-9961-0877111d365d
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/k6/core_integration.py
+# CIRVALT MODULE: CV-PASS-SECTION-cd206d24-c5cb-4e18-8594-da6e6ebaef0d | Responsabilidade: PASS/modules/platform/k6/core_integration.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Real local Platform/PostgreSQL ↔ Core integration using disposable fixtures.
 
 Requires the isolated cirvalt_p01_k6 DB, migrated platform schema and the local

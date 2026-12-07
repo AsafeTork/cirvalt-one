@@ -2,6 +2,7 @@
 // ID: CV-P01-NETWORK-e7ad4af7-efcf-43c5-bb7b-aac81949565a
 // DOMAIN: NETWORK
 // PURPOSE: android/app/src/main/java/org/cirvalt/core/AdminActivity.kt
+// CIRVALT MODULE: CV-NETWORK-SECTION-2430b090-079a-415e-9f76-da1418d01f92 | Responsabilidade: android/app/src/main/java/org/cirvalt/core/AdminActivity.kt. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 package org.cirvalt.core
 
 import android.app.Activity

@@ -1,4 +1,5 @@
 -- CIRVALT MODULE
+-- CIRVALT MODULE: CV-NETWORK-SECTION-4d0aff5f-8d1e-4449-9a21-2915849f70a6 | Responsabilidade: 0000 cloud admin. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 -- ID: CV-P01-NETWORK-20c32359-c55f-45d8-8106-749cddfe53d5
 -- DOMAIN: NETWORK
 -- PURPOSE: NETWORK/adapters/cloud-worker/drizzle/0000_cloud_admin.sql

@@ -2,6 +2,7 @@
 // ID: CV-P01-PASS-5684673b-d296-4ba8-933b-9f14631dc4fc
 // DOMAIN: PASS
 // PURPOSE: PASS/modules/platform/k6/load.js
+// CIRVALT MODULE: CV-PASS-SECTION-d971c213-5d9c-4d33-9985-0a19fcc83613 | Responsabilidade: PASS/modules/platform/k6/load.js. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 import http from 'k6/http';
 import { check } from 'k6';
 

@@ -3,6 +3,7 @@
 # ID: CV-P01-IMPACT-f930cbee-bdde-477c-af12-6cf0565b8a49
 # DOMAIN: IMPACT
 # PURPOSE: CORE/specifications/archive/receiver-experiment/cirvalt_core/server.py
+# CIRVALT MODULE: CV-IMPACT-SECTION-be878059-f685-49a1-9cd3-39b6b53cdfde | Responsabilidade: CORE/specifications/archive/receiver-experiment/cirvalt_core/server.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Small local CIRVALT CORE gateway: authenticated HTTP + bounded WebSocket + SQLite."""
 from __future__ import annotations
 

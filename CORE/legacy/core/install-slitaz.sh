@@ -4,6 +4,7 @@
 # DOMAIN: CORE
 # PURPOSE: CORE/modules/station/runtime/install-slitaz.sh
 # Install the offline CORE service on the CIRVALT P01 SliTaz notebook.
+# CIRVALT MODULE: CV-CORE-SECTION-ea92da07-185d-44a9-8bda-914688c98aeb | Responsabilidade: CORE/modules/station/runtime/install-slitaz.sh. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 set -eu
 cd "$(dirname "$0")"
 REPO_ROOT=$(CDPATH= cd -- "../.." && pwd)

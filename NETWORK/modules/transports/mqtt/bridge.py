@@ -2,6 +2,7 @@
 # ID: CV-P01-NETWORK-1c6bd45e-8445-4da7-92c4-edbeaf275847
 # DOMAIN: NETWORK
 # PURPOSE: NETWORK/modules/transports/mqtt/bridge.py
+# CIRVALT MODULE: CV-NETWORK-SECTION-bf27bdf2-5851-4106-8bb7-e44fe0c7b19a | Responsabilidade: NETWORK/modules/transports/mqtt/bridge.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Small MQTT 3.1.1 client for the offline-first station CORE (stdlib only)."""
 import json
 import socket

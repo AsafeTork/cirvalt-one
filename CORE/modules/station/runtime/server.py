@@ -3,6 +3,7 @@
 # ID: CV-P01-CORE-4a4403cc-c72b-496c-8ca3-6b0fcb9e90af
 # DOMAIN: CORE
 # PURPOSE: CORE/modules/station/runtime/server.py
+# CIRVALT MODULE: CV-CORE-SECTION-08a2976f-2d2d-48b2-b2d9-56cf5bcb1542 | Responsabilidade: CORE/modules/station/runtime/server.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Small offline-first HTTP service for the CIRVALT ONE P01 station.
 
 This service records local data and exposes status. It deliberately does not

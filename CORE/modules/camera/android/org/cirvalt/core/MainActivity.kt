@@ -2,6 +2,7 @@
 // ID: CV-P01-NETWORK-d4f4b3cd-e41b-4e58-afd0-5e89abd73ad6
 // DOMAIN: NETWORK
 // PURPOSE: android/app/src/main/java/org/cirvalt/core/MainActivity.kt
+// CIRVALT MODULE: CV-NETWORK-SECTION-4b2037a8-4d49-4bb5-88d0-21046e1a89d8 | Responsabilidade: android/app/src/main/java/org/cirvalt/core/MainActivity.kt. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 package org.cirvalt.core
 
 import ai.onnxruntime.OnnxTensor

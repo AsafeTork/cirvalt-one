@@ -1,4 +1,5 @@
 -- CIRVALT MODULE
+-- CIRVALT MODULE: CV-PASS-SECTION-15d4eef7-d5bc-4516-8b8a-f6fb1bcee4b6 | Responsabilidade: 0001 platform. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 -- ID: CV-P01-PASS-b927676a-55b9-457a-b7a2-e754ded4a2d8
 -- DOMAIN: PASS
 -- PURPOSE: PASS/modules/platform/migrations/0001_platform.sql

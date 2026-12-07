@@ -18,3 +18,8 @@ Código é temporário, de uso único e reserva uma sessão. Reinício/rede ause
 ## Modularização interna
 
 Arquivos extensos são divididos por seções `CIRVALT-ID` estáveis: configuração, persistência, protocolo, ciclo, API/estado, e entrada de processo. Extraia para arquivo menor quando isso reduzir importação lateral ou facilitar teste; mantenha o identificador no módulo que possuir a regra.
+## Regra de comentários identificados
+
+Todo arquivo-fonte contém um cabeçalho `CIRVALT MODULE` com ID único, domínio e propósito. Cada módulo funcional dentro do arquivo recebe outro comentário identificado no formato `CIRVALT MODULE: CV-... | Responsabilidade: ...`. A explicação registra o que o módulo possui, seus limites e como conversa com outros módulos; comentário genérico ou que apenas narra a linha seguinte não cumpre a regra.
+
+Separe módulos por responsabilidade e mantenha comentários junto do código que descrevem. Use português direto, termos do domínio, frases completas e IDs estáveis pesquisáveis com `rg`. Ao mover lógica, mova seu comentário e ID; ao criar responsabilidade nova, crie ID novo. Não reutilize IDs nem coloque credenciais ou dados pessoais em comentários. Testes de arquitetura verificam presença e unicidade dos IDs.

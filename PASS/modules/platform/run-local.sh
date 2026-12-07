@@ -3,6 +3,7 @@
 # ID: CV-P01-PASS-9b85ab65-2a9b-41b5-8b85-f2bcd3aa40b1
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/run-local.sh
+# CIRVALT MODULE: CV-PASS-SECTION-312e2e62-3211-4cbb-99fc-a0eb71dc94c2 | Responsabilidade: PASS/modules/platform/run-local.sh. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$HERE/../../.." && pwd)

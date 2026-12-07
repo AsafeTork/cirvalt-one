@@ -2,6 +2,7 @@
 # ID: CV-P01-PASS-05ba2e10-1b72-4b36-b7a9-31e001ae549d
 # DOMAIN: PASS
 # PURPOSE: PASS/modules/platform/migrate.py
+# CIRVALT MODULE: CV-PASS-SECTION-38f712b2-2be2-44c9-8200-dc2fad674bc5 | Responsabilidade: PASS/modules/platform/migrate.py. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 """Apply versioned PostgreSQL platform migrations once."""
 
 import os
