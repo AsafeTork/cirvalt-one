@@ -1,6 +1,1 @@
-fastapi>=0.128,<0.129
-uvicorn[standard]>=0.34,<1
-psycopg[binary,pool]>=3.2,<4
-argon2-cffi>=23,<26
-cryptography>=44,<47
-email-validator>=2.2,<3
+../../PASS/modules/platform/requirements.txt

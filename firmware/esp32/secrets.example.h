@@ -1,3 +1,4 @@
+// CIRVALT-ID: CV-P01-CORE-2c0bc5c0-59c7-47b2-9135-48d45e080537 | DOMAIN: CORE | PURPOSE: firmware/esp32/secrets.example.h
 #pragma once
 
 // Copie para secrets.h e preencha localmente. secrets.h está no .gitignore.

@@ -1,39 +1,5 @@
-"""Grant the admin role to an existing local account by its login e-mail."""
-
-import base64
-import hashlib
-import hmac
-import os
-import sys
-
-import psycopg
-
-
-def main():
-    if len(sys.argv) != 2 or "@" not in sys.argv[1]:
-        raise SystemExit("Usage: python grant_admin.py <account-email>")
-    secret = os.environ.get("CIRVALT_EMAIL_FINGERPRINT_KEY_B64", "")
-    dsn = os.environ.get("CIRVALT_DATABASE_URL", "")
-    if not secret or not dsn:
-        raise SystemExit("Load the local platform environment before running this command.")
-    key = base64.urlsafe_b64decode(secret)
-    if len(key) < 32:
-        raise SystemExit("The local account fingerprint key is invalid.")
-    email = sys.argv[1].strip().casefold()
-    fingerprint = hmac.new(key, email.encode("utf-8"), hashlib.sha256).digest()
-    with psycopg.connect(dsn) as conn:
-        user = conn.execute(
-            "SELECT id FROM users WHERE login_key_fingerprint=%s AND status='active'",
-            (fingerprint,),
-        ).fetchone()
-        if not user:
-            raise SystemExit("No active account matches that e-mail.")
-        conn.execute(
-            "INSERT INTO user_roles(user_id,role) VALUES(%s,'admin') "
-            "ON CONFLICT(user_id,role) DO NOTHING", (user[0],),
-        )
-    print("Admin role granted to the existing account.")
-
-
+# CIRVALT-ID: CV-P01-PASS-fa7fa4b2-9a59-4e4b-a14c-c653ed1b259e | DOMAIN: PASS | PURPOSE: backend/platform/grant_admin.py
+"""Compatibility launcher; implementation is owned by PASS."""
+from PASS.modules.platform.grant_admin import main
 if __name__ == "__main__":
     main()

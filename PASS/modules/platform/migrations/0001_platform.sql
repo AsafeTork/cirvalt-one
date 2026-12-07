@@ -1,3 +1,4 @@
+-- CIRVALT-ID: CV-P01-PASS-b927676a-55b9-457a-b7a2-e754ded4a2d8 | DOMAIN: PASS | PURPOSE: PASS/modules/platform/migrations/0001_platform.sql
 -- CIRVALT ONE platform schema. PostgreSQL 15+.
 -- Contains account/ranking data only; station-local events are first persisted by CORE.
 

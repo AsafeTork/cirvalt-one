@@ -1,7 +1,12 @@
 #!/bin/sh
+# CIRVALT-ID: CV-P01-CORE-b8babe0e-9cf3-431a-be9f-925a9dc6cf1e | DOMAIN: CORE | PURPOSE: backend/core/install-slitaz.sh
 # Install the offline CORE service on the CIRVALT P01 SliTaz notebook.
 set -eu
 cd "$(dirname "$0")"
+REPO_ROOT=$(CDPATH= cd -- "../.." && pwd)
+CORE_SOURCE="$REPO_ROOT/CORE/modules/station/runtime"
+MQTT_SOURCE="$REPO_ROOT/NETWORK/modules/transports/mqtt/bridge.py"
+BRAND_SOURCE="$REPO_ROOT/assets/brand/cirvalt-one-azul.svg"
 
 APP_DIR=/opt/cirvalt-core
 DATA_DIR=/var/lib/cirvalt-core
@@ -21,14 +26,15 @@ id cirvalt >/dev/null 2>&1 || {
     exit 1
 }
 
-mkdir -p "$APP_DIR/web" "$DATA_DIR" /etc/avahi/services
-install -o root -g root -m 0644 server.py "$APP_DIR/server.py"
-install -o root -g root -m 0644 mqtt_bridge.py "$APP_DIR/mqtt_bridge.py"
-install -o root -g root -m 0644 corectl.py "$APP_DIR/corectl.py"
-install -o root -g root -m 0644 schema.sql "$APP_DIR/schema.sql"
-install -o root -g root -m 0644 web/index.html "$APP_DIR/web/index.html"
-install -o root -g root -m 0644 web/station.html "$APP_DIR/web/station.html"
-install -o root -g root -m 0644 ../../assets/brand/cirvalt-one-azul.svg "$APP_DIR/web/cirvalt-one.svg"
+mkdir -p "$APP_DIR/web" "$APP_DIR/NETWORK/modules/transports/mqtt" "$DATA_DIR" /etc/avahi/services
+install -o root -g root -m 0644 "$CORE_SOURCE/server.py" "$APP_DIR/server.py"
+install -o root -g root -m 0644 "$MQTT_SOURCE" "$APP_DIR/mqtt_bridge.py"
+install -o root -g root -m 0644 "$MQTT_SOURCE" "$APP_DIR/NETWORK/modules/transports/mqtt/bridge.py"
+install -o root -g root -m 0644 "$CORE_SOURCE/corectl.py" "$APP_DIR/corectl.py"
+install -o root -g root -m 0644 "$CORE_SOURCE/schema.sql" "$APP_DIR/schema.sql"
+install -o root -g root -m 0644 "$CORE_SOURCE/web/index.html" "$APP_DIR/web/index.html"
+install -o root -g root -m 0644 "$CORE_SOURCE/web/station.html" "$APP_DIR/web/station.html"
+install -o root -g root -m 0644 "$BRAND_SOURCE" "$APP_DIR/web/cirvalt-one.svg"
 chmod 0755 "$APP_DIR"
 chown cirvalt:users "$DATA_DIR"
 chmod 0750 "$DATA_DIR"

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# CIRVALT-ID: CV-P01-NETWORK-ef37bae1-8dca-4892-ae84-31605bf92f3f | DOMAIN: NETWORK | PURPOSE: android/build-apks.sh
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ANDROID="$ROOT/android"

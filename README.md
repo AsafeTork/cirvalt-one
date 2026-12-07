@@ -1,35 +1,43 @@
 # CIRVALT ONE P01
 
-Projeto acadêmico de uma estação física para descarte comum e triagem de materiais recicláveis. O app Android de câmera, o CORE local, o firmware ESP32 e o modelo 3D são componentes do mesmo produto; não são quatro serviços independentes.
+Projeto acadêmico de uma estação para descarte comum e triagem assistida. O produto ONE reúne quatro capacidades coerentes: CORE, PASS, NETWORK e IMPACT.
 
-## Fonte de verdade
+## Começar
 
-- [`docs/P01_ESPECIFICACAO.md`](docs/P01_ESPECIFICACAO.md): produto, fluxo de uso, ranking, privacidade e limites.
-- [`docs/ARQUITETURA_BACKEND.md`](docs/ARQUITETURA_BACKEND.md): responsabilidades e contratos do backend, plataforma e CORE offline.
-- [`docs/NOTEBOOK_SSH.md`](docs/NOTEBOOK_SSH.md): preparação para acesso remoto autorizado ao notebook do projeto.
-- [`docs/ESP32_SIMULACAO_WOKWI.md`](docs/ESP32_SIMULACAO_WOKWI.md): leitura da representação isolada do ESP32 no Wokwi.
-- Modelo 3D de referência: `site/CIRVALT_P01_Visualizador_R47.html` no repositório corporativo irmão `AsafeTork/cirvalt`.
+- [`INDEX.md`](INDEX.md): mapa de arquitetura, dependências e IDs de diagnóstico.
+- [`CORE/core.md`](CORE/core.md): operação da estação offline, ciclo local e limites do ESP32.
+- [`PASS/pass.md`](PASS/pass.md): contas, sessão, associação ao código e ranking.
+- [`NETWORK/network.md`](NETWORK/network.md): MQTT, clientes Android, descoberta e API.
+- [`IMPACT/impact.md`](IMPACT/impact.md): observação, evidência e relatórios auditáveis.
 
-## Componentes
+## Especificação e decisões globais
 
-- `android/`: app da câmera e app Admin para gerenciamento e acompanhamento.
-- `backend/`: novo contrato e esquema inicial da plataforma; ainda não é uma API executável.
-- `CIRVALT_CORE` (repositório separado): CORE/classificador experimental, com transporte local e revisão; esse trabalho foi preservado.
-- `firmware/esp32/`: base de conectividade e telemetria; ainda não executa o ciclo mecânico completo.
-- O modelo 3D de referência é mantido no repositório corporativo; as páginas web que o publicavam foram retiradas do P01.
+- [`docs/P01_ESPECIFICACAO.md`](docs/P01_ESPECIFICACAO.md) é a fonte do fluxo de uso, requisitos, ranking, privacidade e limites. Esta refatoração não altera sua intenção nem a geometria.
+- [`docs/ARQUITETURA_BACKEND.md`](docs/ARQUITETURA_BACKEND.md) descreve fronteiras entre CORE offline e plataforma PASS.
+- O CORE local é dono do estado de operação e da fila offline; a plataforma PASS é dona de contas e ledger; NETWORK transporta dados; IMPACT apresenta medidas com proveniência.
+- Estado sem telemetria não significa pronto. Inferência não significa aceitação. Massa não calibrada não gera pontos. Eventos repetidos precisam ser idempotentes.
+- Falhas devem apontar domínio, `CIRVALT-ID`, caso de regressão, caminho e linha da asserção. `rg '<ID>'` localiza a unidade que precisa ser investigada.
+- Mudança estrutural e mudança de comportamento são revisadas separadamente. Contratos alterados exigem revisão dos consumidores e regressão.
+- Especificações, geometria e visualizador 3D são protegidos nesta refatoração. O visualizador permanece sem exibição em interfaces públicas.
 
-As antigas páginas estáticas de demonstração, o painel web de LEDs e o site de apresentação foram retirados do conjunto publicável. O app de câmera permanece para avaliação e integração posterior.
+## Rodar a plataforma local
+
+No Linux com Python, Docker e o repo corporativo irmão disponível:
+
+```bash
+./backend/platform/run-local.sh
+```
+
+O comando mantém configuração privada em `backend/platform/.env.local`; não a copie para Git ou mensagens. A API e PostgreSQL local são ambiente de desenvolvimento, não cadastro público. Os caminhos antigos em `backend/core/` e `backend/platform/` são lançadores de compatibilidade; implementação nova está nos quatro domínios.
+
+## Verificação
+
+```bash
+python -m py_compile CORE/modules/station/runtime/*.py NETWORK/modules/transports/mqtt/*.py PASS/modules/platform/*.py PASS/modules/platform/k6/*.py
+```
+
+A integração contra PostgreSQL exige o banco de fixture K6 preparado; não conecta à estação física. A simulação Wokwi não substitui firmware/hardware real. Para o plano de testes e limites veja as páginas de domínio e a especificação.
 
 ## Estado real
 
-O app da câmera ainda precisa ser revisto antes de integrar a nova API. O classificador está em desenvolvimento experimental no repositório separado `CIRVALT_CORE`; não se afirma que rode no telefone nem que esteja pronto para decidir depósitos. API/plataforma, CORE, Admin, firmware e estação física ainda precisam ser integrados segundo os contratos documentados. O modelo 3D é a referência testada do que se pretende alcançar; não é certificação de fabricação nem substitui ensaios físicos.
-
-`https://asafetork.github.io/cirvalt-site/p01/` já responde HTTP 404 após a retirada da página no espelho público. `https://cirvalt-one.pages.dev` ainda responde HTTP 200 e serve a publicação antiga; a conta Cloudflare do proprietário está bloqueada por cobrança, então não foi possível desligar o projeto nem publicar o 404. Não há cadastro, ranking ou coleta reais disponíveis hoje.
-
-## Execução local
-
-O novo CORE deverá rodar no notebook, persistir dados localmente e continuar o ciclo da estação sem internet. A API pública de contas e ranking é uma responsabilidade separada e não deve transformar o notebook em hospedagem pública. Consulte [`docs/ARQUITETURA_BACKEND.md`](docs/ARQUITETURA_BACKEND.md) antes de implementar uma conexão ou publicar serviço.
-
-## Segurança e privacidade
-
-Não use dados pessoais reais, credenciais, tokens ou imagens de participantes em demonstrações. A foto de perfil é opcional. Nenhum dado pessoal será público por padrão: perfil e foto no ranking dependem de escolha explícita, com campos públicos limitados ao necessário. O projeto precisa definir finalidade, base legal, retenção, canal de direitos e medidas de segurança antes de operar com participantes. Este documento descreve requisitos do produto; não é parecer jurídico nem declaração de conformidade à LGPD.
+O fluxo local de conta/perfil/ranking tem implementação PostgreSQL e o serviço CORE possui armazenamento SQLite/WAL e código temporário. Isso não certifica publicação pública, integração da câmera, inferência validada, comando completo do ESP32 nem ciclo mecânico físico. O projeto permanece acadêmico; não apresentar mock ou simulação como operação comprovada.

@@ -1,3 +1,4 @@
+-- CIRVALT-ID: CV-P01-NETWORK-20c32359-c55f-45d8-8106-749cddfe53d5 | DOMAIN: NETWORK | PURPOSE: backend/cloud-worker/drizzle/0000_cloud_admin.sql
 CREATE TABLE admin_users (
   id TEXT PRIMARY KEY,
   email_fingerprint TEXT NOT NULL UNIQUE,
