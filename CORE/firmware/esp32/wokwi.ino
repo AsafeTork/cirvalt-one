@@ -16,11 +16,12 @@
 #include <string.h>
 
 static const char CIRVALT_STATION_ID[] = "one-p01";
-static const char* WIFI_SSID = "Wokwi-GUEST";
+static const char* WIFI_SSID = "Wokwi-GUEST";  // simulador Wokwi (hardware real: SSID da rede local)
+static const char* WIFI_PASSWORD = "";  // senha do Wi-Fi (hardware real preencher; Wokwi-GUEST nao tem senha)
 static const char* MQTT_HOST = "broker.hivemq.com";
 static const uint16_t MQTT_PORT = 1883;
-static const char* MQTT_USERNAME = "";  // login do broker (preencher; vazio = anonimo)
-static const char* MQTT_PASSWORD = "";  // senha do broker (preencher; vazio = anonimo)
+static const char* MQTT_USERNAME = "P01";  // login do broker (preencher; vazio = anonimo)
+static const char* MQTT_PASSWORD = "P01G10";  // senha do broker (preencher; vazio = anonimo)
 static const char CIRVALT_FIRMWARE_VERSION[] = "p01-station-1";
 
 // Pinos do header do 3V3 na placa de 30 pinos (15 por lado).
@@ -194,7 +195,7 @@ void connectWifi() {
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.persistent(false);
-  WiFi.begin(WIFI_SSID, "");
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.println("Wi-Fi: conectando (credencial omitida)");
 }
 
