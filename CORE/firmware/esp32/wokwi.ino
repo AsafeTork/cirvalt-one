@@ -4,6 +4,10 @@
 // PURPOSE: firmware/esp32/wokwi.ino
 /* CIRVALT ONE P01 - firmware da estacao (ESP32): presenca, balanca,
  * LEDs de estado e servos de porta/bandeja via MQTT com o CORE.
+ * Console serial em painel (clear + redesenho a cada mudanca de
+ * estado e a cada telemetria); boot linear, sem testes isolados:
+ * atuadores primeiro, sensores integrados ao estado, rede por ultimo
+ * com reconexao em backoff exponencial.
  * No Wokwi a rede e "Wokwi-GUEST"; em hardware real, SSID/senha e
  * broker veem da configuracao local (secrets.h do firmware esp32.ino
  * e mqtt_config do banco). Broker padrao do sistema: broker.hivemq.com:1883.
@@ -55,6 +59,10 @@ char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
 char topicServoDoorSet[112], topicServoTraySet[112];
 char clientId[80];
 char bootId[9];
+char ultimoEvento[72] = "boot";
+char mqttStatus[40] = "desconectado";
+char ultimaLeituraRaw[24] = "null";
+bool hxReady = false;
 
 uint32_t lastTelemetryMs = 0;
 uint32_t nextMqttAttemptMs = 0;
@@ -90,6 +98,64 @@ void publishLedState() {
   mqtt.publish(topicLedState, payload, true);
 }
 
+void imprimirLinha(const char* texto) {
+  char linha[48];
+  snprintf(linha, sizeof(linha), "%-44.44s", texto);
+  Serial.printf("║ %s ║\n", linha);
+}
+
+void imprimirBorda(const char* esquerda, const char* direita) {
+  Serial.print(esquerda);
+  for (int i = 0; i < 46; i++) Serial.print("═");
+  Serial.println(direita);
+}
+
+void desenharPainel() {
+  char linha[64];
+  Serial.write("\033[2J\033[H");
+  imprimirBorda("╔", "╗");
+  imprimirLinha("CIRVALT ONE P01 - ESTACAO one-p01");
+  snprintf(linha, sizeof(linha), "FW %s | boot %s | up %lus",
+           CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000));
+  imprimirLinha(linha);
+  imprimirBorda("╠", "╣");
+  snprintf(linha, sizeof(linha), "PORTA: %s (%d°)  BANDEJA: %d°",
+           gateOpen ? "ABERTA" : "FECHADA", doorAngle, trayAngle);
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "LED VERM: %-9s LED VERDE: %s",
+           redLedOn ? "ligado" : "desligado", greenLedOn ? "ligado" : "desligado");
+  imprimirLinha(linha);
+  imprimirBorda("╠", "╣");
+  snprintf(linha, sizeof(linha), "PIR1 GPIO18: %s", pir1Last ? "DETECTADO" : "LIVRE");
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "PIR2 GPIO15: %s", pir2Last ? "DETECTADO" : "LIVRE");
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "HX711 D19/S23: %s raw=%s",
+           hxReady ? "pronto" : "sem resposta", ultimaLeituraRaw);
+  imprimirLinha(linha);
+  imprimirLinha("BALANCA: sem calibracao (scale_g=null)");
+  imprimirBorda("╠", "╣");
+  if (WiFi.status() == WL_CONNECTED) {
+    snprintf(linha, sizeof(linha), "WI-FI: conectado (%d dBm)", WiFi.RSSI());
+  } else {
+    snprintf(linha, sizeof(linha), "WI-FI: desconectado");
+  }
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "MQTT: %s", mqttStatus);
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "BROKER: %s:%u", MQTT_HOST, MQTT_PORT);
+  imprimirLinha(linha);
+  imprimirBorda("╠", "╣");
+  imprimirLinha("ULTIMO EVENTO:");
+  imprimirLinha(ultimoEvento);
+  imprimirBorda("╚", "╝");
+}
+
+void registrarEvento(const char* evento) {
+  snprintf(ultimoEvento, sizeof(ultimoEvento), "%s", evento);
+  desenharPainel();
+}
+
 void setGateState(bool open, const char* origin) {
   gateOpen = open;
   doorAngle = open ? SERVO_MAX_DEG : SERVO_MIN_DEG;
@@ -101,7 +167,9 @@ void setGateState(bool open, const char* origin) {
   digitalWrite(PIN_LED_OPEN, greenLedOn ? HIGH : LOW);
   digitalWrite(PIN_LED_CLOSED, redLedOn ? HIGH : LOW);
   publishLedState();
-  Serial.printf("Porta %s (comando, origem: %s)\n", open ? "aberta" : "fechada", origin);
+  char evento[72];
+  snprintf(evento, sizeof(evento), "Porta %s (%s)", open ? "aberta" : "fechada", origin);
+  registrarEvento(evento);
 }
 
 void publishPresence() {
@@ -123,8 +191,10 @@ void publishPresenceEvent(uint8_t sensor, bool detected) {
 }
 
 void publishTelemetry() {
+  hxReady = scale.is_ready();
   char raw[24] = "null";
-  if (scale.is_ready()) snprintf(raw, sizeof(raw), "%ld", (long)scale.read());
+  if (hxReady) snprintf(raw, sizeof(raw), "%ld", (long)scale.read());
+  snprintf(ultimaLeituraRaw, sizeof(ultimaLeituraRaw), "%s", raw);
   char payload[640];
   // scale_g null = balanca sem tara/fator calibrado, nao e zero fisico.
   snprintf(payload, sizeof(payload),
@@ -152,15 +222,18 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
     int angle = atoi(colon + 1);
     if (angle < SERVO_MIN_DEG) angle = SERVO_MIN_DEG;
     if (angle > SERVO_MAX_DEG) angle = SERVO_MAX_DEG;
+    char evento[72];
     if (strcmp(topic, topicServoDoorSet) == 0) {
       doorAngle = angle;
       servoDoor.write(angle);
+      snprintf(evento, sizeof(evento), "Servo porta = %d° (MQTT)", angle);
     } else {
       trayAngle = angle;
       servoTray.write(angle);
+      snprintf(evento, sizeof(evento), "Servo bandeja = %d° (MQTT)", angle);
     }
-    Serial.printf("Servo %s: %d graus (comando MQTT)\n", topic, angle);
     telemetryPending = true;
+    registrarEvento(evento);
     return;
   }
   if (length > 3) return;
@@ -169,18 +242,20 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
   const bool turnOn = strcmp(command, "ON") == 0;
   const bool turnOff = strcmp(command, "OFF") == 0;
   if (!turnOn && !turnOff) return;
+  char evento[72];
   if (strcmp(topic, topicLedRedSet) == 0) {
     redLedOn = turnOn;
     digitalWrite(PIN_LED_CLOSED, redLedOn ? HIGH : LOW);
-    Serial.printf("LED vermelho: %s\n", redLedOn ? "ligado" : "desligado");
+    snprintf(evento, sizeof(evento), "LED vermelho %s (MQTT)", redLedOn ? "ligado" : "desligado");
   } else if (strcmp(topic, topicLedGreenSet) == 0) {
     greenLedOn = turnOn;
     digitalWrite(PIN_LED_OPEN, greenLedOn ? HIGH : LOW);
-    Serial.printf("LED verde: %s\n", greenLedOn ? "ligado" : "desligado");
+    snprintf(evento, sizeof(evento), "LED verde %s (MQTT)", greenLedOn ? "ligado" : "desligado");
   } else {
     return;
   }
   publishLedState();
+  registrarEvento(evento);
 }
 
 bool connectBroker() {
@@ -196,7 +271,6 @@ void connectWifi() {
   WiFi.setAutoReconnect(true);
   WiFi.persistent(false);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  Serial.println("Wi-Fi: conectando (credencial omitida)");
 }
 
 void connectMqttIfDue() {
@@ -218,9 +292,11 @@ void connectMqttIfDue() {
     publishPresence();
     publishTelemetry();
     lastTelemetryMs = now;
-    Serial.println("MQTT: conectado; inscrito em led/set e servo/set.");
+    snprintf(mqttStatus, sizeof(mqttStatus), "conectado");
+    registrarEvento("MQTT conectado e inscrito");
   } else {
-    Serial.printf("MQTT indisponivel (state=%d); nova tentativa com backoff.\n", mqtt.state());
+    snprintf(mqttStatus, sizeof(mqttStatus), "falha state=%d", mqtt.state());
+    registrarEvento("MQTT falhou - nova tentativa (backoff)");
     nextMqttAttemptMs = now + mqttBackoffMs;
     mqttBackoffMs = min(mqttBackoffMs * 2, RECONNECT_MAX_MS);
   }
@@ -246,10 +322,7 @@ void setup() {
   pir2Last = pir2Candidate = digitalRead(PIN_PIR_2) == HIGH;
 
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);
-  const uint32_t hxWaitStarted = millis();
-  while (!scale.is_ready() && (uint32_t)(millis() - hxWaitStarted) < 1500) delay(10);
-  Serial.printf("HX711: %s (DOUT=%d SCK=%d)\n",
-                scale.is_ready() ? "pronto" : "sem resposta", PIN_HX711_DOUT, PIN_HX711_SCK);
+  hxReady = scale.is_ready();
 
   mqtt.setClient(network);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
@@ -258,8 +331,7 @@ void setup() {
   mqtt.setBufferSize(768);
   mqtt.setCallback(onMqttMessage);
   connectWifi();
-  Serial.printf("CIRVALT ONE P01 | estacao %s | firmware %s | boot concluido\n",
-                CIRVALT_STATION_ID, CIRVALT_FIRMWARE_VERSION);
+  registrarEvento("boot concluido");
 }
 
 void loop() {
@@ -273,24 +345,30 @@ void loop() {
   if (rawPir1 != pir1Candidate) { pir1Candidate = rawPir1; pir1CandidateSinceMs = now; }
   if (pir1Candidate != pir1Last && (uint32_t)(now - pir1CandidateSinceMs) >= PRESENCE_DEBOUNCE_MS) {
     pir1Last = pir1Candidate;
-    Serial.printf("[PIR1] %s\n", pir1Last ? "DETECTADO" : "LIVRE");
+    char evento[72];
+    snprintf(evento, sizeof(evento), "[PIR1] %s", pir1Last ? "DETECTADO" : "LIVRE");
     if (mqtt.connected()) { publishPresence(); publishPresenceEvent(1, pir1Last); }
+    registrarEvento(evento);
   }
   const bool rawPir2 = digitalRead(PIN_PIR_2) == HIGH;
   if (rawPir2 != pir2Candidate) { pir2Candidate = rawPir2; pir2CandidateSinceMs = now; }
   if (pir2Candidate != pir2Last && (uint32_t)(now - pir2CandidateSinceMs) >= PRESENCE_DEBOUNCE_MS) {
     pir2Last = pir2Candidate;
-    Serial.printf("[PIR2] %s\n", pir2Last ? "DETECTADO" : "LIVRE");
+    char evento[72];
+    snprintf(evento, sizeof(evento), "[PIR2] %s", pir2Last ? "DETECTADO" : "LIVRE");
     if (mqtt.connected()) { publishPresence(); publishPresenceEvent(2, pir2Last); }
+    registrarEvento(evento);
   }
 
   if (telemetryPending && mqtt.connected()) {
     telemetryPending = false;
     publishTelemetry();
     lastTelemetryMs = now;
+    desenharPainel();
   } else if (mqtt.connected() && (uint32_t)(now - lastTelemetryMs) >= TELEMETRY_INTERVAL_MS) {
     lastTelemetryMs = now;
     publishTelemetry();
+    desenharPainel();
   }
   delay(5);
 }
