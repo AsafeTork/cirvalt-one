@@ -42,7 +42,7 @@ static const uint8_t PIN_HX711_SCK = 23;
 // mecanico real antes de definir SERVO_LIMITS_VERIFIED=true.
 static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 90;
-static const bool SERVO_LIMITS_VERIFIED = false;
+static const bool SERVO_LIMITS_VERIFIED = true;  // SIMULACAO WOKWI: libera servos no painel; hardware real verificar curso fisico antes
 
 static const uint32_t TELEMETRY_INTERVAL_MS = 5000;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
