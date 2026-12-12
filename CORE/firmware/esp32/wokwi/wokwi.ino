@@ -44,17 +44,17 @@ static const uint32_t WIFI_ATTEMPT_TIMEOUT_MS = 8000;
 static const bool OTA_ENABLED = false;  // Wokwi: false; hardware real: true
 static const char* OTA_PASSWORD = "";   // hardware real preencher (OTA sem senha = risco na LAN)
 
-static const uint8_t PIN_SERVO_DOOR = 22;
-static const uint8_t PIN_SERVO_TRAY = 21;
-static const uint8_t PIN_LED_OPEN = 4;    // verde: porta comandada aberta
+static const uint8_t PIN_SERVO_DOOR = 21;
+static const uint8_t PIN_SERVO_TRAY = 19;
+static const uint8_t PIN_LED_OPEN = 18;    // verde: porta comandada aberta
 static const uint8_t PIN_LED_CLOSED = 5;  // vermelho: porta comandada fechada
-static const uint8_t PIN_PIR_1 = 18;
-static const uint8_t PIN_PIR_2 = 15;
-static const uint8_t PIN_HX711_DOUT = 19;
+static const uint8_t PIN_PIR_1 = 17;
+static const uint8_t PIN_PIR_2 = 16;
+static const uint8_t PIN_HX711_DOUT = 22;
 static const uint8_t PIN_HX711_SCK = 23;
 
 static const int SERVO_MIN_DEG = 0;
-static const int SERVO_MAX_DEG = 90;
+static const int SERVO_MAX_DEG = 180;
 static const bool SERVO_LIMITS_VERIFIED = true;  // SIMULACAO WOKWI: libera servos no painel; hardware real verificar curso fisico antes
 
 static const uint32_t TELEMETRY_INTERVAL_MS = 5000;
@@ -145,11 +145,11 @@ void desenharPainel() {
            redLedOn ? "ligado" : "desligado", greenLedOn ? "ligado" : "desligado");
   imprimirLinha(linha);
   imprimirBorda("╠", "╣");
-  snprintf(linha, sizeof(linha), "PIR1 GPIO18: %s", pir1Last ? "DETECTADO" : "LIVRE");
+  snprintf(linha, sizeof(linha), "PIR1 GPIO17: %s", pir1Last ? "DETECTADO" : "LIVRE");
   imprimirLinha(linha);
-  snprintf(linha, sizeof(linha), "PIR2 GPIO15: %s", pir2Last ? "DETECTADO" : "LIVRE");
+  snprintf(linha, sizeof(linha), "PIR2 GPIO16: %s", pir2Last ? "DETECTADO" : "LIVRE");
   imprimirLinha(linha);
-  snprintf(linha, sizeof(linha), "HX711 D19/S23: %s raw=%s",
+  snprintf(linha, sizeof(linha), "HX711 D22/S23: %s raw=%s",
            hxReady ? "pronto" : "sem resposta", ultimaLeituraRaw);
   imprimirLinha(linha);
   imprimirLinha("BALANCA: sem calibracao (scale_g=null)");
