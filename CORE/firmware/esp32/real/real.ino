@@ -55,7 +55,7 @@ static const uint8_t PIN_HX711_SCK = 23;
 
 static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 90;
-static const bool SERVO_LIMITS_VERIFIED = false;  // hardware real: verificar curso fisico antes de liberar no painel
+static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no hardware real (2026-12-12); limites demo 0-90  // hardware real: verificar curso fisico antes de liberar no painel
 
 static const uint32_t TELEMETRY_INTERVAL_MS = 5000;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
