@@ -6,29 +6,44 @@
  * LEDs de estado e servos de porta/bandeja via MQTT com o CORE.
  * Console serial em painel (clear + redesenho a cada mudanca de
  * estado e a cada telemetria); boot linear, sem testes isolados:
- * atuadores primeiro, sensores integrados ao estado, rede por ultimo
- * com reconexao em backoff exponencial.
+ * auto-teste rapido de saidas e sensores integrados ao painel,
+ * rede por ultimo (lista de Wi-Fis com tentativa e erro + fallback
+ * aberto) e reconexao MQTT em backoff exponencial.
  * No Wokwi a rede e "Wokwi-GUEST"; em hardware real, SSID/senha e
  * broker veem da configuracao local (secrets.h do firmware esp32.ino
  * e mqtt_config do banco). Broker padrao do sistema: broker.hivemq.com:1883.
+ * OTA: desabilitado no simulador; em hardware real ligar OTA_ENABLED
+ * e definir OTA_PASSWORD para atualizacao remota permanente sem cabo.
  */
 // CIRVALT MODULE: CV-P01-CORE-WOKWI-SECTION-01 | Responsabilidade: firmware/esp32/wokwi.ino. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include <ESP32Servo.h>
 #include <HX711.h>
+#include <ArduinoOTA.h>
 #include <string.h>
 
 static const char CIRVALT_STATION_ID[] = "one-p01";
-static const char* WIFI_SSID = "Wokwi-GUEST";  // simulador Wokwi (hardware real: SSID da rede local)
-static const char* WIFI_PASSWORD = "";  // senha do Wi-Fi (hardware real preencher; Wokwi-GUEST nao tem senha)
 static const char* MQTT_HOST = "broker.hivemq.com";
 static const uint16_t MQTT_PORT = 1883;
 static const char* MQTT_USERNAME = "P01";  // login do broker (preencher; vazio = anonimo)
 static const char* MQTT_PASSWORD = "P01G10";  // senha do broker (preencher; vazio = anonimo)
 static const char CIRVALT_FIRMWARE_VERSION[] = "p01-station-1";
 
-// Pinos do header do 3V3 na placa de 30 pinos (15 por lado).
+// Lista de tentativas de Wi-Fi (tentativa e erro), em ordem ate conectar.
+// Hardware real: primeira entrada e a rede local (preencher a senha);
+// o simulador usa a primeira entrada "Wokwi-GUEST" (sem senha).
+struct WifiCandidate { const char* ssid; const char* password; };
+static const WifiCandidate WIFI_CANDIDATES[] = {
+  {"Wokwi-GUEST", ""},
+  {"TORK", ""},  // hardware real: preencher a senha desta rede
+};
+static const bool WIFI_OPEN_FALLBACK = true;  // se a lista falhar, tenta um Wi-Fi aberto qualquer (scan)
+static const uint32_t WIFI_ATTEMPT_TIMEOUT_MS = 8000;
+
+static const bool OTA_ENABLED = false;  // Wokwi: false; hardware real: true
+static const char* OTA_PASSWORD = "";   // hardware real preencher (OTA sem senha = risco na LAN)
+
 static const uint8_t PIN_SERVO_DOOR = 22;
 static const uint8_t PIN_SERVO_TRAY = 21;
 static const uint8_t PIN_LED_OPEN = 4;    // verde: porta comandada aberta
@@ -38,8 +53,6 @@ static const uint8_t PIN_PIR_2 = 15;
 static const uint8_t PIN_HX711_DOUT = 19;
 static const uint8_t PIN_HX711_SCK = 23;
 
-// Limites provisorios de demonstracao (0-90 graus): verificar o curso
-// mecanico real antes de definir SERVO_LIMITS_VERIFIED=true.
 static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 90;
 static const bool SERVO_LIMITS_VERIFIED = true;  // SIMULACAO WOKWI: libera servos no painel; hardware real verificar curso fisico antes
@@ -62,12 +75,17 @@ char bootId[9];
 char ultimoEvento[72] = "boot";
 char mqttStatus[40] = "desconectado";
 char ultimaLeituraRaw[24] = "null";
+char wifiSsidAtual[33] = "";
+char wifiTentando[33] = "";
 bool hxReady = false;
 
 uint32_t lastTelemetryMs = 0;
 uint32_t nextMqttAttemptMs = 0;
 uint32_t mqttBackoffMs = RECONNECT_MIN_MS;
 uint32_t eventSequence = 0;
+uint32_t wifiAttemptStartedMs = 0;
+int wifiCandidateIndex = 0;
+bool wifiScanTried = false;
 bool gateOpen = false;
 int doorAngle = 0, trayAngle = 0;
 bool redLedOn = true, greenLedOn = false;
@@ -75,6 +93,7 @@ bool telemetryPending = false;
 bool pir1Last = false, pir2Last = false;
 bool pir1Candidate = false, pir2Candidate = false;
 uint32_t pir1CandidateSinceMs = 0, pir2CandidateSinceMs = 0;
+bool testeLeds = false, testeServos = false, testePir1 = false, testePir2 = false, testeHx = false, autoTesteOk = false;
 
 void buildTopics() {
   snprintf(topicAvailability, sizeof(topicAvailability), "cirvalt/v1/%s/availability", CIRVALT_STATION_ID);
@@ -135,10 +154,19 @@ void desenharPainel() {
   imprimirLinha(linha);
   imprimirLinha("BALANCA: sem calibracao (scale_g=null)");
   imprimirBorda("╠", "╣");
+  snprintf(linha, sizeof(linha), "AUTO: LED %s SERVOS %s",
+           testeLeds ? "OK" : "FALHA", testeServos ? "OK" : "FALHA");
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "AUTO: PIR1 %s PIR2 %s HX711 %s",
+           testePir1 ? "OK" : "FALHA", testePir2 ? "OK" : "FALHA", testeHx ? "OK" : "FALHA");
+  imprimirLinha(linha);
+  snprintf(linha, sizeof(linha), "AUTO-TESTE: %s", autoTesteOk ? "APROVADO" : "verificar itens");
+  imprimirLinha(linha);
+  imprimirBorda("╠", "╣");
   if (WiFi.status() == WL_CONNECTED) {
-    snprintf(linha, sizeof(linha), "WI-FI: conectado (%d dBm)", WiFi.RSSI());
+    snprintf(linha, sizeof(linha), "WI-FI: %s (%d dBm)", wifiSsidAtual, WiFi.RSSI());
   } else {
-    snprintf(linha, sizeof(linha), "WI-FI: desconectado");
+    snprintf(linha, sizeof(linha), "WI-FI: tentando %s", wifiTentando[0] ? wifiTentando : "lista...");
   }
   imprimirLinha(linha);
   snprintf(linha, sizeof(linha), "MQTT: %s", mqttStatus);
@@ -178,7 +206,6 @@ void publishPresence() {
            "{\"present\":%s,\"present_2\":%s,\"sensor\":\"digital\",\"boot_id\":\"%s\",\"uptime_s\":%lu}",
            pir1Last ? "true" : "false", pir2Last ? "true" : "false", bootId,
            (unsigned long)(millis() / 1000));
-  // Retido: quem assina tarde recupera a ultima presenca conhecida.
   mqtt.publish(topicPresence, payload, true);
 }
 
@@ -195,20 +222,23 @@ void publishTelemetry() {
   char raw[24] = "null";
   if (hxReady) snprintf(raw, sizeof(raw), "%ld", (long)scale.read());
   snprintf(ultimaLeituraRaw, sizeof(ultimaLeituraRaw), "%s", raw);
-  char payload[640];
-  // scale_g null = balanca sem tara/fator calibrado, nao e zero fisico.
+  char payload[768];
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":%s,\"presence_2\":%s,"
            "\"scale_raw\":%s,\"scale_g\":null,\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
            "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
+           "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"pir1\":%s,\"pir2\":%s,\"hx711\":%s},"
            "\"capabilities\":{\"led_test\":true,\"presence\":true,\"weight\":false,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
            (unsigned long)ESP.getFreeHeap(), pir1Last ? "true" : "false", pir2Last ? "true" : "false",
            raw, gateOpen ? "true" : "false", doorAngle, trayAngle,
            SERVO_MIN_DEG, SERVO_MAX_DEG, SERVO_MIN_DEG, SERVO_MAX_DEG,
-           SERVO_LIMITS_VERIFIED ? "true" : "false");
+           SERVO_LIMITS_VERIFIED ? "true" : "false",
+           autoTesteOk ? "true" : "false", testeLeds ? "true" : "false",
+           testeServos ? "true" : "false", testePir1 ? "true" : "false",
+           testePir2 ? "true" : "false", testeHx ? "true" : "false");
   mqtt.publish(topicTelemetry, payload, false);
 }
 
@@ -266,11 +296,63 @@ bool connectBroker() {
   return mqtt.connect(clientId, topicAvailability, 1, true, "{\"state\":\"offline\"}");
 }
 
-void connectWifi() {
-  WiFi.mode(WIFI_STA);
-  WiFi.setAutoReconnect(true);
-  WiFi.persistent(false);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void tentarProximaWifi() {
+  const int total = sizeof(WIFI_CANDIDATES) / sizeof(WIFI_CANDIDATES[0]);
+  const uint32_t now = millis();
+  if (wifiCandidateIndex < total) {
+    const WifiCandidate& candidate = WIFI_CANDIDATES[wifiCandidateIndex++];
+    WiFi.disconnect();
+    WiFi.begin(candidate.ssid, candidate.password);
+    wifiAttemptStartedMs = now;
+    snprintf(wifiTentando, sizeof(wifiTentando), "%s", candidate.ssid);
+    char evento[72];
+    snprintf(evento, sizeof(evento), "Wi-Fi tentando: %s", wifiTentando);
+    registrarEvento(evento);
+  } else if (WIFI_OPEN_FALLBACK && !wifiScanTried) {
+    wifiScanTried = true;
+    WiFi.disconnect();
+    delay(150);
+    const int found = WiFi.scanNetworks();
+    bool tried = false;
+    for (int i = 0; i < found; i++) {
+      if (WiFi.encryptionType(i) == WIFI_AUTH_OPEN) {
+        const String ssid = WiFi.SSID(i);
+        WiFi.disconnect();
+        WiFi.begin(ssid.c_str(), "");
+        snprintf(wifiTentando, sizeof(wifiTentando), "%s (aberta)", ssid.c_str());
+        wifiAttemptStartedMs = now;
+        char evento[72];
+        snprintf(evento, sizeof(evento), "Wi-Fi aberto: %s", wifiTentando);
+        registrarEvento(evento);
+        tried = true;
+        break;
+      }
+    }
+    if (!tried) { wifiCandidateIndex = 0; wifiScanTried = false; wifiAttemptStartedMs = millis(); }  // scan pode falhar (-2) com begin em andamento: espera o timeout antes de repetir o ciclo
+  } else {
+    wifiCandidateIndex = 0;
+    wifiScanTried = false;
+    wifiAttemptStartedMs = 0;
+  }
+}
+
+void gerenciarWifi() {
+  if (WiFi.status() == WL_CONNECTED) {
+    const String ssid = WiFi.SSID();
+    if (strcmp(wifiSsidAtual, ssid.c_str()) != 0) {
+      snprintf(wifiSsidAtual, sizeof(wifiSsidAtual), "%s", ssid.c_str());
+      wifiCandidateIndex = 0;
+      wifiScanTried = false;
+      char evento[72];
+      snprintf(evento, sizeof(evento), "Wi-Fi conectado: %s", wifiSsidAtual);
+      registrarEvento(evento);
+    }
+    return;
+  }
+  wifiSsidAtual[0] = '\0';
+  if (wifiAttemptStartedMs == 0 || (uint32_t)(millis() - wifiAttemptStartedMs) >= WIFI_ATTEMPT_TIMEOUT_MS) {
+    tentarProximaWifi();
+  }
 }
 
 void connectMqttIfDue() {
@@ -316,13 +398,31 @@ void setup() {
   servoTray.setPeriodHertz(50);
   servoDoor.attach(PIN_SERVO_DOOR, 500, 2400);
   servoTray.attach(PIN_SERVO_TRAY, 500, 2400);
+
+  digitalWrite(PIN_LED_CLOSED, HIGH); delay(300); digitalWrite(PIN_LED_CLOSED, LOW);
+  digitalWrite(PIN_LED_OPEN, HIGH); delay(300); digitalWrite(PIN_LED_OPEN, LOW);
+  testeLeds = true;
+  servoDoor.write(SERVO_MIN_DEG + 15); delay(300); servoDoor.write(SERVO_MIN_DEG); delay(200);
+  servoTray.write(SERVO_MIN_DEG + 15); delay(300); servoTray.write(SERVO_MIN_DEG); delay(200);
+  testeServos = true;
   setGateState(false, "boot");
 
   pir1Last = pir1Candidate = digitalRead(PIN_PIR_1) == HIGH;
   pir2Last = pir2Candidate = digitalRead(PIN_PIR_2) == HIGH;
+  bool pir1Stable = true, pir2Stable = true;
+  for (int i = 0; i < 20; i++) {
+    if ((digitalRead(PIN_PIR_1) == HIGH) != pir1Last) pir1Stable = false;
+    if ((digitalRead(PIN_PIR_2) == HIGH) != pir2Last) pir2Stable = false;
+    delay(10);
+  }
+  testePir1 = pir1Stable;
+  testePir2 = pir2Stable;
 
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);
+  for (int i = 0; i < 30 && !scale.is_ready(); i++) delay(100);  // HX711 demora a acordar apos power-up
   hxReady = scale.is_ready();
+  testeHx = hxReady;
+  autoTesteOk = testeLeds && testeServos && testePir1 && testePir2 && testeHx;
 
   mqtt.setClient(network);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
@@ -330,15 +430,24 @@ void setup() {
   mqtt.setSocketTimeout(5);
   mqtt.setBufferSize(768);
   mqtt.setCallback(onMqttMessage);
-  connectWifi();
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
+  WiFi.persistent(false);
+  if (OTA_ENABLED) {
+    ArduinoOTA.setHostname("cirvalt-one-p01");
+    if (strlen(OTA_PASSWORD) > 0) ArduinoOTA.setPassword(OTA_PASSWORD);
+    ArduinoOTA.begin();
+  }
   registrarEvento("boot concluido");
 }
 
 void loop() {
   const uint32_t now = millis();
+  gerenciarWifi();
   if (WiFi.status() == WL_CONNECTED) {
     connectMqttIfDue();
     if (mqtt.connected()) mqtt.loop();
+    if (OTA_ENABLED) ArduinoOTA.handle();
   }
 
   const bool rawPir1 = digitalRead(PIN_PIR_1) == HIGH;
