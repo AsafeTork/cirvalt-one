@@ -48,8 +48,6 @@ static const uint8_t PIN_SERVO_DOOR = 21;
 static const uint8_t PIN_SERVO_TRAY = 19;
 static const uint8_t PIN_LED_OPEN = 18;    // verde: porta comandada aberta
 static const uint8_t PIN_LED_CLOSED = 5;  // vermelho: porta comandada fechada
-static const uint8_t PIN_PIR_1 = 17;
-static const uint8_t PIN_PIR_2 = 16;
 static const uint8_t PIN_HX711_DOUT = 22;
 static const uint8_t PIN_HX711_SCK = 23;
 
@@ -82,7 +80,6 @@ bool hxReady = false;
 uint32_t lastTelemetryMs = 0;
 uint32_t nextMqttAttemptMs = 0;
 uint32_t mqttBackoffMs = RECONNECT_MIN_MS;
-uint32_t eventSequence = 0;
 uint32_t wifiAttemptStartedMs = 0;
 int wifiCandidateIndex = 0;
 bool wifiScanTried = false;
@@ -90,10 +87,7 @@ bool gateOpen = false;
 int doorAngle = 0, trayAngle = 0;
 bool redLedOn = true, greenLedOn = false;
 bool telemetryPending = false;
-bool pir1Last = false, pir2Last = false;
-bool pir1Candidate = false, pir2Candidate = false;
-uint32_t pir1CandidateSinceMs = 0, pir2CandidateSinceMs = 0;
-bool testeLeds = false, testeServos = false, testePir1 = false, testePir2 = false, testeHx = false, autoTesteOk = false;
+bool testeLeds = false, testeServos = false, testeHx = false, autoTesteOk = false;
 
 void buildTopics() {
   snprintf(topicAvailability, sizeof(topicAvailability), "cirvalt/v1/%s/availability", CIRVALT_STATION_ID);
@@ -145,10 +139,6 @@ void desenharPainel() {
            redLedOn ? "ligado" : "desligado", greenLedOn ? "ligado" : "desligado");
   imprimirLinha(linha);
   imprimirBorda("╠", "╣");
-  snprintf(linha, sizeof(linha), "PIR1 GPIO17: %s", pir1Last ? "DETECTADO" : "LIVRE");
-  imprimirLinha(linha);
-  snprintf(linha, sizeof(linha), "PIR2 GPIO16: %s", pir2Last ? "DETECTADO" : "LIVRE");
-  imprimirLinha(linha);
   snprintf(linha, sizeof(linha), "HX711 D22/S23: %s raw=%s",
            hxReady ? "pronto" : "sem resposta", ultimaLeituraRaw);
   imprimirLinha(linha);
@@ -157,8 +147,7 @@ void desenharPainel() {
   snprintf(linha, sizeof(linha), "AUTO: LED %s SERVOS %s",
            testeLeds ? "OK" : "FALHA", testeServos ? "OK" : "FALHA");
   imprimirLinha(linha);
-  snprintf(linha, sizeof(linha), "AUTO: PIR1 %s PIR2 %s HX711 %s",
-           testePir1 ? "OK" : "FALHA", testePir2 ? "OK" : "FALHA", testeHx ? "OK" : "FALHA");
+  snprintf(linha, sizeof(linha), "AUTO: HX711 %s", testeHx ? "OK" : "FALHA");
   imprimirLinha(linha);
   snprintf(linha, sizeof(linha), "AUTO-TESTE: %s", autoTesteOk ? "APROVADO" : "verificar itens");
   imprimirLinha(linha);
@@ -200,23 +189,6 @@ void setGateState(bool open, const char* origin) {
   registrarEvento(evento);
 }
 
-void publishPresence() {
-  char payload[160];
-  snprintf(payload, sizeof(payload),
-           "{\"present\":%s,\"present_2\":%s,\"sensor\":\"digital\",\"boot_id\":\"%s\",\"uptime_s\":%lu}",
-           pir1Last ? "true" : "false", pir2Last ? "true" : "false", bootId,
-           (unsigned long)(millis() / 1000));
-  mqtt.publish(topicPresence, payload, true);
-}
-
-void publishPresenceEvent(uint8_t sensor, bool detected) {
-  char payload[224];
-  snprintf(payload, sizeof(payload),
-           "{\"event_id\":\"%s-%lu\",\"type\":\"presence_change\",\"sensor\":\"pir%u\",\"present\":%s,\"deposit_confirmed\":false}",
-           bootId, (unsigned long)++eventSequence, sensor, detected ? "true" : "false");
-  mqtt.publish(topicEvent, payload, false);
-}
-
 void publishTelemetry() {
   hxReady = scale.is_ready();
   char raw[24] = "null";
@@ -225,20 +197,19 @@ void publishTelemetry() {
   char payload[768];
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
-           "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":%s,\"presence_2\":%s,"
+           "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":null,\"presence_2\":null,"
            "\"scale_raw\":%s,\"scale_g\":null,\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
            "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
-           "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"pir1\":%s,\"pir2\":%s,\"hx711\":%s},"
-           "\"capabilities\":{\"led_test\":true,\"presence\":true,\"weight\":false,\"servo_control\":true}}",
+           "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"hx711\":%s},"
+           "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":false,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
-           (unsigned long)ESP.getFreeHeap(), pir1Last ? "true" : "false", pir2Last ? "true" : "false",
+           (unsigned long)ESP.getFreeHeap(),
            raw, gateOpen ? "true" : "false", doorAngle, trayAngle,
            SERVO_MIN_DEG, SERVO_MAX_DEG, SERVO_MIN_DEG, SERVO_MAX_DEG,
            SERVO_LIMITS_VERIFIED ? "true" : "false",
            autoTesteOk ? "true" : "false", testeLeds ? "true" : "false",
-           testeServos ? "true" : "false", testePir1 ? "true" : "false",
-           testePir2 ? "true" : "false", testeHx ? "true" : "false");
+           testeServos ? "true" : "false", testeHx ? "true" : "false");
   mqtt.publish(topicTelemetry, payload, false);
 }
 
@@ -371,7 +342,7 @@ void connectMqttIfDue() {
     mqtt.subscribe(topicServoDoorSet, 0);
     mqtt.subscribe(topicServoTraySet, 0);
     publishLedState();
-    publishPresence();
+    { char pres[128]; snprintf(pres, sizeof(pres), "{\"present\":null,\"present_2\":null,\"sensor\":\"removed\",\"boot_id\":\"%s\",\"uptime_s\":%lu}", bootId, (unsigned long)(millis() / 1000)); mqtt.publish(topicPresence, pres, true); }
     publishTelemetry();
     lastTelemetryMs = now;
     snprintf(mqttStatus, sizeof(mqttStatus), "conectado");
@@ -391,8 +362,6 @@ void setup() {
 
   pinMode(PIN_LED_OPEN, OUTPUT);
   pinMode(PIN_LED_CLOSED, OUTPUT);
-  pinMode(PIN_PIR_1, INPUT);
-  pinMode(PIN_PIR_2, INPUT);
 
   servoDoor.setPeriodHertz(50);
   servoTray.setPeriodHertz(50);
@@ -407,22 +376,11 @@ void setup() {
   testeServos = true;
   setGateState(false, "boot");
 
-  pir1Last = pir1Candidate = digitalRead(PIN_PIR_1) == HIGH;
-  pir2Last = pir2Candidate = digitalRead(PIN_PIR_2) == HIGH;
-  bool pir1Stable = true, pir2Stable = true;
-  for (int i = 0; i < 20; i++) {
-    if ((digitalRead(PIN_PIR_1) == HIGH) != pir1Last) pir1Stable = false;
-    if ((digitalRead(PIN_PIR_2) == HIGH) != pir2Last) pir2Stable = false;
-    delay(10);
-  }
-  testePir1 = pir1Stable;
-  testePir2 = pir2Stable;
-
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);
   for (int i = 0; i < 30 && !scale.is_ready(); i++) delay(100);  // HX711 demora a acordar apos power-up
   hxReady = scale.is_ready();
   testeHx = hxReady;
-  autoTesteOk = testeLeds && testeServos && testePir1 && testePir2 && testeHx;
+  autoTesteOk = testeLeds && testeServos && testeHx;
 
   mqtt.setClient(network);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
@@ -448,25 +406,6 @@ void loop() {
     connectMqttIfDue();
     if (mqtt.connected()) mqtt.loop();
     if (OTA_ENABLED) ArduinoOTA.handle();
-  }
-
-  const bool rawPir1 = digitalRead(PIN_PIR_1) == HIGH;
-  if (rawPir1 != pir1Candidate) { pir1Candidate = rawPir1; pir1CandidateSinceMs = now; }
-  if (pir1Candidate != pir1Last && (uint32_t)(now - pir1CandidateSinceMs) >= PRESENCE_DEBOUNCE_MS) {
-    pir1Last = pir1Candidate;
-    char evento[72];
-    snprintf(evento, sizeof(evento), "[PIR1] %s", pir1Last ? "DETECTADO" : "LIVRE");
-    if (mqtt.connected()) { publishPresence(); publishPresenceEvent(1, pir1Last); }
-    registrarEvento(evento);
-  }
-  const bool rawPir2 = digitalRead(PIN_PIR_2) == HIGH;
-  if (rawPir2 != pir2Candidate) { pir2Candidate = rawPir2; pir2CandidateSinceMs = now; }
-  if (pir2Candidate != pir2Last && (uint32_t)(now - pir2CandidateSinceMs) >= PRESENCE_DEBOUNCE_MS) {
-    pir2Last = pir2Candidate;
-    char evento[72];
-    snprintf(evento, sizeof(evento), "[PIR2] %s", pir2Last ? "DETECTADO" : "LIVRE");
-    if (mqtt.connected()) { publishPresence(); publishPresenceEvent(2, pir2Last); }
-    registrarEvento(evento);
   }
 
   if (telemetryPending && mqtt.connected()) {
