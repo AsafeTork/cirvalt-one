@@ -60,7 +60,7 @@ static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no h
 // Margem de erro observada com a celula solta: 13,80 g (o zero deriva conforme a posicao da celula).
 static const float HX_TARE_OFFSET = 68977.0f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
 static const float HX_COUNTS_PER_GRAM = 199.171f;
-static const uint32_t TELEMETRY_INTERVAL_MS = 1000;
+static const uint32_t TELEMETRY_INTERVAL_MS = 200;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
 static const uint32_t RECONNECT_MAX_MS = 60000;
@@ -69,6 +69,8 @@ WiFiClient network;
 PubSubClient mqtt(network);
 Servo servoDoor, servoTray;
 HX711 scale;
+long hxBuf[5];
+uint8_t hxBufIdx = 0, hxBufCount = 0;  // media movel de 10 conversoes (precisao)
 
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
 char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
@@ -202,12 +204,14 @@ void setGateState(bool open, const char* origin) {
 }
 
 void publishTelemetry() {
-  hxReady = scale.is_ready();
   char raw[24] = "null";
   char scaleG[24] = "null";
   balancaTemValor = false;
+  hxReady = hxBufCount > 0;
   if (hxReady) {
-    long rawVal = scale.read();
+    long soma = 0;
+    for (uint8_t i = 0; i < hxBufCount; i++) soma += hxBuf[i];
+    long rawVal = soma / hxBufCount;
     snprintf(raw, sizeof(raw), "%ld", rawVal);
     if (HX_COUNTS_PER_GRAM > 0) {
       balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
@@ -244,6 +248,7 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
     }
     if (n >= 5) {
       hxTareOffset = (float)(soma / n);
+      hxBufCount = 0; hxBufIdx = 0;
       if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
       telemetryPending = true;
       registrarEvento("Balanca tarada (zero)");
@@ -447,6 +452,12 @@ void loop() {
     connectMqttIfDue();
     if (mqtt.connected()) mqtt.loop();
     if (OTA_ENABLED) ArduinoOTA.handle();
+  }
+
+  if (scale.is_ready()) {
+    hxBuf[hxBufIdx] = scale.read();
+    hxBufIdx = (hxBufIdx + 1) % 5;
+    if (hxBufCount < 5) hxBufCount++;
   }
 
   if (telemetryPending && mqtt.connected()) {

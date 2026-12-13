@@ -55,7 +55,7 @@ static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 180;
 static const bool SERVO_LIMITS_VERIFIED = true;  // SIMULACAO WOKWI: libera servos no painel; hardware real verificar curso fisico antes
 
-static const uint32_t TELEMETRY_INTERVAL_MS = 1000;
+static const uint32_t TELEMETRY_INTERVAL_MS = 200;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
 static const uint32_t RECONNECT_MAX_MS = 60000;
@@ -64,6 +64,8 @@ WiFiClient network;
 PubSubClient mqtt(network);
 Servo servoDoor, servoTray;
 HX711 scale;
+long hxBuf[5];
+uint8_t hxBufIdx = 0, hxBufCount = 0;
 
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
 char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
@@ -190,9 +192,13 @@ void setGateState(bool open, const char* origin) {
 }
 
 void publishTelemetry() {
-  hxReady = scale.is_ready();
   char raw[24] = "null";
-  if (hxReady) snprintf(raw, sizeof(raw), "%ld", (long)scale.read());
+  hxReady = hxBufCount > 0;
+  if (hxReady) {
+    long soma = 0;
+    for (uint8_t i = 0; i < hxBufCount; i++) soma += hxBuf[i];
+    snprintf(raw, sizeof(raw), "%ld", soma / hxBufCount);
+  }
   snprintf(ultimaLeituraRaw, sizeof(ultimaLeituraRaw), "%s", raw);
   char payload[768];
   snprintf(payload, sizeof(payload),
@@ -406,6 +412,12 @@ void loop() {
     connectMqttIfDue();
     if (mqtt.connected()) mqtt.loop();
     if (OTA_ENABLED) ArduinoOTA.handle();
+  }
+
+  if (scale.is_ready()) {
+    hxBuf[hxBufIdx] = scale.read();
+    hxBufIdx = (hxBufIdx + 1) % 5;
+    if (hxBufCount < 5) hxBufCount++;
   }
 
   if (telemetryPending && mqtt.connected()) {
