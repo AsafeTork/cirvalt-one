@@ -261,14 +261,18 @@ void publishTelemetry() {
 
 void onMqttMessage(char *topic, byte *payload, unsigned int length) {
   if (strcmp(topic, topicScaleTareSet) == 0) {
-    double soma = 0; int n = 0;
-    for (int i = 0; i < 10; i++) {
-      if (scale.is_ready()) { soma += scale.read(); n++; }
+    long leituras[30];
+    int n = 0;
+    for (int i = 0; i < 30; i++) {
+      if (scale.is_ready()) leituras[n++] = scale.read();
       delay(100);
     }
-    if (n >= 5) {
-      hxTareOffset = (float)(soma / n);
+    if (n >= 20) {
+      double soma = 0;
+      for (int i = n - 20; i < n; i++) soma += leituras[i];
+      hxTareOffset = (float)(soma / 20.0);
       hxBufCount = 0; hxBufIdx = 0;
+      for (int i = n - 20; i < n; i++) { hxBuf[hxBufIdx] = leituras[i]; hxBufIdx = (hxBufIdx + 1) % 50; if (hxBufCount < 50) hxBufCount++; }
       valorTravadoAtivo = false; histCount = 0; histIdx = 0;
       if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
       telemetryPending = true;
