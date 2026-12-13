@@ -55,7 +55,7 @@ static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 180;
 static const bool SERVO_LIMITS_VERIFIED = true;  // SIMULACAO WOKWI: libera servos no painel; hardware real verificar curso fisico antes
 
-static const uint32_t TELEMETRY_INTERVAL_MS = 5000;
+static const uint32_t TELEMETRY_INTERVAL_MS = 1000;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
 static const uint32_t RECONNECT_MAX_MS = 60000;
