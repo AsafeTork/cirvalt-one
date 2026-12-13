@@ -22,6 +22,7 @@
 #include <HX711.h>
 #include <ArduinoOTA.h>
 #include <string.h>
+#include <Preferences.h>
 
 static const char CIRVALT_STATION_ID[] = "one-p01";
 static const char* MQTT_HOST = "broker.hivemq.com";
@@ -72,6 +73,7 @@ HX711 scale;
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
 char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
 char topicServoDoorSet[112], topicServoTraySet[112];
+char topicScaleTareSet[112];
 char clientId[80];
 char bootId[9];
 char ultimoEvento[72] = "boot";
@@ -82,6 +84,8 @@ char wifiTentando[33] = "";
 bool hxReady = false;
 bool balancaTemValor = false;
 float balancaG = 0.0f;
+float hxTareOffset = HX_TARE_OFFSET;
+Preferences prefs;
 
 uint32_t lastTelemetryMs = 0;
 uint32_t nextMqttAttemptMs = 0;
@@ -105,6 +109,7 @@ void buildTopics() {
   snprintf(topicLedState, sizeof(topicLedState), "cirvalt/v1/%s/led/state", CIRVALT_STATION_ID);
   snprintf(topicServoDoorSet, sizeof(topicServoDoorSet), "cirvalt/v1/%s/servo/door/set", CIRVALT_STATION_ID);
   snprintf(topicServoTraySet, sizeof(topicServoTraySet), "cirvalt/v1/%s/servo/tray/set", CIRVALT_STATION_ID);
+  snprintf(topicScaleTareSet, sizeof(topicScaleTareSet), "cirvalt/v1/%s/scale/tare/set", CIRVALT_STATION_ID);
   snprintf(bootId, sizeof(bootId), "%08lx", (unsigned long)esp_random());
   snprintf(clientId, sizeof(clientId), "cirvalt-%s-%s", CIRVALT_STATION_ID, bootId);
 }
@@ -205,7 +210,7 @@ void publishTelemetry() {
     long rawVal = scale.read();
     snprintf(raw, sizeof(raw), "%ld", rawVal);
     if (HX_COUNTS_PER_GRAM > 0) {
-      balancaG = (rawVal - HX_TARE_OFFSET) / HX_COUNTS_PER_GRAM;
+      balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
       balancaTemValor = true;
       snprintf(scaleG, sizeof(scaleG), "%.2f", balancaG);
     }
@@ -231,6 +236,20 @@ void publishTelemetry() {
 }
 
 void onMqttMessage(char *topic, byte *payload, unsigned int length) {
+  if (strcmp(topic, topicScaleTareSet) == 0) {
+    double soma = 0; int n = 0;
+    for (int i = 0; i < 10; i++) {
+      if (scale.is_ready()) { soma += scale.read(); n++; }
+      delay(100);
+    }
+    if (n >= 5) {
+      hxTareOffset = (float)(soma / n);
+      if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
+      telemetryPending = true;
+      registrarEvento("Balanca tarada (zero)");
+    }
+    return;
+  }
   if (strcmp(topic, topicServoDoorSet) == 0 || strcmp(topic, topicServoTraySet) == 0) {
     if (length >= 96) return;
     char command[96] = {0};
@@ -358,6 +377,7 @@ void connectMqttIfDue() {
     mqtt.subscribe(topicLedGreenSet, 0);
     mqtt.subscribe(topicServoDoorSet, 0);
     mqtt.subscribe(topicServoTraySet, 0);
+    mqtt.subscribe(topicScaleTareSet, 0);
     publishLedState();
     { char pres[128]; snprintf(pres, sizeof(pres), "{\"present\":null,\"present_2\":null,\"sensor\":\"removed\",\"boot_id\":\"%s\",\"uptime_s\":%lu}", bootId, (unsigned long)(millis() / 1000)); mqtt.publish(topicPresence, pres, true); }
     publishTelemetry();
@@ -393,6 +413,10 @@ void setup() {
   testeServos = true;
   setGateState(false, "boot");
 
+  if (prefs.begin("hx", true)) {
+    if (prefs.isKey("tare")) hxTareOffset = prefs.getFloat("tare", HX_TARE_OFFSET);
+    prefs.end();
+  }
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);
   for (int i = 0; i < 30 && !scale.is_ready(); i++) delay(100);  // HX711 demora a acordar apos power-up
   hxReady = scale.is_ready();
