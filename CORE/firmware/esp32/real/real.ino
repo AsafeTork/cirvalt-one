@@ -86,6 +86,11 @@ char wifiTentando[33] = "";
 bool hxReady = false;
 bool balancaTemValor = false;
 float balancaG = 0.0f;
+float histG[25];
+uint8_t histIdx = 0, histCount = 0;
+bool valorTravadoAtivo = false;
+float valorTravado = 0.0f;
+uint8_t foraDaTrava = 0;
 float hxTareOffset = HX_TARE_OFFSET;
 Preferences prefs;
 
@@ -216,6 +221,21 @@ void publishTelemetry() {
     if (HX_COUNTS_PER_GRAM > 0) {
       balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
       balancaTemValor = true;
+      // Trava de estabilidade: janela de 5 s (25 publicacoes a 5 Hz) com amplitude <= 0,30 g crava o valor;
+      // desvio > 1,0 g por 3 publicacoes destrava.
+      histG[histIdx] = balancaG;
+      histIdx = (histIdx + 1) % 25;
+      if (histCount < 25) histCount++;
+      if (histCount >= 25) {
+        float mn = histG[0], mx = histG[0], sm = 0;
+        for (uint8_t i = 0; i < 25; i++) { sm += histG[i]; if (histG[i] < mn) mn = histG[i]; if (histG[i] > mx) mx = histG[i]; }
+        if (!valorTravadoAtivo && (mx - mn) <= 0.30f) { valorTravado = sm / 25.0f; valorTravadoAtivo = true; foraDaTrava = 0; }
+      }
+      if (valorTravadoAtivo) {
+        if (fabsf(balancaG - valorTravado) > 1.0f) { if (++foraDaTrava >= 3) { valorTravadoAtivo = false; foraDaTrava = 0; } }
+        else foraDaTrava = 0;
+        if (valorTravadoAtivo) balancaG = valorTravado;
+      }
       snprintf(scaleG, sizeof(scaleG), "%.2f", balancaG);
     }
   }
@@ -249,6 +269,7 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
     if (n >= 5) {
       hxTareOffset = (float)(soma / n);
       hxBufCount = 0; hxBufIdx = 0;
+      valorTravadoAtivo = false; histCount = 0; histIdx = 0;
       if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
       telemetryPending = true;
       registrarEvento("Balanca tarada (zero)");
