@@ -69,7 +69,7 @@ WiFiClient network;
 PubSubClient mqtt(network);
 Servo servoDoor, servoTray;
 HX711 scale;
-long hxBuf[10];
+long hxBuf[50];
 uint8_t hxBufIdx = 0, hxBufCount = 0;  // media movel de 10 conversoes (precisao)
 
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
@@ -456,8 +456,8 @@ void loop() {
 
   if (scale.is_ready()) {
     hxBuf[hxBufIdx] = scale.read();
-    hxBufIdx = (hxBufIdx + 1) % 10;
-    if (hxBufCount < 10) hxBufCount++;
+    hxBufIdx = (hxBufIdx + 1) % 50;
+    if (hxBufCount < 50) hxBufCount++;
   }
 
   if (telemetryPending && mqtt.connected()) {
