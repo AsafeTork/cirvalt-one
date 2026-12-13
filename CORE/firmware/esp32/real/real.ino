@@ -239,12 +239,12 @@ void publishTelemetry() {
         if (valorTravadoAtivo) balancaG = valorTravado;
       }
       // Zero tracking: estavel perto de zero (±2 g) por 30 s desloca o offset para o raw atual (deriva da celula)
-      if (histCount >= 25 && fabsf(gVivo) <= 2.0f) {
+      if (histCount >= 25 && fabsf(gVivo) <= 3.0f) {
         float mn2 = histG[0], mx2 = histG[0];
         for (uint8_t i = 0; i < 25; i++) { if (histG[i] < mn2) mn2 = histG[i]; if (histG[i] > mx2) mx2 = histG[i]; }
-        if ((mx2 - mn2) <= 0.60f) {
+        if ((mx2 - mn2) <= 1.00f) {
           zeroEstavelMs += 200;
-          if (zeroEstavelMs >= 20000) {
+          if (zeroEstavelMs >= 15000) {
             hxTareOffset = (float)rawVal;
             if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
             valorTravadoAtivo = false; histCount = 0; histIdx = 0; zeroEstavelMs = 0;
