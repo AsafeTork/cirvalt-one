@@ -69,7 +69,7 @@ WiFiClient network;
 PubSubClient mqtt(network);
 Servo servoDoor, servoTray;
 HX711 scale;
-long hxBuf[5];
+long hxBuf[10];
 uint8_t hxBufIdx = 0, hxBufCount = 0;  // media movel de 10 conversoes (precisao)
 
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
@@ -209,9 +209,9 @@ void publishTelemetry() {
   balancaTemValor = false;
   hxReady = hxBufCount > 0;
   if (hxReady) {
-    long soma = 0;
-    for (uint8_t i = 0; i < hxBufCount; i++) soma += hxBuf[i];
-    long rawVal = soma / hxBufCount;
+    long soma = 0, mn = hxBuf[0], mx = hxBuf[0];
+    for (uint8_t i = 0; i < hxBufCount; i++) { soma += hxBuf[i]; if (hxBuf[i] < mn) mn = hxBuf[i]; if (hxBuf[i] > mx) mx = hxBuf[i]; }
+    long rawVal = hxBufCount >= 4 ? (soma - mn - mx) / (hxBufCount - 2) : soma / hxBufCount;  // media aparada: robusta a picos
     snprintf(raw, sizeof(raw), "%ld", rawVal);
     if (HX_COUNTS_PER_GRAM > 0) {
       balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
@@ -456,8 +456,8 @@ void loop() {
 
   if (scale.is_ready()) {
     hxBuf[hxBufIdx] = scale.read();
-    hxBufIdx = (hxBufIdx + 1) % 5;
-    if (hxBufCount < 5) hxBufCount++;
+    hxBufIdx = (hxBufIdx + 1) % 10;
+    if (hxBufCount < 10) hxBufCount++;
   }
 
   if (telemetryPending && mqtt.connected()) {
