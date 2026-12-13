@@ -55,6 +55,10 @@ static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 180;
 static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no hardware real (2026-12-12); limites 0-180  // hardware real: verificar curso fisico antes de liberar no painel
 
+// Calibracao da balanca gravada na bancada (2026-12-13): tara media de 10 leituras + fator por peso conhecido de 7 g.
+// Margem de erro observada com a celula solta: 13,80 g (o zero deriva conforme a posicao da celula).
+static const float HX_TARE_OFFSET = 68977.0f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
+static const float HX_COUNTS_PER_GRAM = 199.171f;
 static const uint32_t TELEMETRY_INTERVAL_MS = 1000;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
@@ -76,6 +80,8 @@ char ultimaLeituraRaw[24] = "null";
 char wifiSsidAtual[33] = "";
 char wifiTentando[33] = "";
 bool hxReady = false;
+bool balancaTemValor = false;
+float balancaG = 0.0f;
 
 uint32_t lastTelemetryMs = 0;
 uint32_t nextMqttAttemptMs = 0;
@@ -142,7 +148,8 @@ void desenharPainel() {
   snprintf(linha, sizeof(linha), "HX711 D22/S23: %s raw=%s",
            hxReady ? "pronto" : "sem resposta", ultimaLeituraRaw);
   imprimirLinha(linha);
-  imprimirLinha("BALANCA: sem calibracao (scale_g=null)");
+  if (balancaTemValor) { snprintf(linha, sizeof(linha), "BALANCA: %.2f g", balancaG); imprimirLinha(linha); }
+  else imprimirLinha("BALANCA: sem calibracao (scale_g=null)");
   imprimirBorda("╠", "╣");
   snprintf(linha, sizeof(linha), "AUTO: LED %s SERVOS %s",
            testeLeds ? "OK" : "FALHA", testeServos ? "OK" : "FALHA");
@@ -192,20 +199,30 @@ void setGateState(bool open, const char* origin) {
 void publishTelemetry() {
   hxReady = scale.is_ready();
   char raw[24] = "null";
-  if (hxReady) snprintf(raw, sizeof(raw), "%ld", (long)scale.read());
+  char scaleG[24] = "null";
+  balancaTemValor = false;
+  if (hxReady) {
+    long rawVal = scale.read();
+    snprintf(raw, sizeof(raw), "%ld", rawVal);
+    if (HX_COUNTS_PER_GRAM > 0) {
+      balancaG = (rawVal - HX_TARE_OFFSET) / HX_COUNTS_PER_GRAM;
+      balancaTemValor = true;
+      snprintf(scaleG, sizeof(scaleG), "%.2f", balancaG);
+    }
+  }
   snprintf(ultimaLeituraRaw, sizeof(ultimaLeituraRaw), "%s", raw);
   char payload[768];
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":null,\"presence_2\":null,"
-           "\"scale_raw\":%s,\"scale_g\":null,\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
+           "\"scale_raw\":%s,\"scale_g\":%s,\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
            "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
            "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"hx711\":%s},"
            "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":false,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
            (unsigned long)ESP.getFreeHeap(),
-           raw, gateOpen ? "true" : "false", doorAngle, trayAngle,
+           raw, scaleG, gateOpen ? "true" : "false", doorAngle, trayAngle,
            SERVO_MIN_DEG, SERVO_MAX_DEG, SERVO_MIN_DEG, SERVO_MAX_DEG,
            SERVO_LIMITS_VERIFIED ? "true" : "false",
            autoTesteOk ? "true" : "false", testeLeds ? "true" : "false",
