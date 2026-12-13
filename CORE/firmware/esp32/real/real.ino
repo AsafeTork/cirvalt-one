@@ -236,6 +236,7 @@ void publishTelemetry() {
         else foraDaTrava = 0;
         if (valorTravadoAtivo) balancaG = valorTravado;
       }
+      if (fabsf(balancaG) < 0.5f) balancaG = 0.0f;  // zona morta do zero: vazio le 0,00 exato
       snprintf(scaleG, sizeof(scaleG), "%.2f", balancaG);
     }
   }
