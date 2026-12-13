@@ -91,6 +91,7 @@ uint8_t histIdx = 0, histCount = 0;
 bool valorTravadoAtivo = false;
 float valorTravado = 0.0f;
 uint8_t foraDaTrava = 0;
+uint32_t zeroEstavelMs = 0;
 float hxTareOffset = HX_TARE_OFFSET;
 Preferences prefs;
 
@@ -220,6 +221,7 @@ void publishTelemetry() {
     snprintf(raw, sizeof(raw), "%ld", rawVal);
     if (HX_COUNTS_PER_GRAM > 0) {
       balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
+      float gVivo = balancaG;
       balancaTemValor = true;
       // Trava de estabilidade: janela de 5 s (25 publicacoes a 5 Hz) com amplitude <= 0,30 g crava o valor;
       // desvio > 1,0 g por 3 publicacoes destrava.
@@ -236,6 +238,20 @@ void publishTelemetry() {
         else foraDaTrava = 0;
         if (valorTravadoAtivo) balancaG = valorTravado;
       }
+      // Zero tracking: estavel perto de zero (±2 g) por 30 s desloca o offset para o raw atual (deriva da celula)
+      if (histCount >= 25 && fabsf(gVivo) <= 2.0f) {
+        float mn2 = histG[0], mx2 = histG[0];
+        for (uint8_t i = 0; i < 25; i++) { if (histG[i] < mn2) mn2 = histG[i]; if (histG[i] > mx2) mx2 = histG[i]; }
+        if ((mx2 - mn2) <= 0.60f) {
+          zeroEstavelMs += 200;
+          if (zeroEstavelMs >= 20000) {
+            hxTareOffset = (float)rawVal;
+            if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
+            valorTravadoAtivo = false; histCount = 0; histIdx = 0; zeroEstavelMs = 0;
+            balancaG = 0.0f;
+          }
+        } else zeroEstavelMs = 0;
+      } else zeroEstavelMs = 0;
       if (fabsf(balancaG) < 0.5f) balancaG = 0.0f;  // zona morta do zero: vazio le 0,00 exato
       snprintf(scaleG, sizeof(scaleG), "%.2f", balancaG);
     }
@@ -274,7 +290,7 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
       hxTareOffset = (float)(soma / 20.0);
       hxBufCount = 0; hxBufIdx = 0;
       for (int i = n - 20; i < n; i++) { hxBuf[hxBufIdx] = leituras[i]; hxBufIdx = (hxBufIdx + 1) % 50; if (hxBufCount < 50) hxBufCount++; }
-      valorTravadoAtivo = false; histCount = 0; histIdx = 0;
+      valorTravadoAtivo = false; histCount = 0; histIdx = 0; zeroEstavelMs = 0;
       if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
       telemetryPending = true;
       registrarEvento("Balanca tarada (zero)");
