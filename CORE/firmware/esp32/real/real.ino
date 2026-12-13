@@ -56,10 +56,10 @@ static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 180;
 static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no hardware real (2026-12-12); limites 0-180  // hardware real: verificar curso fisico antes de liberar no painel
 
-// Calibracao da balanca gravada na bancada (2026-12-13): tara media de 10 leituras + fator por peso conhecido de 7 g.
+// Calibracao multiponto montada (2026-12-13): zero com bandeja vazia (media cauda 79659.3) + ponto 500 g (delta 103923.2).
 // Margem de erro observada com a celula solta: 13,80 g (o zero deriva conforme a posicao da celula).
-static const float HX_TARE_OFFSET = 68977.0f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
-static const float HX_COUNTS_PER_GRAM = 199.171f;
+static const float HX_TARE_OFFSET = 79659.3f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
+static const float HX_COUNTS_PER_GRAM = 195.62f;  // multiponto montado: (cheio 183582.5 - embalagem 85771.9) / 500 g liquido
 static const uint32_t TELEMETRY_INTERVAL_MS = 200;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
