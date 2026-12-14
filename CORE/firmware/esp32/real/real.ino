@@ -264,14 +264,14 @@ void publishTelemetry() {
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":null,\"presence_2\":null,"
-           "\"scale_raw\":%s,\"scale_g\":%s,\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
+           "\"scale_raw\":%s,\"scale_g\":%s,\"scale_calibration\":{\"offset\":%.1f,\"factor\":%.3f},\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
            "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
            "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"hx711\":%s},"
            "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":true,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
            (unsigned long)ESP.getFreeHeap(),
-           raw, scaleG, gateOpen ? "true" : "false", doorAngle, trayAngle,
+           raw, scaleG, hxTareOffset, hxCountsPerGram, gateOpen ? "true" : "false", doorAngle, trayAngle,
            SERVO_MIN_DEG, SERVO_MAX_DEG, SERVO_MIN_DEG, SERVO_MAX_DEG,
            SERVO_LIMITS_VERIFIED ? "true" : "false",
            autoTesteOk ? "true" : "false", testeLeds ? "true" : "false",
