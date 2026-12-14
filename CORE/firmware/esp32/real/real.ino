@@ -95,7 +95,7 @@ char wifiTentando[33] = "";
 bool hxReady = false;
 bool balancaTemValor = false;
 float balancaG = 0.0f;
-float histG[25];
+float histG[15];
 uint8_t histIdx = 0, histCount = 0;
 bool valorTravadoAtivo = false;
 float valorTravado = 0.0f;
@@ -251,12 +251,12 @@ void publishTelemetry() {
       // Trava de estabilidade: janela de 5 s (25 publicacoes a 5 Hz) com amplitude <= 0,30 g crava o valor;
       // desvio > 1,0 g por 3 publicacoes destrava.
       histG[histIdx] = balancaG;
-      histIdx = (histIdx + 1) % 25;
-      if (histCount < 25) histCount++;
-      if (histCount >= 25) {
+      histIdx = (histIdx + 1) % 15;
+      if (histCount < 15) histCount++;
+      if (histCount >= 15) {
         float mn = histG[0], mx = histG[0], sm = 0;
-        for (uint8_t i = 0; i < 25; i++) { sm += histG[i]; if (histG[i] < mn) mn = histG[i]; if (histG[i] > mx) mx = histG[i]; }
-        if (!valorTravadoAtivo && (mx - mn) <= 0.30f) { valorTravado = sm / 25.0f; valorTravadoAtivo = true; foraDaTrava = 0; }
+        for (uint8_t i = 0; i < 15; i++) { sm += histG[i]; if (histG[i] < mn) mn = histG[i]; if (histG[i] > mx) mx = histG[i]; }
+        if (!valorTravadoAtivo && (mx - mn) <= 0.60f) { valorTravado = sm / 15.0f; valorTravadoAtivo = true; foraDaTrava = 0; }
       }
       if (valorTravadoAtivo) {
         if (fabsf(balancaG - valorTravado) > 1.0f) { if (++foraDaTrava >= 3) { valorTravadoAtivo = false; foraDaTrava = 0; } }
@@ -264,9 +264,9 @@ void publishTelemetry() {
         if (valorTravadoAtivo) balancaG = valorTravado;
       }
       // Zero tracking: estavel perto de zero (±2 g) por 30 s desloca o offset para o raw atual (deriva da celula)
-      if (histCount >= 25 && fabsf(gVivo) <= 3.0f) {
+      if (histCount >= 15 && fabsf(gVivo) <= 3.0f) {
         float mn2 = histG[0], mx2 = histG[0];
-        for (uint8_t i = 0; i < 25; i++) { if (histG[i] < mn2) mn2 = histG[i]; if (histG[i] > mx2) mx2 = histG[i]; }
+        for (uint8_t i = 0; i < 15; i++) { if (histG[i] < mn2) mn2 = histG[i]; if (histG[i] > mx2) mx2 = histG[i]; }
         if ((mx2 - mn2) <= 1.00f) {
           zeroEstavelMs += 200;
           if (zeroEstavelMs >= 15000) {
