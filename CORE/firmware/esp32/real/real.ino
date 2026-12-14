@@ -114,7 +114,7 @@ bool wifiScanTried = false;
 bool gateOpen = false;
 int doorAngle = 0, trayAngle = 0;      // posicao ATUAL (animada, publicada na telemetria)
 int doorTarget = 0, trayTarget = 0;     // alvo do ultimo comando
-static const int SERVO_STEP_DEG = 3;   // por passo de 20 ms (~150 graus/s)
+static const int SERVO_STEP_MIN = 2, SERVO_STEP_MAX = 8;  // por passo de 20 ms: 100..400 graus/s, proporcional ao restante
 static const uint32_t SERVO_STEP_MS = 20;
 bool redLedOn = true, greenLedOn = false;
 bool telemetryPending = false;
@@ -568,16 +568,18 @@ void loop() {
     lastServoStepMs = millis();
     bool movendo = false;
     if (doorAngle != doorTarget) {
-      doorAngle += (doorTarget > doorAngle) ? min(SERVO_STEP_DEG, doorTarget - doorAngle) : -min(SERVO_STEP_DEG, doorAngle - doorTarget);
+      int passo = constrain(abs(doorTarget - doorAngle) / 3, SERVO_STEP_MIN, SERVO_STEP_MAX);
+      doorAngle += (doorTarget > doorAngle) ? min(passo, doorTarget - doorAngle) : -min(passo, doorAngle - doorTarget);
       servoDoor.write(doorAngle);
       movendo = true;
     }
     if (trayAngle != trayTarget) {
-      trayAngle += (trayTarget > trayAngle) ? min(SERVO_STEP_DEG, trayTarget - trayAngle) : -min(SERVO_STEP_DEG, trayAngle - trayTarget);
+      int passo = constrain(abs(trayTarget - trayAngle) / 3, SERVO_STEP_MIN, SERVO_STEP_MAX);
+      trayAngle += (trayTarget > trayAngle) ? min(passo, trayTarget - trayAngle) : -min(passo, trayAngle - trayTarget);
       servoTray.write(trayAngle);
       movendo = true;
     }
-    if (movendo) telemetryPending = true;
+    (void)movendo;  // telemetria regular (5 Hz) publica a posicao em transito; sem flood
   }
 
   if (telemetryPending && mqtt.connected()) {
