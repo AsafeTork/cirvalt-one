@@ -94,7 +94,10 @@ uint32_t wifiAttemptStartedMs = 0;
 int wifiCandidateIndex = 0;
 bool wifiScanTried = false;
 bool gateOpen = false;
-int doorAngle = 0, trayAngle = 0;
+int doorAngle = 0, trayAngle = 0;      // posicao ATUAL (animada, publicada na telemetria)
+int doorTarget = 0, trayTarget = 0;     // alvo do ultimo comando
+static const int SERVO_STEP_DEG = 3;   // por passo de 20 ms (~150 graus/s)
+static const uint32_t SERVO_STEP_MS = 20;
 bool redLedOn = true, greenLedOn = false;
 bool telemetryPending = false;
 bool testeLeds = false, testeServos = false, testeHx = false, autoTesteOk = false;
@@ -199,8 +202,10 @@ void registrarEvento(const char* evento) {
 
 void setGateState(bool open, const char* origin) {
   gateOpen = open;
-  doorAngle = open ? SERVO_MAX_DEG : SERVO_MIN_DEG;
-  trayAngle = doorAngle;
+  doorTarget = open ? SERVO_MAX_DEG : SERVO_MIN_DEG;
+  trayTarget = doorTarget;
+  doorAngle = doorTarget;
+  trayAngle = trayTarget;
   servoDoor.write(doorAngle);
   servoTray.write(trayAngle);
   greenLedOn = open;
@@ -257,12 +262,12 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
     if (angle > SERVO_MAX_DEG) angle = SERVO_MAX_DEG;
     char evento[72];
     if (strcmp(topic, topicServoDoorSet) == 0) {
-      doorAngle = angle;
-      servoDoor.write(angle);
+      doorTarget = angle;
+      telemetryPending = true;
       snprintf(evento, sizeof(evento), "Servo porta = %d° (MQTT)", angle);
     } else {
-      trayAngle = angle;
-      servoTray.write(angle);
+      trayTarget = angle;
+      telemetryPending = true;
       snprintf(evento, sizeof(evento), "Servo bandeja = %d° (MQTT)", angle);
     }
     telemetryPending = true;
@@ -447,6 +452,23 @@ void loop() {
     hxBuf[hxBufIdx] = scale.read();
     hxBufIdx = (hxBufIdx + 1) % 50;
     if (hxBufCount < 50) hxBufCount++;
+  }
+
+  static uint32_t lastServoStepMs = 0;
+  if ((uint32_t)(millis() - lastServoStepMs) >= SERVO_STEP_MS) {
+    lastServoStepMs = millis();
+    bool movendo = false;
+    if (doorAngle != doorTarget) {
+      doorAngle += (doorTarget > doorAngle) ? min(SERVO_STEP_DEG, doorTarget - doorAngle) : -min(SERVO_STEP_DEG, doorAngle - doorTarget);
+      servoDoor.write(doorAngle);
+      movendo = true;
+    }
+    if (trayAngle != trayTarget) {
+      trayAngle += (trayTarget > trayAngle) ? min(SERVO_STEP_DEG, trayTarget - trayAngle) : -min(SERVO_STEP_DEG, trayAngle - trayTarget);
+      servoTray.write(trayAngle);
+      movendo = true;
+    }
+    if (movendo) telemetryPending = true;
   }
 
   if (telemetryPending && mqtt.connected()) {
