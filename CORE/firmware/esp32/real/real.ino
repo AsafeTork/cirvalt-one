@@ -265,7 +265,7 @@ void publishTelemetry() {
            "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
            "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"hx711\":%s},"
-           "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":false,\"servo_control\":true}}",
+           "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":true,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
            (unsigned long)ESP.getFreeHeap(),
            raw, scaleG, gateOpen ? "true" : "false", doorAngle, trayAngle,

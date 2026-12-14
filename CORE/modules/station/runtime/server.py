@@ -247,7 +247,7 @@ def platform_sync_snapshot():
 def platform_sync_loop():
     while True:
         platform_sync_snapshot()
-        time.sleep(10)
+        time.sleep(3)
 
 
 def valid_id(value):
