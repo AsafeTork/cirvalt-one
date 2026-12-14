@@ -20,6 +20,7 @@
 #include <PubSubClient.h>
 #include <ESP32Servo.h>
 #include <HX711.h>
+#include <Wire.h>
 #include <ArduinoOTA.h>
 #include <string.h>
 #include <Preferences.h>
@@ -60,6 +61,12 @@ static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no h
 // Margem de erro observada com a celula solta: 13,80 g (o zero deriva conforme a posicao da celula).
 static const float HX_TARE_OFFSET = 79659.3f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
 static const float HX_COUNTS_PER_GRAM = 195.62f;  // multiponto montado: (cheio 183582.5 - embalagem 85771.9) / 500 g liquido
+static const uint8_t PIN_I2C_SDA = 4;
+static const uint8_t PIN_I2C_SCL = 15;
+static const uint8_t ENC_ADDR_DOOR = 0x36;  // AS5600 padrao (ADDR p/ GND)
+static const uint8_t ENC_ADDR_TRAY = 0x37;  // AS5600 com ADDR p/ VCC
+static const float ENC_ZERO_DOOR = 0.0f;    // leitura do encoder com servo em 0 graus (comissionar na montagem)
+static const float ENC_ZERO_TRAY = 0.0f;
 static const uint32_t TELEMETRY_INTERVAL_MS = 200;
 static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
@@ -69,6 +76,7 @@ WiFiClient network;
 PubSubClient mqtt(network);
 Servo servoDoor, servoTray;
 HX711 scale;
+bool encDoorOk = false, encTrayOk = false;
 long hxBuf[50];
 uint8_t hxBufIdx = 0, hxBufCount = 0;  // media movel de 10 conversoes (precisao)
 
@@ -108,6 +116,20 @@ int doorAngle = 0, trayAngle = 0;
 bool redLedOn = true, greenLedOn = false;
 bool telemetryPending = false;
 bool testeLeds = false, testeServos = false, testeHx = false, autoTesteOk = false;
+
+bool as5600ReadAngle(uint8_t addr, float& degOut) {
+  Wire.beginTransmission(addr);
+  Wire.write(0x0C);
+  if (Wire.endTransmission() != 0) return false;
+  if (Wire.requestFrom(addr, (uint8_t)2) != 2) return false;
+  uint16_t rawEnc = ((Wire.read() & 0x0F) << 8) | Wire.read();
+  degOut = rawEnc * 360.0f / 4096.0f;
+  return true;
+}
+
+float encoderToServoDeg(float encDeg, float zeroDeg) {
+  return fmod(encDeg - zeroDeg + 360.0f, 360.0f);
+}
 
 void buildTopics() {
   snprintf(topicAvailability, sizeof(topicAvailability), "cirvalt/v1/%s/availability", CIRVALT_STATION_ID);
@@ -260,18 +282,22 @@ void publishTelemetry() {
     }
   }
   snprintf(ultimaLeituraRaw, sizeof(ultimaLeituraRaw), "%s", raw);
+  int doorPub = doorAngle, trayPub = trayAngle;
+  bool doorConf = false, trayConf = false;
+  if (encDoorOk) { float e; if (as5600ReadAngle(ENC_ADDR_DOOR, e)) { doorPub = (int)lroundf(encoderToServoDeg(e, ENC_ZERO_DOOR)); doorConf = true; } }
+  if (encTrayOk) { float e; if (as5600ReadAngle(ENC_ADDR_TRAY, e)) { trayPub = (int)lroundf(encoderToServoDeg(e, ENC_ZERO_TRAY)); trayConf = true; } }
   char payload[768];
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":null,\"presence_2\":null,"
            "\"scale_raw\":%s,\"scale_g\":%s,\"scale_calibration\":{\"offset\":%.1f,\"factor\":%.3f},\"pm25_ug_m3\":null,\"gate_commanded_open\":%s,"
-           "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":false},\"tray\":{\"position_deg\":%d,\"confirmed\":false}},"
+           "\"servos\":{\"door\":{\"position_deg\":%d,\"confirmed\":%s},\"tray\":{\"position_deg\":%d,\"confirmed\":%s}},"
            "\"servo_limits_deg\":{\"door\":[%d,%d],\"tray\":[%d,%d]},\"servo_limits_verified\":%s,"
            "\"self_test\":{\"passed\":%s,\"leds\":%s,\"servos\":%s,\"hx711\":%s},"
            "\"capabilities\":{\"led_test\":true,\"presence\":false,\"weight\":true,\"servo_control\":true}}",
            CIRVALT_FIRMWARE_VERSION, bootId, (unsigned long)(millis() / 1000), WiFi.RSSI(),
            (unsigned long)ESP.getFreeHeap(),
-           raw, scaleG, hxTareOffset, hxCountsPerGram, gateOpen ? "true" : "false", doorAngle, trayAngle,
+           raw, scaleG, hxTareOffset, hxCountsPerGram, gateOpen ? "true" : "false", doorPub, doorConf ? "true" : "false", trayPub, trayConf ? "true" : "false",
            SERVO_MIN_DEG, SERVO_MAX_DEG, SERVO_MIN_DEG, SERVO_MAX_DEG,
            SERVO_LIMITS_VERIFIED ? "true" : "false",
            autoTesteOk ? "true" : "false", testeLeds ? "true" : "false",
@@ -497,6 +523,9 @@ void setup() {
   testeHx = hxReady;
   autoTesteOk = testeLeds && testeServos && testeHx;
 
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+  Wire.beginTransmission(ENC_ADDR_DOOR); encDoorOk = (Wire.endTransmission() == 0);
+  Wire.beginTransmission(ENC_ADDR_TRAY); encTrayOk = (Wire.endTransmission() == 0);
   mqtt.setClient(network);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setKeepAlive(25);
