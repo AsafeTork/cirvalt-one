@@ -76,6 +76,7 @@ char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96
 char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
 char topicServoDoorSet[112], topicServoTraySet[112];
 char topicScaleTareSet[112];
+char topicScaleConfigSet[112];
 char clientId[80];
 char bootId[9];
 char ultimoEvento[72] = "boot";
@@ -93,6 +94,7 @@ float valorTravado = 0.0f;
 uint8_t foraDaTrava = 0;
 uint32_t zeroEstavelMs = 0;
 float hxTareOffset = HX_TARE_OFFSET;
+float hxCountsPerGram = HX_COUNTS_PER_GRAM;
 Preferences prefs;
 
 uint32_t lastTelemetryMs = 0;
@@ -118,6 +120,7 @@ void buildTopics() {
   snprintf(topicServoDoorSet, sizeof(topicServoDoorSet), "cirvalt/v1/%s/servo/door/set", CIRVALT_STATION_ID);
   snprintf(topicServoTraySet, sizeof(topicServoTraySet), "cirvalt/v1/%s/servo/tray/set", CIRVALT_STATION_ID);
   snprintf(topicScaleTareSet, sizeof(topicScaleTareSet), "cirvalt/v1/%s/scale/tare/set", CIRVALT_STATION_ID);
+  snprintf(topicScaleConfigSet, sizeof(topicScaleConfigSet), "cirvalt/v1/%s/scale/config", CIRVALT_STATION_ID);
   snprintf(bootId, sizeof(bootId), "%08lx", (unsigned long)esp_random());
   snprintf(clientId, sizeof(clientId), "cirvalt-%s-%s", CIRVALT_STATION_ID, bootId);
 }
@@ -219,8 +222,8 @@ void publishTelemetry() {
     for (uint8_t i = 0; i < hxBufCount; i++) { soma += hxBuf[i]; if (hxBuf[i] < mn) mn = hxBuf[i]; if (hxBuf[i] > mx) mx = hxBuf[i]; }
     long rawVal = hxBufCount >= 4 ? (soma - mn - mx) / (hxBufCount - 2) : soma / hxBufCount;  // media aparada: robusta a picos
     snprintf(raw, sizeof(raw), "%ld", rawVal);
-    if (HX_COUNTS_PER_GRAM > 0) {
-      balancaG = (rawVal - hxTareOffset) / HX_COUNTS_PER_GRAM;
+    if (hxCountsPerGram > 0) {
+      balancaG = (rawVal - hxTareOffset) / hxCountsPerGram;
       float gVivo = balancaG;
       balancaTemValor = true;
       // Trava de estabilidade: janela de 5 s (25 publicacoes a 5 Hz) com amplitude <= 0,30 g crava o valor;
@@ -277,6 +280,29 @@ void publishTelemetry() {
 }
 
 void onMqttMessage(char *topic, byte *payload, unsigned int length) {
+  if (strcmp(topic, topicScaleConfigSet) == 0) {
+    if (length >= 160) return;
+    char msg[160] = {0};
+    memcpy(msg, payload, length);
+    const char* po = strstr(msg, "\"offset\"");
+    const char* pf = strstr(msg, "\"factor\"");
+    if (po && pf) {
+      const char* co = strchr(po, ':');
+      const char* cf = strchr(pf, ':');
+      if (co && cf) {
+        float novoOffset = (float)strtod(co + 1, NULL);
+        float novoFactor = (float)strtod(cf + 1, NULL);
+        if (novoFactor > 0 && (fabsf(novoOffset - hxTareOffset) > 0.01f || fabsf(novoFactor - hxCountsPerGram) > 0.01f)) {
+          hxTareOffset = novoOffset;
+          hxCountsPerGram = novoFactor;
+          if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.putFloat("factor", hxCountsPerGram); prefs.end(); }
+          telemetryPending = true;
+          registrarEvento("Calibracao aplicada (API)");
+        }
+      }
+    }
+    return;
+  }
   if (strcmp(topic, topicScaleTareSet) == 0) {
     long leituras[30];
     int n = 0;
@@ -425,6 +451,7 @@ void connectMqttIfDue() {
     mqtt.subscribe(topicServoDoorSet, 0);
     mqtt.subscribe(topicServoTraySet, 0);
     mqtt.subscribe(topicScaleTareSet, 0);
+    mqtt.subscribe(topicScaleConfigSet, 0);
     publishLedState();
     { char pres[128]; snprintf(pres, sizeof(pres), "{\"present\":null,\"present_2\":null,\"sensor\":\"removed\",\"boot_id\":\"%s\",\"uptime_s\":%lu}", bootId, (unsigned long)(millis() / 1000)); mqtt.publish(topicPresence, pres, true); }
     publishTelemetry();
@@ -462,6 +489,7 @@ void setup() {
 
   if (prefs.begin("hx", true)) {
     if (prefs.isKey("tare")) hxTareOffset = prefs.getFloat("tare", HX_TARE_OFFSET);
+    if (prefs.isKey("factor")) hxCountsPerGram = prefs.getFloat("factor", HX_COUNTS_PER_GRAM);
     prefs.end();
   }
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);

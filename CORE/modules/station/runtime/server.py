@@ -195,6 +195,35 @@ def local_request(path, payload, timeout=3):
         return None
 
 
+def execute_platform_command(cmd):
+    """Executa um comando enfileirado pela plataforma publicando no MQTT do ESP32."""
+    kind = cmd.get("kind")
+    payload = cmd.get("payload") or {}
+    if not mqtt_bridge or not mqtt_bridge.current_state().get("connected"):
+        return "failed", {"error": "esp32_or_mqtt_offline"}
+    try:
+        if kind == "led":
+            color, state = payload.get("color"), payload.get("state")
+            if color not in ("red", "green") or state not in ("on", "off"):
+                return "failed", {"error": "led_command_invalid"}
+            mqtt_bridge.publish("cirvalt/v1/{}/led/{}/set".format(STATION_ID, color), state.upper())
+            return "complete", {"sent": True}
+        if kind == "servo":
+            servo, angle = payload.get("servo"), payload.get("angle_deg")
+            if servo not in ("door", "tray") or not isinstance(angle, (int, float)) or isinstance(angle, bool):
+                return "failed", {"error": "servo_command_invalid"}
+            mqtt_bridge.publish("cirvalt/v1/{}/servo/{}/set".format(STATION_ID, servo), json.dumps({"angle_deg": angle}))
+            return "complete", {"sent": True, "servo": servo, "angle_deg": angle}
+        if kind == "scale_tare":
+            mqtt_bridge.publish("cirvalt/v1/{}/scale/tare/set".format(STATION_ID), "TARE")
+            return "complete", {"sent": True}
+        if kind == "mqtt.test":
+            return "complete", {"tested": True}
+    except Exception as exc:
+        return "failed", {"error": str(exc)[:120]}
+    return "failed", {"error": "command_kind_unsupported"}
+
+
 def platform_sync_snapshot():
     if not PLATFORM_URL or not PLATFORM_TOKEN:
         return
@@ -239,6 +268,17 @@ def platform_sync_snapshot():
                         "request_id": claim["request_id"], "status": "failed",
                         "result": {"error": result[1].get("error", "claim_failed")},
                     })
+        scalecfg = platform_request("/v1/station/scale/config")
+        if scalecfg and scalecfg[1].get("configured") and mqtt_bridge:
+            mqtt_bridge.publish(
+                "cirvalt/v1/{}/scale/config".format(STATION_ID),
+                json.dumps({"offset": scalecfg[1].get("offset_counts"), "factor": scalecfg[1].get("factor_counts_per_g")}),
+            )
+        cmds = platform_request("/v1/station/commands")
+        if cmds:
+            for cmd in cmds[1].get("commands", []):
+                status, result = execute_platform_command(cmd)
+                platform_request("/v1/station/commands/ack", "POST", {"id": cmd["id"], "status": status, "result": result})
     except Exception:
         # Keep the local station loop alive when the platform or network is absent.
         return
@@ -690,6 +730,20 @@ class Handler(BaseHTTPRequestHandler):
                     "sent": True, "servo": servo, "angle_deg": angle,
                     "limits_deg": limits, "confirmed": False,
                     "message": "Comando enviado; aguarde confirmação do dispositivo.",
+                })
+
+            if path == "/v1/admin/scale/tare":
+                self.require_token("admin")
+                with connect_db() as db:
+                    active_session = active_station_session(db)
+                if active_session:
+                    raise APIError(409, "station_process_active")
+                if not mqtt_bridge or not mqtt_bridge.current_state().get("connected"):
+                    raise APIError(503, "esp32_or_mqtt_offline")
+                mqtt_bridge.publish("cirvalt/v1/{}/scale/tare/set".format(STATION_ID), "TARE")
+                return self.send_json(202, {
+                    "sent": True,
+                    "message": "Tara enviada; aguarde confirmação do ESP32.",
                 })
 
             if path == "/v1/station/display-status":
