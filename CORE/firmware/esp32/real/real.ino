@@ -55,11 +55,11 @@ static const uint8_t PIN_HX711_SCK = 23;
 
 static const int SERVO_MIN_DEG = 0;
 static const int SERVO_MAX_DEG = 180;
-static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no hardware real (2026-12-12); limites 0-180  // hardware real: verificar curso fisico antes de liberar no painel
+static const bool SERVO_LIMITS_VERIFIED = true;  // dono liberou apos teste no hardware real (2026-12-12); limites 0-180
 
-// Calibracao multiponto montada (2026-12-13): zero com bandeja vazia (media cauda 79659.3) + ponto 500 g (delta 103923.2).
-// Margem de erro observada com a celula solta: 13,80 g (o zero deriva conforme a posicao da celula).
-static const float HX_TARE_OFFSET = 79659.3f;  // corrigido pelo zero atual em repouso (era 71515.7; erro de -14,26 g medido)
+// Calibracao multiponto montada (2026-12-13): zero com bandeja vazia + ponto 500 g (delta 103923.2).
+// Valores abaixo sao o fallback compilado; a NVS do dispositivo (tara/tracking) tem prioridade no boot.
+static const float HX_TARE_OFFSET = 79659.3f;
 static const float HX_COUNTS_PER_GRAM = 195.62f;  // multiponto montado: (cheio 183582.5 - embalagem 85771.9) / 500 g liquido
 static const uint8_t PIN_I2C_SDA = 4;
 static const uint8_t PIN_I2C_SCL = 15;
@@ -68,7 +68,6 @@ static const uint8_t ENC_ADDR_TRAY = 0x37;  // AS5600 com ADDR p/ VCC
 static const float ENC_ZERO_DOOR = 0.0f;    // leitura do encoder com servo em 0 graus (comissionar na montagem)
 static const float ENC_ZERO_TRAY = 0.0f;
 static const uint32_t TELEMETRY_INTERVAL_MS = 200;
-static const uint32_t PRESENCE_DEBOUNCE_MS = 80;
 static const uint32_t RECONNECT_MIN_MS = 2000;
 static const uint32_t RECONNECT_MAX_MS = 60000;
 
@@ -78,7 +77,7 @@ Servo servoDoor, servoTray;
 HX711 scale;
 bool encDoorOk = false, encTrayOk = false;
 long hxBuf[50];
-uint8_t hxBufIdx = 0, hxBufCount = 0;  // media movel de 10 conversoes (precisao)
+uint8_t hxBufIdx = 0, hxBufCount = 0;  // media aparada das ultimas 50 conversoes (janela de 5 s)
 
 char topicAvailability[96], topicTelemetry[96], topicPresence[96], topicEvent[96];
 char topicLedRedSet[112], topicLedGreenSet[112], topicLedState[112];
@@ -101,6 +100,8 @@ bool valorTravadoAtivo = false;
 float valorTravado = 0.0f;
 uint8_t foraDaTrava = 0;
 uint32_t zeroEstavelMs = 0;
+uint32_t lastTrackingPersistMs = 0;
+float lastPersistedTare = 0.0f;
 float hxTareOffset = HX_TARE_OFFSET;
 float hxCountsPerGram = HX_COUNTS_PER_GRAM;
 Preferences prefs;
@@ -253,22 +254,22 @@ void publishTelemetry() {
       balancaG = (rawVal - hxTareOffset) / hxCountsPerGram;
       float gVivo = balancaG;
       balancaTemValor = true;
-      // Trava de estabilidade: janela de 5 s (25 publicacoes a 5 Hz) com amplitude <= 0,30 g crava o valor;
+      // Trava de estabilidade: janela de 3 s (15 publicacoes a 5 Hz) com amplitude <= 0,60 g crava o valor;
       // desvio > 1,0 g por 3 publicacoes destrava.
       histG[histIdx] = balancaG;
       histIdx = (histIdx + 1) % 15;
       if (histCount < 15) histCount++;
       if (histCount >= 15) {
-        float mn = histG[0], mx = histG[0], sm = 0;
-        for (uint8_t i = 0; i < 15; i++) { sm += histG[i]; if (histG[i] < mn) mn = histG[i]; if (histG[i] > mx) mx = histG[i]; }
-        if (!valorTravadoAtivo && (mx - mn) <= 0.60f) { valorTravado = sm / 15.0f; valorTravadoAtivo = true; foraDaTrava = 0; }
+        float hMin = histG[0], hMax = histG[0], hSum = 0;
+        for (uint8_t i = 0; i < 15; i++) { hSum += histG[i]; if (histG[i] < hMin) hMin = histG[i]; if (histG[i] > hMax) hMax = histG[i]; }
+        if (!valorTravadoAtivo && (hMax - hMin) <= 0.60f) { valorTravado = hSum / 15.0f; valorTravadoAtivo = true; foraDaTrava = 0; }
       }
       if (valorTravadoAtivo) {
         if (fabsf(balancaG - valorTravado) > 1.0f) { if (++foraDaTrava >= 3) { valorTravadoAtivo = false; foraDaTrava = 0; } }
         else foraDaTrava = 0;
         if (valorTravadoAtivo) balancaG = valorTravado;
       }
-      // Zero tracking: estavel perto de zero (±2 g) por 30 s desloca o offset para o raw atual (deriva da celula)
+      // Zero tracking: estavel perto de zero (±3 g, banda 1,0 g) por 15 s desloca o offset para o raw atual (deriva da celula)
       if (histCount >= 15 && fabsf(gVivo) <= 3.0f) {
         float mn2 = histG[0], mx2 = histG[0];
         for (uint8_t i = 0; i < 15; i++) { if (histG[i] < mn2) mn2 = histG[i]; if (histG[i] > mx2) mx2 = histG[i]; }
@@ -276,7 +277,12 @@ void publishTelemetry() {
           zeroEstavelMs += 200;
           if (zeroEstavelMs >= 15000) {
             hxTareOffset = (float)rawVal;
-            if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
+            // Flash so a cada 5 min e com desvio > 100 contagens (evita desgaste da NVS); o resto fica em RAM.
+            if ((uint32_t)(millis() - lastTrackingPersistMs) >= 300000 && fabsf(hxTareOffset - lastPersistedTare) > 100.0f) {
+              if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
+              lastTrackingPersistMs = millis();
+              lastPersistedTare = hxTareOffset;
+            }
             valorTravadoAtivo = false; histCount = 0; histIdx = 0; zeroEstavelMs = 0;
             balancaG = 0.0f;
           }
@@ -291,7 +297,7 @@ void publishTelemetry() {
   bool doorConf = false, trayConf = false;
   if (encDoorOk) { float e; if (as5600ReadAngle(ENC_ADDR_DOOR, e)) { doorPub = (int)lroundf(encoderToServoDeg(e, ENC_ZERO_DOOR)); doorConf = true; } }
   if (encTrayOk) { float e; if (as5600ReadAngle(ENC_ADDR_TRAY, e)) { trayPub = (int)lroundf(encoderToServoDeg(e, ENC_ZERO_TRAY)); trayConf = true; } }
-  char payload[768];
+  char payload[1024];
   snprintf(payload, sizeof(payload),
            "{\"schema_version\":1,\"firmware_version\":\"%s\",\"boot_id\":\"%s\",\"uptime_s\":%lu,"
            "\"wifi_rssi_dbm\":%d,\"free_heap_bytes\":%lu,\"presence\":null,\"presence_2\":null,"
@@ -348,6 +354,8 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
       for (int i = n - 10; i < n; i++) { hxBuf[hxBufIdx] = leituras[i]; hxBufIdx = (hxBufIdx + 1) % 50; if (hxBufCount < 50) hxBufCount++; }
       valorTravadoAtivo = false; histCount = 0; histIdx = 0; zeroEstavelMs = 0;
       if (prefs.begin("hx", false)) { prefs.putFloat("tare", hxTareOffset); prefs.end(); }
+      lastPersistedTare = hxTareOffset;
+      lastTrackingPersistMs = millis();
       telemetryPending = true;
       registrarEvento("Balanca tarada (zero)");
     }
@@ -365,11 +373,9 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
     char evento[72];
     if (strcmp(topic, topicServoDoorSet) == 0) {
       doorTarget = angle;
-      telemetryPending = true;
       snprintf(evento, sizeof(evento), "Servo porta = %d° (MQTT)", angle);
     } else {
       trayTarget = angle;
-      telemetryPending = true;
       snprintf(evento, sizeof(evento), "Servo bandeja = %d° (MQTT)", angle);
     }
     telemetryPending = true;
@@ -520,6 +526,7 @@ void setup() {
   if (prefs.begin("hx", true)) {
     if (prefs.isKey("tare")) hxTareOffset = prefs.getFloat("tare", HX_TARE_OFFSET);
     if (prefs.isKey("factor")) hxCountsPerGram = prefs.getFloat("factor", HX_COUNTS_PER_GRAM);
+    lastPersistedTare = hxTareOffset;
     prefs.end();
   }
   scale.begin(PIN_HX711_DOUT, PIN_HX711_SCK);
@@ -535,7 +542,7 @@ void setup() {
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setKeepAlive(25);
   mqtt.setSocketTimeout(5);
-  mqtt.setBufferSize(768);
+  mqtt.setBufferSize(1024);
   mqtt.setCallback(onMqttMessage);
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
@@ -566,20 +573,17 @@ void loop() {
   static uint32_t lastServoStepMs = 0;
   if ((uint32_t)(millis() - lastServoStepMs) >= SERVO_STEP_MS) {
     lastServoStepMs = millis();
-    bool movendo = false;
     if (doorAngle != doorTarget) {
       int passo = constrain(abs(doorTarget - doorAngle) / 3, SERVO_STEP_MIN, SERVO_STEP_MAX);
       doorAngle += (doorTarget > doorAngle) ? min(passo, doorTarget - doorAngle) : -min(passo, doorAngle - doorTarget);
       servoDoor.write(doorAngle);
-      movendo = true;
     }
     if (trayAngle != trayTarget) {
       int passo = constrain(abs(trayTarget - trayAngle) / 3, SERVO_STEP_MIN, SERVO_STEP_MAX);
       trayAngle += (trayTarget > trayAngle) ? min(passo, trayTarget - trayAngle) : -min(passo, trayAngle - trayTarget);
       servoTray.write(trayAngle);
-      movendo = true;
     }
-    (void)movendo;  // telemetria regular (5 Hz) publica a posicao em transito; sem flood
+    // telemetria regular (5 Hz) publica a posicao em transito; sem flood
   }
 
   if (telemetryPending && mqtt.connected()) {
