@@ -64,6 +64,7 @@ DEVICE_TOKEN = os.environ.get("CIRVALT_CORE_DEVICE_TOKEN", "")
 ADMIN_TOKEN = os.environ.get("CIRVALT_CORE_ADMIN_TOKEN", "")
 PLATFORM_URL = os.environ.get("CIRVALT_CORE_PLATFORM_URL", "").rstrip("/")
 PLATFORM_TOKEN = os.environ.get("CIRVALT_CORE_PLATFORM_TOKEN", "")
+ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("CIRVALT_CORE_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 PLATFORM_CLAIM_KEY = base64.urlsafe_b64decode(
     os.environ.get("CIRVALT_CORE_PLATFORM_CLAIM_KEY", ""))
 MAX_BODY = 64 * 1024
@@ -217,11 +218,12 @@ def execute_platform_command(cmd):
         if kind == "scale_tare":
             mqtt_bridge.publish("cirvalt/v1/{}/scale/tare/set".format(STATION_ID), "TARE")
             return "complete", {"sent": True}
-        if kind == "mqtt.test":
-            return "complete", {"tested": True}
     except Exception as exc:
         return "failed", {"error": str(exc)[:120]}
     return "failed", {"error": "command_kind_unsupported"}
+
+
+scale_config_cache = [None]  # ultima calibracao relayada (evita republicar a cada ciclo)
 
 
 def platform_sync_snapshot():
@@ -270,10 +272,10 @@ def platform_sync_snapshot():
                     })
         scalecfg = platform_request("/v1/station/scale/config")
         if scalecfg and scalecfg[1].get("configured") and mqtt_bridge:
-            mqtt_bridge.publish(
-                "cirvalt/v1/{}/scale/config".format(STATION_ID),
-                json.dumps({"offset": scalecfg[1].get("offset_counts"), "factor": scalecfg[1].get("factor_counts_per_g")}),
-            )
+            novo = {"offset": scalecfg[1].get("offset_counts"), "factor": scalecfg[1].get("factor_counts_per_g")}
+            if novo != scale_config_cache[0]:
+                mqtt_bridge.publish("cirvalt/v1/{}/scale/config".format(STATION_ID), json.dumps(novo))
+                scale_config_cache[0] = novo
         cmds = platform_request("/v1/station/commands")
         if cmds:
             for cmd in cmds[1].get("commands", []):
@@ -361,7 +363,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(encoded)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        origin = self.headers.get("Origin", "")
+        if origin and origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Headers",
                          "Authorization, Content-Type, Idempotency-Key")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
@@ -370,7 +375,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self):
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
+        origin = self.headers.get("Origin", "")
+        if origin and origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Headers",
                          "Authorization, Content-Type, Idempotency-Key")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
