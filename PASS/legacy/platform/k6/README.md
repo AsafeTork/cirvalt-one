@@ -1,1 +1,0 @@
-../../../PASS/modules/platform/k6/README.md

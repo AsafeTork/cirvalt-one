@@ -1,0 +1,41 @@
+/*
+ * CIRVALT MODULE
+ * ID: CV-CORP-IMPACT-53e194c9-1728-41db-9b10-11321259c3a9
+ * DOMAIN: IMPACT
+ * PURPOSE: site/assets/brand/cirvalt-atomic/tokens.css
+ */
+/* CIRVALT Atomic Identity v1 — source of truth for shared product tokens. */
+/* CIRVALT MODULE: CV-IMPACT-SECTION-ae98c25b-b7da-4a4b-b018-dcff084fdcb3 | Responsabilidade: site/assets/brand/cirvalt-atomic/tokens.css. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. */
+:root {
+  color-scheme: light;
+  --cv-ink: #102746;
+  --cv-ink-raised: #183653;
+  --cv-blue: #2359b5;
+  --cv-gold: #d9b66f;
+  --cv-paper: #f2efe7;
+  --cv-surface: #fbfaf6;
+  --cv-white: #ffffff;
+  --cv-muted: #526779;
+  --cv-border: #d1d0ca;
+  --cv-positive: #28684f;
+  --cv-warning: #8a5a16;
+  --cv-danger: #a53d36;
+  --cv-font-body: "DM Sans", Arial, sans-serif;
+  --cv-font-display: "Newsreader", Georgia, serif;
+  --cv-space-1: 4px;
+  --cv-space-2: 8px;
+  --cv-space-3: 13px;
+  --cv-space-4: 21px;
+  --cv-space-5: 34px;
+  --cv-space-6: 55px;
+  --cv-space-7: 89px;
+  --cv-radius-control: 4px;
+  --cv-radius-panel: 8px;
+  --cv-radius-stage: 16px;
+  --cv-motion-fast: 160ms;
+  --cv-motion-base: 240ms;
+  --cv-motion-slow: 360ms;
+  --cv-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --cv-ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --cv-focus: 3px solid #2359b5;
+}

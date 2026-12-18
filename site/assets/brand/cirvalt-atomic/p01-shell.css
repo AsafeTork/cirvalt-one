@@ -1,0 +1,135 @@
+/*
+ * CIRVALT MODULE
+ * ID: CV-CORP-IMPACT-a38877df-b38d-42b7-a3ef-23e6939f5b67
+ * DOMAIN: IMPACT
+ * PURPOSE: site/assets/brand/cirvalt-atomic/p01-shell.css
+ */
+/* Shell canônico das páginas de participação P01: manter igual entre rotas. */
+/* CIRVALT MODULE: CV-IMPACT-SECTION-46b8f43c-21c4-433d-b82e-9557bdf5f90c | Responsabilidade: site/assets/brand/cirvalt-atomic/p01-shell.css. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. */
+.cv-shell {
+  width: min(86rem, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+  margin-inline: auto;
+}
+
+.cv-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.cv-brand img {
+  display: block;
+  width: 175px;
+  height: auto;
+}
+
+.cv-project-tag {
+  max-width: 205px;
+  color: #8b692f;
+  font: 700 10px/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.cv-header-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--cv-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.cv-header-link:hover {
+  color: var(--cv-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 17px;
+  border-top: 1px solid var(--cv-border);
+  color: var(--cv-muted);
+  font-size: 13px;
+}
+
+.cv-footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.cv-shell :focus-visible {
+  outline: var(--cv-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .cv-header {
+    min-height: 68px;
+  }
+
+  .cv-brand img {
+    width: 136px;
+  }
+
+  .cv-project-tag {
+    max-width: 132px;
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+
+  .cv-header-link {
+    font-size: 13px;
+  }
+
+  .cv-header {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 6px;
+  }
+
+  .cv-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .cv-header-link {
+    min-height: 32px;
+    margin-left: auto;
+  }
+
+  .cv-footer {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  .cv-brand {
+    flex-basis: 100%;
+  }
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:cv-route-out 160ms ease-out both}
+::view-transition-new(root){animation:cv-route-in 220ms cubic-bezier(.22,.61,.36,1) both}
+@keyframes cv-route-out{to{opacity:.78;transform:translateY(-3px)}}
+@keyframes cv-route-in{from{opacity:.78;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:1ms!important}}
