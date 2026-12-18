@@ -1,0 +1,68 @@
+<!--
+CIRVALT MODULE
+ID: CV-CORP-IMPACT-b02a1d3f-0824-4ea3-87c7-67617c78a33f
+DOMAIN: IMPACT
+PURPOSE: P01 project overview
+-->
+<!-- CIRVALT MODULE: CV-IMPACT-SECTION-21c7798c-fbf4-41a3-9fce-fc1956072af9 | Responsabilidade: index. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="Conheça o P01, protótipo de uma estação de descarte assistido, e acesse a participação.">
+  <title>Estação P01 · CIRVALT ONE</title>
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/tokens.css">
+  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--cv-paper); color: var(--cv-ink); font: 16px/1.5 var(--cv-font-body) }
+    main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: center; gap: clamp(34px,5vw,89px); padding-block: clamp(55px,9vw,144px) }
+    h1 { max-width: 12ch; margin: 0; font: 500 clamp(46px,6vw,86px)/1 var(--cv-font-display); letter-spacing: -.045em; text-wrap: balance }
+    .lead { max-width: 43ch; margin: var(--cv-space-4) 0 var(--cv-space-5); color: var(--cv-muted); font-size: clamp(17px,1.4vw,20px) }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 21px }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 650; text-underline-offset: 4px; color: var(--cv-blue) }
+    .actions .primary { padding-inline: 21px; gap: 13px; border-radius: var(--cv-radius-control); background: var(--cv-blue); color: var(--cv-white); text-decoration: none }
+    .primary:hover { background: var(--cv-ink) }
+    .diagram { display: grid; place-items: center; margin: 0; padding: clamp(21px,3.5vw,55px); border-radius: var(--cv-radius-stage); background: var(--cv-ink); color: var(--cv-white) }
+    .modules { width: min(100%,380px); aspect-ratio: 1; position: relative; isolation: isolate; display: grid; grid-template: repeat(3,1fr) / repeat(3,minmax(0,1fr)); place-items: center }
+    .modules::before, .modules::after { content: ""; position: absolute; z-index: -1; inset: 14%; border: 1px solid #ffffff55; border-radius: 50% }
+    .modules::after { inset: 50% 16% auto; height: 1px; border: 0; background: #ffffff40 }
+    .module { grid-area: var(--area); display: grid; gap: 4px; justify-items: center; padding: 4px; background: var(--cv-ink); font-size: clamp(12px,1.1vw,15px); font-weight: 650; letter-spacing: .035em }
+    .module img { width: clamp(25px,3.2vw,48px); height: auto }
+    .one { width: 100%; max-width: 96px; aspect-ratio: 1; align-content: center; border-radius: 50%; background: #f4d98e; color: var(--cv-ink) }
+    .one img { width: 42% }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; padding-block: 34px; gap: var(--cv-space-5) }
+      .diagram { width: min(100%,500px); justify-self: start }
+      .modules { max-width: 300px }
+      .lead { margin-bottom: var(--cv-space-4) }
+    }
+  </style>
+</head>
+<body>
+  <header class="cv-shell cv-header"><a class="cv-brand" href="./" aria-current="page"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a></header>
+  <main class="cv-shell">
+    <section aria-labelledby="project-title">
+      <h1 id="project-title">Uma estação para descarte assistido</h1>
+      <p class="lead">O P01 é um protótipo conceitual em desenvolvimento. A proposta é orientar o descarte de materiais e registrar as coletas de cada participante.</p>
+      <div class="actions">
+        <a class="primary" href="../participar/">Acessar participação <svg width="20" height="20" aria-hidden="true"><use href="../assets/icons/tabler-sprite.svg#ti-chevron-right"></use></svg></a>
+        <a href="../telao/">Telão da estação</a>
+      </div>
+    </section>
+    <figure class="diagram" role="img" aria-label="No projeto, CORE, PASS, NETWORK e IMPACT se conectam pelo CIRVALT ONE.">
+      <div class="modules" aria-hidden="true">
+        <span class="module" style="--area:1/2"><img src="../assets/brand/simbolo-core-branco.svg" alt="">CORE</span>
+        <span class="module" style="--area:2/3"><img src="../assets/brand/simbolo-pass-branco.svg" alt="">PASS</span>
+        <span class="module" style="--area:3/2"><img src="../assets/brand/simbolo-network-branco.svg" alt="">NETWORK</span>
+        <span class="module" style="--area:2/1"><img src="../assets/brand/simbolo-impact-branco.svg" alt="">IMPACT</span>
+        <span class="module one" style="--area:2/2"><img src="../assets/brand/simbolo-one-azul.svg" alt="">ONE</span>
+      </div>
+    </figure>
+  </main>
+  <footer class="cv-shell cv-footer"><a href="../privacidade/">Privacidade</a></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!--
+CIRVALT MODULE
+ID: CV-CORP-IMPACT-31d4f7fd-2341-4da2-be95-16ca76f81f6c
+DOMAIN: IMPACT
+PURPOSE: site/admin/index.html
+-->
+<!-- CIRVALT MODULE: CV-IMPACT-SECTION-0c78f66d-3f76-4213-be3b-9819431a8d04 | Responsabilidade: index. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102746">
+  <meta name="description" content="Painel de operação e diagnóstico CIRVALT ONE P01.">
+  <title>Painel · CIRVALT ONE P01</title>
+  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/tokens.css">
+  <style>@view-transition{navigation:auto}</style><link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js?v=20261216-04" defer></script>
+</head>
+<body>
+  <header class="top"><div class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><div class="header-actions"><span class="local-mark">Painel administrativo</span><button class="logout" id="admin-logout" type="button" hidden>Sair</button></div></div></header>
+  <main class="admin-gate" id="admin-gate" aria-labelledby="login-title">
+    <div class="gate-mark" aria-hidden="true">C</div>
+    <p class="eyebrow">OPERAÇÃO · ACESSO RESTRITO</p>
+    <h1 id="login-title">Acesso administrativo</h1>
+    <p class="gate-copy">Entre com uma conta autorizada para administrar o site.</p>
+    <form id="admin-login" class="login-form">
+      <label for="admin-email">E-mail ou usuário</label><input id="admin-email" name="email" type="text" autocomplete="username" required maxlength="254" disabled>
+      <label for="admin-password">Senha</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="128" disabled>
+      <button class="primary-action" type="submit" id="admin-submit" disabled>Entrar no painel</button>
+      <p class="login-feedback" id="login-feedback" role="status" aria-live="polite">Verificando a plataforma…</p>
+    </form>
+    <button class="setup-call" id="admin-setup-open" type="button" hidden>Primeiro acesso? Criar administrador</button>
+    <form id="admin-setup" class="login-form setup-form" hidden>
+      <div class="setup-heading"><strong>Configurar primeiro acesso</strong><span>Indisponível nesta publicação.</span></div>
+      <label for="setup-name">Nome</label><input id="setup-name" name="display_name" autocomplete="name" required maxlength="50">
+      <label for="setup-email">E-mail</label><input id="setup-email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="setup-password">Senha</label><input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+      <label for="setup-password-confirm">Confirmar senha</label><input id="setup-password-confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+      <label class="privacy-check"><input id="setup-privacy" type="checkbox" required><span>Li o <a href="../privacidade/">aviso de privacidade</a> e aceito o uso destes dados para a conta administrativa.</span></label>
+      <button class="primary-action" type="submit" id="setup-submit">Criar administrador</button>
+      <button class="setup-cancel" id="admin-setup-cancel" type="button">Voltar ao login</button>
+      <p class="login-feedback" id="setup-feedback" role="status" aria-live="polite"></p>
+    </form>
+    <p class="gate-foot">Acesso restrito a contas com permissão administrativa.</p>
+  </main>
+  <div class="frame" id="admin-frame" hidden>
+    <nav class="rail" role="tablist" aria-label="Áreas do painel" aria-orientation="vertical">
+      <p class="rail-title">Operação</p>
+      <button class="rail-tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Visão geral</button>
+      <button class="rail-tab" type="button" role="tab" id="tab-station" aria-controls="panel-station" aria-selected="false" tabindex="-1" data-tab="station"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v12H4zM2 20h20M8 16l-1 4m9-4 1 4M8 8h8m-8 4h5"/></svg>CORE / estação</button>
+    </nav>
+    <p class="service-detail"><a href="/telao/">Abrir telão de códigos</a></p>
+    <main class="content">
+      <section class="view" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-view="overview">
+        <div class="intro"><div><h1>Painel de operação</h1></div><p>Estado da plataforma e dados públicos disponíveis neste ambiente.</p></div>
+        <div class="notice" role="note"><span class="dot"></span><div><strong>Estado confirmado pelo serviço.</strong> A estação é operada no painel local do computador tork.</div></div>
+        <section class="metrics" aria-label="Resumo do sistema">
+          <article class="metric"><p class="metric-label">Plataforma e banco</p><p class="metric-value metric-status"><span class="dot" id="health-dot"></span><span id="health-value">Verificando</span></p><p class="metric-foot" id="health-detail">API P01 · D1</p></article>
+          <article class="metric"><p class="metric-label">Participantes no ranking</p><p class="metric-value" id="ranking-count">—</p><p class="metric-foot">Adesão pública registrada</p></article>
+          <article class="metric"><p class="metric-label">CORE / estação</p><p class="metric-value" id="core-summary" style="font-size:22px">Acesso local</p><p class="metric-foot" id="esp-summary">Sem conexão pelo site</p></article>
+        </section>
+        <div class="section-grid">
+          <section class="panel" aria-labelledby="services-title"><div class="panel-head"><div><h2 id="services-title">Serviços</h2><p>Condição observada agora</p></div><button class="reload" type="button" data-refresh>Atualizar</button></div><div class="panel-body" tabindex="0" aria-label="Lista rolável de serviços">
+            <div class="service-row"><div><p class="service-name">API CIRVALT ONE</p><p class="service-detail">Painel e ranking</p></div><span class="state" id="api-state"><span class="dot"></span>Verificando</span></div>
+            <div class="service-row"><div><p class="service-name">Banco D1</p><p class="service-detail">Conexão validada pela API</p></div><span class="badge" id="db-state">Verificando</span></div>
+            <div class="service-row"><div><p class="service-name">Cadastro de participantes</p><p class="service-detail">Fechado até a liberação do piloto</p></div><span class="badge unavailable">Fechado</span></div>
+            <div class="service-row"><div><p class="service-name">CORE / estação</p><p class="service-detail" id="core-service-detail">Painel separado no tork</p></div><span class="badge unavailable" id="core-service-state">Acesso local</span></div>
+          </div></section>
+          <section class="panel" aria-labelledby="ranking-title"><div class="panel-head"><div><h2 id="ranking-title">Ranking público</h2><p>Somente perfis que aderiram</p></div></div><div class="table-scroll" tabindex="0" aria-label="Tabela rolável do ranking"><table><thead><tr><th>Pos.</th><th>Participante</th><th>Pontos</th></tr></thead><tbody id="ranking-rows"><tr><td colspan="3"><div class="empty"><strong>Carregando ranking</strong><span>Aguardando resposta da plataforma.</span></div></td></tr></tbody></table></div></section>
+        </div>
+        <p class="footnote">Comandos não são disponibilizados neste site.</p>
+      </section>
+
+      <section class="view" id="panel-station" role="tabpanel" aria-labelledby="tab-station" tabindex="0" data-view="station" hidden>
+        <section class="panel" aria-labelledby="public-station-title">
+          <div class="panel-head"><div>
+            <p class="eyebrow">VERSÃO DE REFERÊNCIA</p>
+            <h1 id="public-station-title">Estação CIRVALT</h1>
+            <p>Esta cópia do site não está conectada à estação. Não exibe peso real nem envia comandos.</p>
+          </div></div>
+          <div class="panel-body">
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
