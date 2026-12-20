@@ -1,0 +1,17 @@
+# CIRVALT ONE · P01 — requisitos estruturais
+**Revisão 01 | 20/12/2026 | Requisitos iniciais; dimensionamento condicionado ao orçamento e à integração.**
+
+Objetivo: primeira integração funcional da ideia em ambiente real, também experimental, com avaliação supervisionada; não se trata de equipamento certificado, produto final ou autorização para operação pública.
+
+- **EST-01 R** Gabinete/totem estrutural independente e modular, compatível com interfaces e envelopes do mecanismo. Assegurar acesso seguro à manutenção, montagem, limpeza, ventilação e proteção ambiental.
+- **EST-02 R** Priorizar materiais de aquisição local, perfis e chapas comercializáveis, fabricação simples e custo total atrativo. Dimensionar após arquitetura mecânica e orçamento preliminares; registrar escolha de material, acabamento, fixação, estabilidade e resistência às cargas e esforços reais.
+- **EST-03 R** Reservatório traseiro expansível em altura, cuja configuração inicial será definida conforme capacidade viável dos materiais, orçamento disponível, geometria dos recipientes/sacos, folgas, acesso, estabilidade e capacidade de descarga. Expansão não pode comprometer o percurso, centro de gravidade, fixação, manuseio ou segurança; verificar cada configuração aprovada.
+- **EST-04 R** Determinar volume útil, não apenas volume geométrico, por altura e seção livre descontando estruturas, folgas, mecanismo e recipientes. Comparar alternativas de altura, capacidade por recipiente e custo, considerando densidades de resíduos e massa cheia. Não pressupor preenchimento homogêneo.
+- **EST-05 R** Permitir remoção e substituição de sacos/recipientes com acesso de manutenção e segurança; prever contenção, limpeza, drenagem quando aplicável e proteção de componentes internos. Não incluir estrutura/peso/caixas em zonas de movimento.
+- **EST-06 R** Verificar estabilidade contra tombamento, cargas excêntricas e concentradas, cargas do armazenamento cheio, movimentos dos mecanismos, ancoragem e condições ambientais previstas. Dimensionar juntas, fixadores e estrutura; revisar interferências com mecanismos em todas as configurações e caminhos de manutenção. Segurança estrutural não é opcional mesmo sendo uma frente menos complexa.
+- **EST-07 R** Adaptar tamanho do depósito e custo após levantamento do orçamento total e arquitetura mecânica; não fixar capacidade ou altura arbitrária. Propor configuração inicial e opções de expansão com comparação de custo/capacidade, limites e impactos. Não redimensionar exterior automaticamente sem revisão de ergonomia e integração.
+- **EST-08 R** Documentar CAD e desenhos simples em cm/m, BOM e IDs, montagem, inspeções, manutenção, limites de expansão e testes com evidências reproduzíveis conforme [requisitos mecânicos](REQUISITOS-MECANICOS.md).
+
+**Pendências:** dimensões finais, altura do depósito traseiro, quantidade/capacidade de sacos, orçamento, materiais e processo de corte, condições do local, cargas e ancoragem. Os seis recipientes de 200 L e altura histórica do totem são referências de estudo, não requisitos aprovados para o reprojeto. A escolha do tamanho inicial é uma decisão orçamentária após verificar viabilidade técnica, não uma redução automática de segurança.
+
+**Portão de aprovação:** interfaces mecânicas congeladas para integração; custo e acesso viáveis; cálculo/testes digitais e revisão estrutural independente; ensaios físicos supervisionados antes do uso em ambiente real. Não liberar instalação pública sem avaliação competente.
