@@ -1,5 +1,5 @@
 # CIRVALT ONE · P01 — workflow de engenharia multiagente
-**Rev. 01 | 20/12/2026 | Planejamento da execução; não é GitHub Actions nem orquestrador automático.**
+**Rev. 02 | 20/12/2026 | Planejamento da execução; não é GitHub Actions nem orquestrador automático.**
 
 ## Missão e regras
 Aplicar [requisitos mecânicos](REQUISITOS-MECANICOS.md) e [estruturais](REQUISITOS-ESTRUTURAIS.md). Preservar [projeto histórico](../p01/README.md); não transformar hipótese em decisão, resultado calculado em teste físico ou animação em certificação. O coordenador responde ao usuário e controla gates, orçamento, dependências, interfaces e integração. Cada especialista tem escopo próprio; nenhum se autoaprova. Os agentes são assistentes de pesquisa/engenharia, não profissionais licenciados nem pessoas que receberam diplomas.
@@ -77,3 +77,14 @@ Cada entrega deve conter requisito(s) ID, premissas, fontes, entradas, resultado
 
 ## 6. Critério de conclusão
 Não marcar "concluído" se faltar benchmark, propriedade física, teste, evidência, revisão ou condição de segurança. Registrar falhas e correções; sem autoaprovação. O projeto digital pode ser aceito apenas para as condições simuladas, com incerteza declarada e revisão independente. Sem alegar fabricação, testes físicos ou conformidade antes de realizados/avaliados.
+
+## 7. Protocolo de controle de recursos e retomada (Rev. 02)
+- Executar em ondas de até quatro especialistas simultâneos nesta estratégia inicial; coordenador revisa e integra. O limite efetivo depende do ambiente e da conta. Não presumir acesso a medidor de cota, não inventar tokens consumidos e não prometer concluir todas as fases antes do reset.
+- Definir escopo e entregável pequeno antes de delegar. Onda 1: A01 arquitetura, A05 materiais, A13 segurança/contingência, A14 orçamento/viabilidade. Infraestrutura e auditoria pelo coordenador; outras áreas permanecem pendentes. G1 completo só após qualificação das disciplinas relevantes.
+- Reutilizar trilhas já documentadas e referências lidas mediante registro do que foi efetivamente estudado. Criar índice de pesquisas com URL, escopo, seções, responsável, data e evidência; evitar múltiplas buscas iguais. Ausência de prova prática não é dispensada pelo reaproveitamento de notas.
+- Dar prioridade a perguntas que invalidam arquiteturas (carga, percurso, riscos, fabricação e custo). Separar evidência em fatos com fonte, suposições, estimativas e pendências. Não pesquisar indefinidamente: quando duas tentativas de obtenção de uma informação essencial não resolverem, registrar bloqueio/alternativa e seguir apenas com partes independentes. Escalonar novas buscas se a decisão exigir.
+- Executar scripts e benchmarks reproduzíveis em ferramentas disponíveis, guardar entradas, saídas e versões, evitar repetir execução sem necessidade. Registrar inventário e testes de disponibilidade antes da simulação; presença de executável não prova funcionamento, nem modelo físico validado. Não instalar pacotes grandes sem justificativa e disponibilidade.
+- Usar janela de trabalho limitada por unidade de entrega e checkpoint no fim de cada prova ou bloqueio. Persistir no repositório dossiê, código, resultados, fontes, revisão, estado, IDs, dependências e próxima ação. Ao retomar, ler ESTADO.md, documentos existentes e somente fontes pertinentes. Nunca presumir que agentes de uma sessão passada continuem em execução.
+- Revisão independente: outro agente ou coordenador que não criou a prova verifica método, reproduz execução e registra diferenças. Qualificação parcial e bloqueio são resultados válidos; não aprovar por pressão de cota.
+- Indicar custo de uso apenas qualitativamente/enquanto não houver medidor de cota verificado. Se usuário informar saldo baixo, priorizar checkpoints e interromper após a onda ou ponto seguro; consultar usuário antes de ampliar escopo. Nenhuma ação posterior autônoma ou em segundo plano é prometida sem mecanismo de execução disponível.
+- Checkpoint mínimo: ID de onda, tarefa, status, arquivos/commits, decisão, evidência, bloqueio, custo/tempo observável se disponível, próxima ação. Estado do fluxo: G0 -> Q -> G1...; Q parcial nunca libera G1 completo. A qualificação inclui leitura relevante verificável; se não completar a cobertura planejada, registrar o restante em vez de declarar curso integral.
