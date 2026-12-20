@@ -59,3 +59,6 @@ Próxima ação: aprofundar lacunas relevantes de qualificação (não repetir b
 
 ## Revisão de fechamento
 Em 20/12/2026 o coordenador, A01, A13 e A14 revisaram a decisão. A arquitetura D (cassete X–Z, pesagem e prensa fixas co-localizadas, fila traseira estacionária) é a referência escolhida. Ver [ADR-001](decisoes/ADR-001.md) e [prova de cálculo](testes/ADR-001.py). As opções A/B/C foram rejeitadas para detalhamento nesta revisão. Não confundir escolha com aprovação física/digital. Workflow rev.03 exige resultado decisório e marca bloqueios explicitamente.
+
+## Segunda reabertura — avaliação integrada do responsável
+O responsável identificou lacunas de integração entre fachada, aproveitamento espacial, descarga e orçamento integral. O ADR-001 foi suspenso em 20/12/2026, e requisitos MEC-33–38/EST-09–11 foram acrescentados. Onda 1 será reexecutada com A01 (arquitetura), A06 (estrutura), A04 (compactação/descarga), A14 (orçamento integrado). Este registro mantém a decisão anterior apenas como histórico; não ratifica D.
