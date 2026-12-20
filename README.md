@@ -3,6 +3,9 @@
 Projeto acadêmico de uma estação de descarte e triagem assistida.
 
 - [Requisitos do protótipo](REQUISITOS.md): fluxo previsto, regras e o que não foi validado.
+- **[Reprojeto — requisitos mecânicos](mecanica/reprojeto/REQUISITOS-MECANICOS.md):** nova base de 25 kg, simulação física digital, fabricação e manutenção; não é desenho executivo.
+- [Reprojeto — requisitos estruturais](mecanica/reprojeto/REQUISITOS-ESTRUTURAIS.md): totem e depósito traseiro expansível, capacidade condicionada ao orçamento e à viabilidade.
+- [Workflow multiagente](mecanica/reprojeto/WORKFLOW.md) · [Estado da execução](mecanica/reprojeto/ESTADO.md): qualificação de especialistas, fontes, evidências e gates. O trabalho técnico do novo modelo ainda não foi iniciado.
 - [Site de referência](site/p01/index.html): a interface existente do P01, incluindo portal, perfil, telão, painel e privacidade. Não é uma estação conectada.
 - [Mecânica P01 — visualizador 3D](mecanica/p01/README.md): código-fonte recuperado, visualizador autônomo, montagem e pré-dimensionamento do conjunto de pesagem/liberação.
 - [Transferência de resíduos — estudo pendente](mecanica/p01/TRANSFERENCIA.md): hipóteses, limitações e plano de ensaios antes de modelar a ligação com o reservatório.
