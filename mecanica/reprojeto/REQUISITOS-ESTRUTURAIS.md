@@ -1,5 +1,5 @@
 # CIRVALT ONE · P01 — requisitos estruturais
-**Revisão 01 | 20/12/2026 | Requisitos iniciais; dimensionamento condicionado ao orçamento e à integração.**
+**Revisão 02 | 20/12/2026 | Requisitos iniciais; dimensionamento condicionado ao orçamento e à integração.**
 
 Objetivo: primeira integração funcional da ideia em ambiente real, também experimental, com avaliação supervisionada; não se trata de equipamento certificado, produto final ou autorização para operação pública.
 
@@ -15,3 +15,8 @@ Objetivo: primeira integração funcional da ideia em ambiente real, também exp
 **Pendências:** dimensões finais, altura do depósito traseiro, quantidade/capacidade de sacos, orçamento, materiais e processo de corte, condições do local, cargas e ancoragem. Os seis recipientes de 200 L e altura histórica do totem são referências de estudo, não requisitos aprovados para o reprojeto. A escolha do tamanho inicial é uma decisão orçamentária após verificar viabilidade técnica, não uma redução automática de segurança.
 
 **Portão de aprovação:** interfaces mecânicas congeladas para integração; custo e acesso viáveis; cálculo/testes digitais e revisão estrutural independente; ensaios físicos supervisionados antes do uso em ambiente real. Não liberar instalação pública sem avaliação competente.
+
+## Avaliação do responsável — integração obrigatória
+- **EST-09 R** Fachada fixa: altura da superfície de depósito e abertura definidas em relação ao piso, com aproximação e alcance seguros; não variar posição de recepção para acomodar reservatório. Compatibilizar tela/controles, travamento de entrada e retirada de resíduos; preservar envelope da bandeja. Usar referência de acessibilidade aplicável e validação com gabarito físico, não assumir conformidade.
+- **EST-10 R** Otimizar conjuntamente ocupação em planta e altura, capacidade útil/volume morto, corredores e acesso de manutenção; dimensionar a caixa traseira e transportador juntos. Cada configuração de depósito inicial e expansível deverá ter plano de descarga compatível, curso/alcance, estabilidade, retenção, carga cheia e acesso aos sacos comprovados; não prometer altura ilimitada.
+- **EST-11 R** Orçamento único por subconjunto/peça e interfaces: estrutura do totem, depósito, partes compartilhadas com transporte/prensa, portinhola, guarda, suportes e fabricação. Identificar cada item estrutural que também desempenha função mecânica para evitar duplicação; separar custos comuns, diferenciais, reaproveitamento, eletrônica e serviços. Comparar custo total e volume útil por configuração; registrar a estrutura necessária para reduzir custo do mecanismo, sem impor uma configuração só pelo número de motores.
