@@ -1,6 +1,6 @@
 # Estado do reprojeto — 20/12/2026
 
-**Fase atual: Q — onda 1 executada e revisada; qualificação parcial (A01, A05, A13, A14).**
+**Fase atual: Q / decisão arquitetural preliminar fechada — arquitetura D selecionada.** Onda 1 foi reaberta porque a entrega anterior não continha decisão; fechamento da decisão registrado no [ADR-001](decisoes/ADR-001.md). Qualificação completa e validação digital/física não realizadas.
 Protocolo de controle rev. 02 publicado; quatro dossiês e scripts entregues; quatro benchmarks reproduzidos independentemente no escopo definido. Revisão de segurança encontrou e corrigiu lacuna lógica de isolamento, persistindo limitações. Cursos integrais/qualificação completa, modelo final e ensaios físicos não realizados. Ver [checkpoint da onda 1](ONDA-01.md), [inventário](FERRAMENTAS.md) e [script de auditoria](testes/REVISAO-ONDA1.py).
 
 | Papel | Estado | Próxima evidência |
@@ -24,4 +24,4 @@ Protocolo de controle rev. 02 publicado; quatro dossiês e scripts entregues; qu
 
 Bloqueios: capacidade real da máquina laser, envelope e materiais de resíduos, arquitetura, dados ambientais, critérios de pesagem, vida útil/fluxo, orçamento final, capacidade e altura do depósito. A estrutura e depósito inicial serão definidos mediante orçamento e viabilidade; a expansão é requisito.
 
-G0 não libera modelagem executiva, compra ou fabricação. Próxima ação: qualificar A02/A03/A04 e demais papéis necessários, complementar lacunas documentadas da onda 1, definir envelope, dados reais de resíduos e interfaces, e fechar G1 somente quando houver evidências. Retomar a partir de [ONDA-01.md](ONDA-01.md) sem repetir buscas/provas aprovadas. G1 completo e CAD executivo bloqueados.
+G0 e a decisão de referência não liberam modelagem executiva, compra ou fabricação. Próxima ação: dimensionar exclusivamente D segundo o [ADR-001](decisoes/ADR-001.md), com qualificação de A02/A03/A04 e demais papéis relevantes, decisões fechadas por disciplina e critérios objetivos. Completar lacunas de qualificação documentadas sem repetir provas aprovadas. G1 completo e CAD executivo bloqueados até os critérios. Não desenvolver alternativas descartadas sem nova evidência.
