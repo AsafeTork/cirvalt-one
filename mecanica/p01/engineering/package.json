@@ -1,0 +1,15 @@
+{
+  "name": "cirvalt-one-viewer-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build tools for the standalone CIRVALT ONE viewer",
+  "scripts": {
+    "build": "node build-viewer.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

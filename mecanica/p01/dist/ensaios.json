@@ -1,0 +1,190 @@
+{
+  "payload": 10,
+  "dynamic_factor": 2,
+  "estimated_max_leaf_kg": 7,
+  "tare_limit_kg": 60,
+  "results": [
+    {
+      "name": "Atuador: esforço axial",
+      "value": 1112.236,
+      "unit": "N",
+      "criterion": "≤ 1400 N tração / 2000 N compressão",
+      "ok": true
+    },
+    {
+      "name": "Curso para 78°",
+      "value": 92.676,
+      "unit": "mm",
+      "criterion": "≤ 100 mm",
+      "ok": true
+    },
+    {
+      "name": "Chapa 3 mm: flexão local",
+      "value": 65.4,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa (FS 2)",
+      "ok": true
+    },
+    {
+      "name": "Chapa: flecha local",
+      "value": 0.173,
+      "unit": "mm",
+      "criterion": "≤ 1 mm",
+      "ok": true
+    },
+    {
+      "name": "Nervura 25 × 25 × 2",
+      "value": 11.394,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa",
+      "ok": true
+    },
+    {
+      "name": "Nervura: flecha",
+      "value": 0.018,
+      "unit": "mm",
+      "criterion": "≤ 1 mm",
+      "ok": true
+    },
+    {
+      "name": "Eixo Ø35: tensão equivalente em bloqueio",
+      "value": 83.877,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa (Kt 1,5 estimado)",
+      "ok": true
+    },
+    {
+      "name": "Eixo Ø35: torção de serviço",
+      "value": 0.251,
+      "unit": "°",
+      "criterion": "≤ 1,5°",
+      "ok": true
+    },
+    {
+      "name": "Eixo Ø35: flecha central",
+      "value": 0.122,
+      "unit": "mm",
+      "criterion": "≤ 1 mm",
+      "ok": true
+    },
+    {
+      "name": "Mancal UCFL207: reação radial",
+      "value": 2450.584,
+      "unit": "N",
+      "criterion": "≤ 7700 N (C0r/2)",
+      "ok": true
+    },
+    {
+      "name": "Travessa 60 × 40 × 4: flexão",
+      "value": 45.211,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa",
+      "ok": true
+    },
+    {
+      "name": "Braço 40 × 10: flexão",
+      "value": 67.5,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa",
+      "ok": true
+    },
+    {
+      "name": "Pino Ø12: cisalhamento duplo",
+      "value": 8.842,
+      "unit": "MPa",
+      "criterion": "≤ 67,8 MPa (aço S235 FS 2)",
+      "ok": true
+    },
+    {
+      "name": "Orelhas de articulação 8 mm: pressão média",
+      "value": 10.417,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa",
+      "ok": true
+    },
+    {
+      "name": "Quadro 40 × 30 × 3: flexão",
+      "value": 21.695,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa",
+      "ok": true
+    },
+    {
+      "name": "Quadro: flecha",
+      "value": 0.087,
+      "unit": "mm",
+      "criterion": "≤ 1 mm",
+      "ok": true
+    },
+    {
+      "name": "Célula 50 kg: reação excêntrica",
+      "value": 43.0,
+      "unit": "kg",
+      "criterion": "≤ 50 kg (tara por célula ≤18 kg)",
+      "ok": true
+    },
+    {
+      "name": "Vão de descarga a 78°",
+      "value": 357.271,
+      "unit": "mm",
+      "criterion": "≥ 350 mm",
+      "ok": true
+    },
+    {
+      "name": "Atuador: reserva de curso",
+      "value": 3.415,
+      "unit": "mm",
+      "criterion": "≥ 2 mm, antes das tolerâncias",
+      "ok": true
+    },
+    {
+      "name": "Atuador: reserva com calço ±1 mm",
+      "value": 2.415,
+      "unit": "mm",
+      "criterion": "≥ 2 mm, em geometria nominal",
+      "ok": true
+    },
+    {
+      "name": "Console inferior 64 × 20: flexão ideal",
+      "value": 32.812,
+      "unit": "MPa",
+      "criterion": "≤ 117,5 MPa; soldas/roscas pendentes",
+      "ok": true
+    },
+    {
+      "name": "Rasgo do mancal: ajuste longitudinal teórico",
+      "value": 4.0,
+      "unit": "mm",
+      "criterion": "≥ 3 mm; limitar com calços",
+      "ok": true
+    },
+    {
+      "name": "Rasgo da base do atuador: ajuste teórico",
+      "value": 4.0,
+      "unit": "mm",
+      "criterion": "≥ 3 mm; ajuste adotado ± 3 mm",
+      "ok": true
+    },
+    {
+      "name": "Biela 8 × 8: carga crítica Euler ideal",
+      "value": 7860.592,
+      "unit": "N",
+      "criterion": "≥ 2 × 2000 N",
+      "ok": true
+    },
+    {
+      "name": "Biela: menor derivada de curso",
+      "value": 13.925,
+      "unit": "mm/rad",
+      "criterion": "> 0; sem reversão no curso",
+      "ok": true
+    },
+    {
+      "name": "Altura necessária de giro",
+      "value": 223.948,
+      "unit": "mm",
+      "criterion": "≤ 240 mm",
+      "ok": true
+    }
+  ]
+}

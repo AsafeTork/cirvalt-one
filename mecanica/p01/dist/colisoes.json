@@ -1,0 +1,1134 @@
+{
+  "frames": 324,
+  "samplesMotion": 313,
+  "stepDeg": 0.25,
+  "pairs": 12117996,
+  "parts": 469,
+  "thresholdMm": 2,
+  "reviewed": 57,
+  "unresolved": [],
+  "items": [
+    {
+      "a": "66:29",
+      "b": "66:72",
+      "at": "transição",
+      "gap": -25.79,
+      "example": [
+        [
+          200,
+          0,
+          225
+        ],
+        [
+          200,
+          -30,
+          224
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "64:2",
+      "b": "70:2",
+      "at": 44.25,
+      "gap": -24.75,
+      "example": [
+        [
+          18,
+          0,
+          -225
+        ],
+        [
+          395,
+          28,
+          -254
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "71:27",
+      "b": "72:2",
+      "at": 0,
+      "gap": -24,
+      "example": [
+        [
+          395,
+          0,
+          -315
+        ],
+        [
+          395,
+          0,
+          -315
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "91:96",
+      "b": "99:2",
+      "at": 0,
+      "gap": -23,
+      "example": [
+        [
+          395,
+          295,
+          -260
+        ],
+        [
+          395,
+          295,
+          -260
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "119:2",
+      "b": "122:2",
+      "at": 0,
+      "gap": -23,
+      "example": [
+        [
+          480,
+          295,
+          80
+        ],
+        [
+          477,
+          295,
+          80
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "115:63",
+      "b": "116:2",
+      "at": 0,
+      "gap": -19,
+      "example": [
+        [
+          395,
+          295,
+          0
+        ],
+        [
+          395,
+          295,
+          0
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "64:2",
+      "b": "66:72",
+      "at": "transição",
+      "gap": -17.29,
+      "example": [
+        [
+          18,
+          0,
+          225
+        ],
+        [
+          200,
+          -30,
+          224
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "68:2",
+      "b": "70:2",
+      "at": 0,
+      "gap": -16,
+      "example": [
+        [
+          397,
+          0,
+          -225
+        ],
+        [
+          395,
+          0,
+          -265
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "121:2",
+      "b": "122:2",
+      "at": "transição",
+      "gap": -15,
+      "example": [
+        [
+          424,
+          295,
+          80
+        ],
+        [
+          457,
+          295,
+          80
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "62:2",
+      "b": "66:29",
+      "at": 41,
+      "gap": -12.87,
+      "example": [
+        [
+          0,
+          -81,
+          134
+        ],
+        [
+          200,
+          0,
+          225
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "72:2",
+      "b": "96:2",
+      "at": 0,
+      "gap": -11,
+      "example": [
+        [
+          395,
+          0,
+          -315
+        ],
+        [
+          383,
+          0,
+          -315
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "97:2",
+      "b": "99:2",
+      "at": 0,
+      "gap": -11,
+      "example": [
+        [
+          383,
+          295,
+          -260
+        ],
+        [
+          395,
+          295,
+          -260
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "115:25",
+      "b": "116:2",
+      "at": 0,
+      "gap": -11,
+      "example": [
+        [
+          380,
+          295,
+          0
+        ],
+        [
+          395,
+          295,
+          0
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "70:2",
+      "b": "71:27",
+      "at": 0,
+      "gap": -10,
+      "example": [
+        [
+          395,
+          0,
+          -265
+        ],
+        [
+          395,
+          0,
+          -315
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "95:2",
+      "b": "96:2",
+      "at": 61,
+      "gap": -8,
+      "example": [
+        [
+          407,
+          229,
+          264
+        ],
+        [
+          407,
+          79,
+          269
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "95:2",
+      "b": "97:2",
+      "at": 61,
+      "gap": -8,
+      "example": [
+        [
+          407,
+          229,
+          264
+        ],
+        [
+          407,
+          379,
+          260
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "91:58",
+      "b": "91:96",
+      "at": 0,
+      "gap": -7,
+      "example": [
+        [
+          395,
+          295,
+          -241
+        ],
+        [
+          395,
+          295,
+          -260
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "72:2",
+      "b": "95:2",
+      "at": "transição",
+      "gap": -6.73,
+      "example": [
+        [
+          395,
+          0,
+          315
+        ],
+        [
+          407,
+          147,
+          288
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "95:2",
+      "b": "99:2",
+      "at": "transição",
+      "gap": -6.73,
+      "example": [
+        [
+          407,
+          147,
+          288
+        ],
+        [
+          395,
+          295,
+          260
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "62:2",
+      "b": "64:2",
+      "at": 41,
+      "gap": -4.37,
+      "example": [
+        [
+          0,
+          -81,
+          134
+        ],
+        [
+          18,
+          0,
+          225
+        ]
+      ],
+      "reason": "Falso positivo da caixa circunscrita ao eixo: distância radial mínima chapa 20 mm, nervura 22 mm; raio real 17,5 mm"
+    },
+    {
+      "a": "91:23",
+      "b": "91:58",
+      "at": 0,
+      "gap": -4,
+      "example": [
+        [
+          395,
+          295,
+          -235
+        ],
+        [
+          395,
+          295,
+          -241
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "114:2",
+      "b": "115:63",
+      "at": 77.25,
+      "gap": -3,
+      "example": [
+        [
+          395,
+          315,
+          0
+        ],
+        [
+          395,
+          387,
+          0
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "116:2",
+      "b": "116:71",
+      "at": 0,
+      "gap": -3,
+      "example": [
+        [
+          395,
+          295,
+          0
+        ],
+        [
+          373,
+          295,
+          0
+        ]
+      ],
+      "reason": "Arruela de retenção no mesmo pino móvel; envelope anular e pino coaxiais"
+    },
+    {
+      "a": "63:43",
+      "b": "64:2",
+      "at": 35,
+      "gap": -2.37,
+      "example": [
+        [
+          250,
+          -82,
+          134
+        ],
+        [
+          18,
+          0,
+          225
+        ]
+      ],
+      "reason": "Falso positivo da caixa circunscrita ao eixo: distância radial mínima chapa 20 mm, nervura 22 mm; raio real 17,5 mm"
+    },
+    {
+      "a": "62:2",
+      "b": "66:72",
+      "at": "transição",
+      "gap": -2,
+      "example": [
+        [
+          0,
+          -119,
+          201
+        ],
+        [
+          200,
+          -30,
+          224
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "88:2",
+      "b": "91:23",
+      "at": 0,
+      "gap": -2,
+      "example": [
+        [
+          395,
+          323,
+          0
+        ],
+        [
+          395,
+          295,
+          -235
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "89:26",
+      "b": "91:23",
+      "at": 0,
+      "gap": -2,
+      "example": [
+        [
+          395,
+          267,
+          -128
+        ],
+        [
+          395,
+          295,
+          -235
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "91:23",
+      "at": 0,
+      "gap": -2,
+      "example": [
+        [
+          377,
+          295,
+          -121
+        ],
+        [
+          395,
+          295,
+          -235
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "115:25",
+      "at": 0,
+      "gap": -1,
+      "example": [
+        [
+          377,
+          295,
+          -121
+        ],
+        [
+          380,
+          295,
+          0
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:106",
+      "b": "115:25",
+      "at": 0,
+      "gap": -1,
+      "example": [
+        [
+          377,
+          278,
+          0
+        ],
+        [
+          380,
+          295,
+          0
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "62:2",
+      "b": "63:43",
+      "at": 77.75,
+      "gap": 0,
+      "example": [
+        [
+          0,
+          -119,
+          201
+        ],
+        [
+          250,
+          -122,
+          214
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "88:2",
+      "b": "90:50",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          395,
+          323,
+          0
+        ],
+        [
+          377,
+          295,
+          -121
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "88:2",
+      "b": "90:106",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          395,
+          323,
+          0
+        ],
+        [
+          377,
+          311,
+          0
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "89:26",
+      "b": "90:50",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          395,
+          267,
+          -128
+        ],
+        [
+          377,
+          295,
+          -121
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "90:106",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          377,
+          295,
+          -121
+        ],
+        [
+          377,
+          278,
+          0
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "101:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          413,
+          295,
+          -121
+        ],
+        [
+          427,
+          295,
+          -145
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "121:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          413,
+          295,
+          121
+        ],
+        [
+          424,
+          295,
+          80
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "101:2",
+      "b": "102:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          427,
+          295,
+          -145
+        ],
+        [
+          444,
+          295,
+          -145
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "102:2",
+      "b": "104:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          444,
+          295,
+          -145
+        ],
+        [
+          465,
+          295,
+          -166
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "102:2",
+      "b": "105:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          444,
+          295,
+          -145
+        ],
+        [
+          465,
+          295,
+          -124
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "103:2",
+      "b": "104:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          486,
+          295,
+          -145
+        ],
+        [
+          465,
+          295,
+          -166
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "103:2",
+      "b": "105:2",
+      "at": 0,
+      "gap": 0,
+      "example": [
+        [
+          486,
+          295,
+          -145
+        ],
+        [
+          465,
+          295,
+          -124
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "111:2",
+      "b": "114:2",
+      "at": 76.75,
+      "gap": 0,
+      "example": [
+        [
+          395,
+          144,
+          0
+        ],
+        [
+          395,
+          315,
+          0
+        ]
+      ],
+      "reason": "Encaixe telescópico da haste no corpo do atuador"
+    },
+    {
+      "a": "66:29",
+      "b": "66:156",
+      "at": 46.25,
+      "gap": 0.74,
+      "example": [
+        [
+          200,
+          0,
+          225
+        ],
+        [
+          212,
+          -30,
+          194
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "62:2",
+      "b": "66:156",
+      "at": "transição",
+      "gap": 1,
+      "example": [
+        [
+          0,
+          -119,
+          -201
+        ],
+        [
+          212,
+          -42,
+          -214
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "90:50",
+      "b": "116:2",
+      "at": 0,
+      "gap": 1,
+      "example": [
+        [
+          377,
+          295,
+          -121
+        ],
+        [
+          395,
+          295,
+          0
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "90:50",
+      "b": "116:71",
+      "at": 0,
+      "gap": 1,
+      "example": [
+        [
+          377,
+          295,
+          -121
+        ],
+        [
+          373,
+          295,
+          0
+        ]
+      ],
+      "reason": "Retentor do pino superior: 1 mm de folga axial até a parede da travessa"
+    },
+    {
+      "a": "90:106",
+      "b": "116:2",
+      "at": 0,
+      "gap": 1,
+      "example": [
+        [
+          377,
+          278,
+          0
+        ],
+        [
+          395,
+          295,
+          0
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "90:106",
+      "b": "116:71",
+      "at": 0,
+      "gap": 1,
+      "example": [
+        [
+          377,
+          278,
+          0
+        ],
+        [
+          373,
+          295,
+          0
+        ]
+      ],
+      "reason": "Retentor do pino superior: 1 mm de folga axial até a parede da travessa"
+    },
+    {
+      "a": "34:43",
+      "b": "37:180",
+      "at": 0,
+      "gap": 1.5,
+      "example": [
+        [
+          -312,
+          -50,
+          -126
+        ],
+        [
+          -312,
+          -35,
+          -127
+        ]
+      ],
+      "reason": "Batente de sobrecarga regulável: 1,5 mm de folga nominal ilustrativa até a aba do quadro flutuante"
+    },
+    {
+      "a": "77:2",
+      "b": "102:2",
+      "at": 0,
+      "gap": 1.5,
+      "example": [
+        [
+          465,
+          230,
+          -145
+        ],
+        [
+          444,
+          295,
+          -145
+        ]
+      ],
+      "reason": "Guias deslizantes: folga nominal de 1,5 mm entre faces"
+    },
+    {
+      "a": "77:2",
+      "b": "103:2",
+      "at": 0,
+      "gap": 1.5,
+      "example": [
+        [
+          465,
+          230,
+          -145
+        ],
+        [
+          486,
+          295,
+          -145
+        ]
+      ],
+      "reason": "Guias deslizantes: folga nominal de 1,5 mm entre faces"
+    },
+    {
+      "a": "77:2",
+      "b": "104:2",
+      "at": 0,
+      "gap": 1.5,
+      "example": [
+        [
+          465,
+          230,
+          -145
+        ],
+        [
+          465,
+          295,
+          -166
+        ]
+      ],
+      "reason": "Guias deslizantes: folga nominal de 1,5 mm entre faces"
+    },
+    {
+      "a": "77:2",
+      "b": "105:2",
+      "at": 0,
+      "gap": 1.5,
+      "example": [
+        [
+          465,
+          230,
+          -145
+        ],
+        [
+          465,
+          295,
+          -124
+        ]
+      ],
+      "reason": "Guias deslizantes: folga nominal de 1,5 mm entre faces"
+    },
+    {
+      "a": "70:2",
+      "b": "72:2",
+      "at": 44.75,
+      "gap": 1.51,
+      "example": [
+        [
+          395,
+          28,
+          -253
+        ],
+        [
+          395,
+          63,
+          -289
+        ]
+      ],
+      "reason": "Pino Ø12 em olhal Ø13, furo ou articulação: contato funcional ou envelope conservador; folga radial nominal 0,5 mm"
+    },
+    {
+      "a": "66:72",
+      "b": "66:156",
+      "at": "transição",
+      "gap": 2,
+      "example": [
+        [
+          200,
+          -30,
+          -224
+        ],
+        [
+          212,
+          -42,
+          -214
+        ]
+      ],
+      "reason": "União rígida prevista: cubo, braço, chapa, nervura, fixador ou parte da travessa"
+    },
+    {
+      "a": "120:2",
+      "b": "122:2",
+      "at": "transição",
+      "gap": 2,
+      "example": [
+        [
+          510,
+          295,
+          80
+        ],
+        [
+          470,
+          295,
+          80
+        ]
+      ],
+      "reason": "Folga nominal de 2 mm na extremidade da haste da trava"
+    }
+  ],
+  "model": "OBB com SAT de 15 eixos; cilindros envelopes conservadores; análise nominal em amostras, não simulação de deformação",
+  "clearances": [
+    [
+      "Chapas entre si (fechadas)",
+      4
+    ],
+    [
+      "Chapa e eixo (radial, fora dos cubos)",
+      2.5
+    ],
+    [
+      "Chapa e suporte lateral da célula",
+      4
+    ],
+    [
+      "Guias de deslizamento, por face",
+      1.5
+    ],
+    [
+      "Pino Ø12 em olhal Ø13 (radial)",
+      0.5
+    ],
+    [
+      "Haste da trava retraída e olhal móvel (axial)",
+      25
+    ],
+    [
+      "Batente de sobrecarga à aba flutuante (nominal ilustrativo)",
+      1.5
+    ],
+    [
+      "Retentor do pino superior à travessa",
+      1
+    ],
+    [
+      "Orelha inferior ao corpo da caixa de engrenagens",
+      2.5
+    ]
+  ]
+}
