@@ -2,6 +2,8 @@
 
 O P01 é uma estação acadêmica de descarte e triagem assistida. A proposta é reconhecer o tipo de resíduo, medir sua massa, encaminhá-lo ao compartimento correto e creditar a participação. Este documento descreve **como deveria funcionar**, não certifica que o protótipo realizou o fluxo completo.
 
+> **Atualização de escopo físico (20/12/2026):** o reprojeto segue [requisitos mecânicos](mecanica/reprojeto/REQUISITOS-MECANICOS.md) e [estruturais](mecanica/reprojeto/REQUISITOS-ESTRUTURAIS.md), com meta de 25 kg e arquitetura ainda em estudo. As posições de servo e o fluxo de classificação por câmera abaixo pertencem ao registro histórico do protótipo anterior; não definem automaticamente o novo projeto. O [workflow](mecanica/reprojeto/WORKFLOW.md) especifica a qualificação e as etapas de validação. Sem liberação para fabricação ou uso.
+
 ## Fluxo de uso previsto
 
 1. A pessoa entra em sua conta no portal e vincula sua participação a um código curto exibido no telão. O código é temporário e de uso único. A estação aceita uma sessão por vez e mostra quando está pronta.
