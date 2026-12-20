@@ -1,5 +1,5 @@
 # Onda 1 — revisão independente e checkpoint (20/12/2026)
-**Execução da onda concluída no escopo de provas iniciais; Q parcial, G1 não liberado.** Quatro especialistas pesquisaram fontes e executaram provas. O coordenador (não autor das provas) reproduziu os quatro scripts e aplicou verificações independentes; A01 também revisou a primeira versão do A13. Não há conclusão de curso integral, máquina projetada, validação física ou compra autorizada.
+**Registro histórico das provas iniciais; Q parcial, G1 não liberado.** A etapa foi reaberta pelo responsável por não fechar a arquitetura. O fechamento subsequente selecionou D, registrado no [ADR-001](decisoes/ADR-001.md); os conceitos anteriores abaixo são históricos. Quatro especialistas pesquisaram fontes e executaram provas. O coordenador (não autor das provas) reproduziu os quatro scripts e aplicou verificações independentes; A01 também revisou a primeira versão do A13. Não há conclusão de curso integral, máquina projetada, validação física ou compra autorizada.
 
 ## Evidências
 | Papel | Dossiê | Script | Resultado de revisão |
@@ -56,3 +56,6 @@ Não repetir as mesmas consultas sem justificar atualização ou lacuna; reutili
 [Inventário executado](FERRAMENTAS.md): FreeCAD e ParaView (headless) passaram smoke tests; Python/Node e bibliotecas numéricas disponíveis. CalculiX, Gmsh e PyChrono não confirmados. Validação de solver e integração em ambiente de execução é necessária para FEA/MBD/DEM. Não há acesso verificado à cota de uso semanal; não estimar tokens. Usamos quatro agentes, reutilizamos fontes e encerramos a onda no checkpoint.
 
 Próxima ação: aprofundar lacunas relevantes de qualificação (não repetir benchmarks já aprovados), qualificar A02/A03/A04 e demais disciplinas necessárias ao G1, definir envelope útil/curso/cargas, dados de resíduos e condições de limpeza, confirmar laser e materiais locais, estimar alternativas funcionalmente equivalentes e submeter ao coordenador/usuário. Não iniciar CAD executivo, compra ou fabricação. Sem aprovação estrutural, de segurança ou validação física.
+
+## Revisão de fechamento
+Em 20/12/2026 o coordenador, A01, A13 e A14 revisaram a decisão. A arquitetura D (cassete X–Z, pesagem e prensa fixas co-localizadas, fila traseira estacionária) é a referência escolhida. Ver [ADR-001](decisoes/ADR-001.md) e [prova de cálculo](testes/ADR-001.py). As opções A/B/C foram rejeitadas para detalhamento nesta revisão. Não confundir escolha com aprovação física/digital. Workflow rev.03 exige resultado decisório e marca bloqueios explicitamente.
