@@ -1,6 +1,6 @@
-# Estado do reprojeto — 20/12/2026
+# Estado do reprojeto — 21/12/2026
 
-**Fase atual: Onda 1 reexecutada; arquitetura de referência E selecionada no [ADR-002](decisoes/ADR-002.md), gate de engenharia bloqueado.** A implementação estudada não está aprovada para fabricação: custo e tempo de ciclo insatisfatórios e validação física/digital ainda não realizada.
+**Fase atual: Onda 1 rev.04, planejamento integrado G0 entregue e conferido; Q inicial parcial, quatro provas revisadas e aprovadas no escopo didático. Não liberar G1/G2.** A arquitetura E do ADR-002 permanece histórica, não obrigatória; nenhum conceito foi selecionado nesta rodada. [Checkpoint corrente](onda1-planejamento/README.md).
 Protocolo de controle rev. 02 publicado; quatro dossiês e scripts entregues; quatro benchmarks reproduzidos independentemente no escopo definido. Revisão de segurança encontrou e corrigiu lacuna lógica de isolamento, persistindo limitações. Cursos integrais/qualificação completa, modelo final e ensaios físicos não realizados. Ver [checkpoint da onda 1](ONDA-01.md), [inventário](FERRAMENTAS.md) e [script de auditoria](testes/REVISAO-ONDA1.py).
 
 | Papel | Estado | Próxima evidência |
@@ -24,7 +24,7 @@ Protocolo de controle rev. 02 publicado; quatro dossiês e scripts entregues; qu
 
 Bloqueios: capacidade real da máquina laser, envelope e materiais de resíduos, arquitetura, dados ambientais, critérios de pesagem, vida útil/fluxo, orçamento final, capacidade e altura do depósito. A estrutura e depósito inicial serão definidos mediante orçamento e viabilidade; a expansão é requisito.
 
-G0 e a decisão de referência não liberam modelagem executiva, compra ou fabricação. Próxima ação: otimizar exclusivamente a referência E segundo o [ADR-002](decisoes/ADR-002.md), reduzindo acionamentos e massa móvel, dimensionando funções de retirada, elevação e seleção de destino, e integrando estrutura e orçamento; qualificar A02/A03/A04 e demais papéis relevantes. D foi superada. Completar lacunas de qualificação documentadas sem repetir provas aprovadas. G1 completo e CAD executivo bloqueados até os critérios. Não desenvolver alternativas descartadas sem nova evidência.
+G0 e a decisão de referência não liberam modelagem executiva, compra ou fabricação. Próxima ação: complementar Q dos quatro papéis conforme dossiês e qualificar A02/A03/A04/A06/A11/A12/A15/A16 antes de suas tarefas de Onda 2. G1/G2 e CAD executivo bloqueados até critérios. Não impor topologia histórica; não repetir provas aprovadas sem nova evidência.
 
 Avaliação do responsável acrescentou MEC-33–38 e EST-09–11. ADR-001 superado. A nova onda entregou escolha de layout e bloqueio comprovado da implementação estimada, sem alegar validação inexistente. Preservar evidências anteriores.
 
@@ -32,4 +32,7 @@ Avaliação do responsável acrescentou MEC-33–38 e EST-09–11. ADR-001 super
 Evidências reproduzíveis e harmonização em [onda1-revisao](onda1-revisao/). A01/A06/A04/A14 executaram estudos limitados, não qualificação integral; o dossiê de A04 foi reconstruído a partir da evidência disponível. Estimativa central inicial E: R$ 43.218,38 incluindo estrutura e reserva; ciclo ilustrativo expandido 21,6 s somente transporte/expulsão. Não liberar CAD executivo.
 
 ## 21/12/2026 — nova base aprovada pelo responsável
-Teto global R$3500, referência mecânica R$1000 buscando R$500. Onda 1 retorna ao planejamento e qualificação inicial; arquitetura E não é obrigatória. Planejamento rev.04 registrado; execução especializada e revisão independente desta rodada ainda não realizadas. Não liberar G1/G2 ou fabricação. Próximo passo: Q de A01/A05/A13/A14 com foco em interfaces, materiais/fabricação, segurança e custo comercial comprovável. Preservar histórico.
+Teto global R$3500, referência mecânica R$1000 buscando R$500. Onda 1 retorna ao planejamento e qualificação inicial; arquitetura E não é obrigatória. Planejamento rev.04 executado; quatro especialistas e um agente de auditoria, com revisão e reexecução independente pelo coordenador. Q integral não comprovado. Não liberar G1/G2 ou fabricação. Próximo passo: completar Q individual com lacunas documentadas, sem iniciar concepção até liberação correspondente. Preservar histórico.
+
+### Evidência corrente
+Links: [A01](onda1-planejamento/A01/dossie.md), [A05](onda1-planejamento/A05/A05.md), [A13](onda1-planejamento/A13/A13.md), [A14](onda1-planejamento/A14/A14.md), [plano](onda1-planejamento/coordenacao/PLANO.md). 49 IDs rastreados, 12 protocolos previstos; 17 arquivos de evidência verificados. Benchmark econômico hipotético não é orçamento real. Nenhum CAD ou mecanismo novo.
