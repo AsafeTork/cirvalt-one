@@ -1,0 +1,4 @@
+{"benchmark": "B02", "corners": 16, "min_clearance_cm": -0.3672768000000133, "max_clearance_cm": 0.14000000000000057, "reference_min_cm": -0.3672768, "mutation_hidden": true}
+{"benchmark": "B03", "remaining_thickness_cm": 0.19, "EI_ratio": 0.8573749999999999, "stress_ratio": 1.1080332409972298, "integration_error_percent": [1.000000000000012, 0.06250000000002087, 0.003906250000018652], "mutation_detected": true}
+{"benchmark": "B04", "stress_MPa": [0, 100.0, 200, 200, 0.0], "plastic_strain": [0.0, 0.0, 0.0, 0.001, 0.001], "mutation_detected": true}
+A05: 3/3 didactic numerical checks passed; no physical validation or qualification decision.
