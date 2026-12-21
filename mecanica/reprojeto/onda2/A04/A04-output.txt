@@ -1,0 +1,17 @@
+press_geometry 2601 samples, min clearance 0.005 m; two full-width plates intersect
+dock 1.23 center 0.74 gap to internal floor 0.04 sweep 0.46
+dock 1.78 center 1.29 gap to internal floor 0.04 sweep 0.46
+door envelope outward 0.32 above floor 0.4294 m before tolerance
+press rpm 50 J closing 24.0 power available W 9.42 ideal minimum t closing 2.546
+press rpm 65 J closing 24.0 power available W 12.25 ideal minimum t closing 1.959
+press rpm 80 J closing 24.0 power available W 15.08 ideal minimum t closing 1.592
+12:1 press torque at nominal eff 21.599999999999998 vs need 22.918 Nm; rejected; 16:1 ideal output 28.799999999999997
+16:1 50 rpm closing/return kinematic bound 6.4 s
+16:1 65 rpm closing/return kinematic bound 4.923 s
+ejector nominal output W 60.507 ideal available traction N 236.25 speed 0.1793 m/s sweep + return s 5.132 cap J 92.0
+eject_scenario neutral 79.05 N within provisional cap
+eject_scenario adverse 242.625 N BLOCK: safe fault, not success
+eject_scenario critical 756.2 N BLOCK: safe fault, not success
+pusher interface edge moment 38.0 Nm; support reactions 211.765 -11.765 N; captive guide required
+nominal volume (L) 48.00000000000001 25kg avg minimum bulk density for fitting inside 520.833 kg/m3
+pusher nominal coverage 95.7 %; thin items may bypass

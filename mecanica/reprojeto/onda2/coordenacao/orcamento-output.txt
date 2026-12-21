@@ -1,0 +1,16 @@
+EST 1570.93
+RES 561.70
+MEC 2811.73
+ELE 1572.36
+SEG 1772.79
+FAB 440.00
+LOG 350.00
+RSV 200.00
+base A 5469.51
+base P 3610.00
+base R 200.00
+J total indicativo 9279.51 excesso 5779.51
+XZ proxy 9403.69 mec 2876.01
+XZ proxy motor vertical 790 9703.69
+J reduction necessary percent 62.28
+Mechanical reduction to 1000 / 500 64.43 82.22

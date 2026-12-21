@@ -1,5 +1,11 @@
 # Estado do reprojeto — 21/12/2026
 
+**Checkpoint corrente: planejamento da Onda 1/G0 consolidado; Q parcial; Onda 2 triagem executada, G1/G2 bloqueados.** [Relatório integrado e evidências](onda2/README.md). [ADR-003](decisoes/ADR-003.md) define XZ apenas como referência para otimização, não ratifica arquitetura. Implementação estudada rejeitada: orçamento J indicativo R$9.279,51; sensibilidade XZ R$9.403,69 sem BOM equivalente; ciclo XZ parcial 20,674/23,874s, descarga e segurança não comprovadas. Seis scripts reproduzidos sem divergência; Q integral não demonstrado. A14 interrompido antes do dossiê final. Nenhum CAD, compra, fabricação ou validação física. Não avançar Onda 3. Próxima ação: resolver Q por papel e bloqueios do checkpoint dentro da Onda 2, antes de decisão ratificada.
+
+## Histórico anterior (preservado; não é o estado corrente)
+
+# Estado do reprojeto — 21/12/2026
+
 **Fase atual: Onda 1 rev.04, planejamento integrado G0 entregue e conferido; Q inicial parcial, quatro provas revisadas e aprovadas no escopo didático. Não liberar G1/G2.** A arquitetura E do ADR-002 permanece histórica, não obrigatória; nenhum conceito foi selecionado nesta rodada. [Checkpoint corrente](onda1-planejamento/README.md).
 Protocolo de controle rev. 02 publicado; quatro dossiês e scripts entregues; quatro benchmarks reproduzidos independentemente no escopo definido. Revisão de segurança encontrou e corrigiu lacuna lógica de isolamento, persistindo limitações. Cursos integrais/qualificação completa, modelo final e ensaios físicos não realizados. Ver [checkpoint da onda 1](ONDA-01.md), [inventário](FERRAMENTAS.md) e [script de auditoria](testes/REVISAO-ONDA1.py).
 

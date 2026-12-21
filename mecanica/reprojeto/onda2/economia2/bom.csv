@@ -1,0 +1,48 @@
+id,grupo,funcao,quantidade,unidade,preco_unit,base,fonte,condicao
+EST-001,EST,Perfis primários 30x30x1.5 6m,4,barra,102.87,A,https://www.ouroaco.com.br/t/metalon-30x30-barra-6-metro?order_key=preco_asc,Quantidades A05; preço anunciado padrão
+EST-002,EST,Perfis secundários 20x20x1.2 6m,5,barra,44.69,A,https://unicaco.catalog.kyte.site/1683498759642-gtK1l,Não são guias do transporte
+EST-003,EST,Pele externa galvanizada 0.043cm 1x2m,8,chapa,89.50,A,https://acos.dominik.com.br/product/chapa-galvanizada-0-43mm28-cr-normais-1-00-x-2-00-6-76kg-pc-pt/,Pele não é guarda resistente comprovada; 8 chapas com corte
+EST-004,EST,Ferragens base ancoragem portas,1,lote,120.00,P,,Sem cotação; fundação especial excluída e não confirmada
+EST-005,EST,Acabamento selante e insumos corte reto,1,lote,100.00,P,,Sem mão de obra FAB
+RES-001,RES,Chapa divisória inferior galvanizada 0.08cm 1.2x2m,2,chapa,185.50,A,https://acos.dominik.com.br/product/chapa-galvanizada-0-80mm22-minim-1-20-x-2-00-15-09kg-pc-pt/,Piso e divisória de bins; não duplicar com pele
+RES-002,RES,Sacos 300L lote 100,1,lote,90.70,A,https://www.lojarrlimp.com.br/saco-de-lixo-rr-limp-300l-preto-leve-c-100,Capacidade nominal 30kg por saco; retirada suportada requerida
+RES-003,RES,Aros carrinhos contenção drenagem,1,lote,100.00,P,,Sem cotação; capacidade real a validar
+MEC-001,MEC,Acionamento de tração classe 250W,1,un,790.00,A,https://www.vinitronica.com.br/motor-para-bike-scooters-mini-carros,Preço proxy MY1016Z não qualificado; 300W elétricos em estudo
+MEC-002,MEC,Guias J curvas cativas e suportes 6.9m,1,lote,280.00,P,,Material e curvatura; fabricação separada FAB; não perfil secundário
+MEC-003,MEC,Carro cassete 48L com piso faces e reforço,1,lote,200.00,P,,Não duplica chapa pele nem face prensa; geometria a validar
+MEC-004,MEC,Corrente ASA40-1 para traçao e ejetor,7,m,24.89,A,https://www.loja.solengrenagens.com.br/corrente-de-rolo-asa-40-1,4.2m tração+2.8m ejeção assumidos; não certificação como elemento de elevação
+MEC-005,MEC,Pinhões e idlers mancais e tensionadores para ambas transmissões,1,lote,160.00,P,,Sem cotação; não inclui seguidores do carro
+MEC-006,MEC,Seguidores rolantes e eixos cativos,1,lote,100.00,P,,Sem cotação
+MEC-007,MEC,Retentor independente de energia antiqueda,1,lote,150.00,P,,Sem cotação; condição crítica
+MEC-008,MEC,Motor prensa quatro faces 12V,1,un,51.50,A,https://www.mercadolivre.com.br/motor-mabuchi-vidro-eletrico-modelo-universal-12v-8d/up/MLBU3770110903,Anúncio proxy; 3Nm nominal não validado por fabricante; não selecionar
+MEC-009,MEC,Disco came bielas redução e guias prensa quatro faces,1,lote,220.00,P,,Sem cotação; guias de reação independentes do pesador
+MEC-010,MEC,Painéis prensa quatro faces e subestrutura de reação,1,lote,150.00,P,,Sem cotação; não conta pele EST-003
+MEC-011,MEC,Motor ejetor Imobras 100405124,1,un,266.00,A,https://www.vrmotores.com.br/produtos/motor-imobras-100405124-24vcc-eixo-chaveta-e6wx3/,Preço indicativo A06; torque/uso/duty a verificar
+MEC-012,MEC,Ejetor pusher guias ponte 4cm porta vital trava acionamento,1,lote,190.00,P,,Sem cotação; transmissões MEC-004/005 já incluídas
+MEC-013,MEC,Fixadores exclusivos mecânica proteções de desgaste raspadores,1,lote,80.00,P,,Sem cotação; não fabricar sem lista por peça
+ELE-001,ELE,Monitor HDMI novo 19.5,1,un,241.89,A,https://www.mercadolivre.com.br/monitor-195-led-3green-75hz-hd-gamer-2ms-hdmi-e-vga-vesa-cor-preto-110v220v/p/MLB28983718,Não é smart; alternativa VX190X 202.10 ainda sem link nesta BOM
+ELE-002,ELE,SBC Orange Pi Zero3 1GB,1,un,282.57,A,https://www.mercadolivre.com.br/placa-unica-orange-pi-zero-3-de-1-gb-wi-fi-bluetooth-50/p/MLB2037842687,1GB sujeito teste HMI; não armazenar transações
+ELE-003,ELE,MicroSD sistema 32GB,1,un,33.45,A,https://www.mercadolivre.com.br/cartao-de-memoria-sandisk-sdsqunr-032g-gn3ma-ultra-com-adaptador-sd-32gb/p/MLB14736452,Somente sistema e dados técnicos indispensáveis
+ELE-004,ELE,Cabo micro HDMI,1,un,19.90,A,https://www.makerhero.com/produto/cabo-micro-hdmi-150-metros/,Compatível conector OrangePi
+ELE-005,ELE,Fonte 5V 3A USB-C,1,un,36.29,A,https://www.mercadolivre.com.br/fonte-5v-3a-tipo-c-raspberry-pi-4-interruptor-bivolt/p/MLB2137404640,Anúncio proxy; desempenho real a verificar
+ELE-006,ELE,Microcontrolador ESP32,1,un,38.99,A,https://www.mercadolivre.com.br/placa-esp32-devkitc-wifi-bluetooth-alta-performance/p/MLB2038887439,Controle comum não é segurança
+ELE-007,ELE,4 sensores 50kg meia ponte,4,un,11.90,A,https://www.recicomp.com.br/produtos/celula-de-carga-50kg-sensor-de-peso/,Capacidade combinada não prova carga excêntrica
+ELE-008,ELE,HX711 ADC,1,un,6.20,A,https://www.piscaled.com.br/modulo-celula-de-carga-24-bits-hx711-balanca,Fonte pesquisa Onda1; confirmar novamente
+ELE-009,ELE,Suporte pesador independente batentes e calibração,1,lote,60.00,P,,Sem cotação
+ELE-010,ELE,Fonte potência classe 24V15A,1,un,80.00,A,https://www.mbutilidades.com.br/fonte-chaveada-estabilizada-24v-15a-360w-bivolt,Proxy potencialmente insuficiente; corrente partida a medir
+ELE-011,ELE,Drivers DC classe BTS7960,3,un,59.90,A,https://www.saravati.com.br/modulo-driver-ponte-h-bts7960.html,Preço proxy; classe 43A comercial não garante operação contínua ou segurança
+ELE-012,ELE,Teclado 4x3,1,un,29.90,A,https://www.huinfinito.com.br/modulos/1829-teclado-matricial-4x3-12-teclas.html,Verificar se atende entradas HMI; não é IP externo
+ELE-013,ELE,Leitor QR fixo USB,1,un,305.87,A,https://www.clubebits.com.br/products/products.asp?codigo=39789&id=7,Provisão função QR se exigida; custo não omitido silenciosamente
+ELE-014,ELE,Hub USB conversores 12V e fixação HMI,1,lote,50.00,P,,Sem cotação; não depende de PC doado
+ELE-015,ELE,Sensores posição final/ocupação técnico/processo,1,lote,90.00,P,,Sem cotação; fins de curso comuns não substituem segurança
+ELE-016,ELE,Alimentação auxiliar indicação indisponível,1,lote,70.00,P,,Sem cotação; não alimenta motor
+SEG-001,SEG,Relé de segurança referência WEG CPLS-D301,1,un,579.61,A,https://www.resispar.com.br/automacao-industrial/reles-industriais/seguranca-controle-parada-emergencia-24vcc-weg,Proxy de solução; PLr e arquitetura não aprovados
+SEG-002,SEG,Chaves intertravamento referência WEG CISC-PP21A,2,un,246.59,A,https://elkra.commercesuite.com.br/comando-e-sinalizacao/seguranca/chaves-de-seguranca,Preço sem bloqueio; travamento real possivelmente mais caro
+SEG-003,SEG,Contator(es) desligamento monitorado e comando,1,lote,200.00,P,,Sem cotação; não dimensionado para corrente DC
+SEG-004,SEG,Parada emergência rearme e seccionamento bloqueável,1,lote,120.00,P,,Sem cotação
+SEG-005,SEG,Guardas rígidas extras e bloqueios antiacesso,1,lote,180.00,P,,Sem cotação; em complemento à pele não qualificada EST-003
+SEG-006,SEG,Quadro caixa IP aterramento DR proteção cabos bornes,1,lote,200.00,P,,Sem cotação; dispositivos não especificados
+FAB-001,FAB,Corte dobra solda e montagem insumos/serviços pagos,1,lote,350.00,P,,Sem cotação; não presumir laser IFPA gratuito
+FAB-002,FAB,Gabaritos calibração e insumos ensaios,1,lote,90.00,P,,Sem cotação; não presta salário estudantes
+LOG-001,LOG,Frete consolidado nacional/local para Bragança PA,1,lote,350.00,P,,Hipótese sem CEP/carrinho/transportadora; carga longa pode elevar muito
+RSV-001,RSV,Reserva mínima oficial não consumida,1,lote,200.00,R,,Regra de teto da Onda1

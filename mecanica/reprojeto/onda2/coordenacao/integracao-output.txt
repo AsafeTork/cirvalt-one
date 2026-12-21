@@ -1,0 +1,12 @@
+Nominal discharge stops: (0.74, 1.29) cabinet D 2.37 footprint 1.659
+h=0.20 XZ_transport=10.619 J_transport=7.603 press=4.923 eject=5.132 XZ_partial=20.674 J_partial=17.657
+Payload+tara assumed 40kg; potential energy J 78.48000000000002
+h=0.60 XZ_transport=13.819 J_transport=9.381 press=4.923 eject=5.132 XZ_partial=23.874 J_partial=19.435
+Payload+tara assumed 40kg; potential energy J 235.44
+Vertical gravitational power XZ/J at demonstrated-only assumed speeds: 98.10000000000001 176.58
+J lateral acceleration on 8cm curve at .45m/s: 2.53125
+Two bins 0.4m gross=200.00L proxy useful=138.75L
+Two bins 0.8m gross=400.00L proxy useful=288.75L
+Two bins 1.2m gross=600.00L proxy useful=438.75L
+Partial structure+bins+HMI+reserve R$ 2906.94 remaining R$ 593.06
+All assertions scoped, no physical validation; sample fit, cost and timing incomplete.

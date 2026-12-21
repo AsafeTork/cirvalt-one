@@ -1,0 +1,48 @@
+GEOM 2 bins: minimum D=2.25 m bare envelopes; quoted D=2.10; deficit=0.15 m
+PATH 2 bins h=0.20 centered=True stop=1.78: L=1.911327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=19.91s, other allowance @20s=0.09s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=13.94s, other allowance @20s=6.06s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=11.16s, other allowance @20s=8.84s, centripetal=2.000m/s²
+PATH 2 bins h=0.20 centered=False stop=1.31: L=1.441327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=15.21s, other allowance @20s=4.79s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=10.81s, other allowance @20s=9.19s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=8.81s, other allowance @20s=11.19s, centripetal=2.000m/s²
+PATH 2 bins h=0.60 centered=True stop=1.78: L=2.311327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=23.91s, other allowance @20s=-3.91s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=16.61s, other allowance @20s=3.39s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=13.16s, other allowance @20s=6.84s, centripetal=2.000m/s²
+PATH 2 bins h=0.60 centered=False stop=1.31: L=1.841327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=19.21s, other allowance @20s=0.79s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=13.48s, other allowance @20s=6.52s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=10.81s, other allowance @20s=9.19s, centripetal=2.000m/s²
+GEOM 3 bins: minimum D=2.80 m bare envelopes; quoted D=2.65; deficit=0.15 m
+PATH 3 bins h=0.20 centered=True stop=2.33: L=2.461327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=25.41s, other allowance @20s=-5.41s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=17.61s, other allowance @20s=2.39s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=13.91s, other allowance @20s=6.09s, centripetal=2.000m/s²
+PATH 3 bins h=0.20 centered=False stop=1.86: L=1.991327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=20.71s, other allowance @20s=-0.71s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=14.48s, other allowance @20s=5.52s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=11.56s, other allowance @20s=8.44s, centripetal=2.000m/s²
+PATH 3 bins h=0.60 centered=True stop=2.33: L=2.861327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=29.41s, other allowance @20s=-9.41s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=20.28s, other allowance @20s=-0.28s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=15.91s, other allowance @20s=4.09s, centripetal=2.000m/s²
+PATH 3 bins h=0.60 centered=False stop=1.86: L=2.391327 m, error=0.00000065 nominal min tray-to-bin lip clearance=0.100
+ TIME v=0.20, a=.5: transport=24.71s, other allowance @20s=-4.71s, centripetal=0.500m/s²
+ TIME v=0.30, a=.5: transport=17.14s, other allowance @20s=2.86s, centripetal=1.125m/s²
+ TIME v=0.40, a=.5: transport=13.56s, other allowance @20s=6.44s, centripetal=2.000m/s²
+DISCHARGE transverse centered: [0.22,0.62] is not inside [-.25,.25]; offset bare width=0.94 m > .70
+DISCHARGE longitudinal adjacent: end projection fits by 0.10m; falling trajectory, contact, pusher, sealing not checked
+SECTION/FAULT oracles: 30×30×1.5 mm I=23213.250 mm4, sigma=41.838 MPa, delta=0.506237 mm; 49 of 64 electrical abstract unsafe combinations.
+ENERGY m=25: dU 20/60cm=49.05/147.15J; mech vertical 0.30m/s=73.58W (ignores friction, acceleration, efficiency)
+ENERGY m=33: dU 20/60cm=64.75/194.24J; mech vertical 0.30m/s=97.12W (ignores friction, acceleration, efficiency)
+ENERGY m=40: dU 20/60cm=78.48/235.44J; mech vertical 0.30m/s=117.72W (ignores friction, acceleration, efficiency)
+CONDITIONAL partial subtotal 2943.50 remaining cap 556.50 before guide/drive train, press/pusher, weighing, controls/safety remainder, fabrication, shipping, etc.
+A15 PASS scoped arithmetic; no integrated architecture approval.
+A04 updated stop x=1.29m; optimistic phase sums:
+h=0.2 v=0.3 L=1.421327 travel=10.676 press=4.923 eject=5.132 lower-scenario=20.730 s
+h=0.2 v=0.4 L=1.421327 travel=8.707 press=4.923 eject=5.132 lower-scenario=18.761 s
+h=0.6 v=0.3 L=1.821327 travel=13.342 press=4.923 eject=5.132 lower-scenario=23.397 s
+h=0.6 v=0.4 L=1.821327 travel=10.707 press=4.923 eject=5.132 lower-scenario=20.761 s
+A04 independent force scenario 242.625 756.200 N > 200N provisional cap (blocks, no completion).
