@@ -1,4 +1,5 @@
 # CIRVALT ONE · P01 — checkpoint Onda 2
+**Checkpoint histórico.** [ADR-004](../decisoes/ADR-004.md) e workflow rev.05 substituem a referência de otimização e o escopo de expansão física. Dados e reprovações abaixo permanecem válidos para as hipóteses antigas, não constituem decisão P01 atual.
 **21/12/2026 | Workflow rev.04 | G0 entregue; Q parcial; G1/G2 bloqueados.**
 Esta execução recupera os especialistas e o trabalho interrompido por limite de execução. É triagem técnica de concepção, não execução autorizada de G1/G2 enquanto Q faltar. Não houve CAD, modelo físico integral, ensaio físico, compra ou fabricação. Requisitos mecânicos rev.07 e estruturais rev.03 mantidos.
 
