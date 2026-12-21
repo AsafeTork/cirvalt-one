@@ -1,5 +1,10 @@
 # Estado do reprojeto — 21/12/2026
 
+**Estado corrente: G0 consolidado, Q parcial, Onda 2 aberta; G1/G2 não aprovados.** A avaliação do responsável gerou [ADR-004](decisoes/ADR-004.md), workflow rev.05, MEC rev.08 e EST rev.04. P01 experimental supervisionado, capacidade inicial funcional e retirada/controle manual do enchimento conforme risco; P02 expansão multidirecional documental. Retirada preferência XZ; nenhuma arquitetura selecionada. Teto total R$3500; referência mecânica R$1000 buscando R$500; manter carga, segurança, eficiência e descarga ativa. Próxima ação: resolver Q restante e G1/G2 na mesma onda, usando provas já úteis, sem CAD executivo nem fabricação; não propor referência de estudo como entrega final. A aprovação requer um único conceito que satisfaça os gates conceituais e revisão independente; simulação física digital e ensaios posteriores continuam indispensáveis.
+
+## Histórico anterior
+# Estado do reprojeto — 21/12/2026
+
 **Checkpoint corrente: planejamento da Onda 1/G0 consolidado; Q parcial; Onda 2 triagem executada, G1/G2 bloqueados.** [Relatório integrado e evidências](onda2/README.md). [ADR-003](decisoes/ADR-003.md) define XZ apenas como referência para otimização, não ratifica arquitetura. Implementação estudada rejeitada: orçamento J indicativo R$9.279,51; sensibilidade XZ R$9.403,69 sem BOM equivalente; ciclo XZ parcial 20,674/23,874s, descarga e segurança não comprovadas. Seis scripts reproduzidos sem divergência; Q integral não demonstrado. A14 interrompido antes do dossiê final. Nenhum CAD, compra, fabricação ou validação física. Não avançar Onda 3. Próxima ação: resolver Q por papel e bloqueios do checkpoint dentro da Onda 2, antes de decisão ratificada.
 
 ## Histórico anterior (preservado; não é o estado corrente)
