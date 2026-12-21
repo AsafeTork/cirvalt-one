@@ -1,0 +1,142 @@
+{
+  "row": {
+    "W_D_H_m": [
+      0.8,
+      4.8999999999999995,
+      2.45
+    ],
+    "plan_m2": 3.92,
+    "service_rectangle_m2": 9.76,
+    "side_access_total_m": 0.8,
+    "shell_3d_m3": 9.604000000000001,
+    "runout_room_after_last_center_m": 0.7,
+    "slide_open_from_center_m": 0.64,
+    "X_travel_max_m": 3.8000000000000003,
+    "Y_travel_max_m": 0.0,
+    "pitch_clearance_m": 0.05999999999999994,
+    "rim_to_cassette_gap_each_side_m": 0.03,
+    "chassis_m_before_bracing": 74.8,
+    "chassis_m_with_bracing_15_to_25pct": [
+      86.02,
+      93.5
+    ],
+    "shell_sheet_sides_roof_m2": 31.85,
+    "optional_floor_sheet_m2": 3.92,
+    "configs": {
+      "0.8": {
+        "opening_z_m": 0.9,
+        "cassette_floor_z_m": 1.0,
+        "lift_from_front_m": 0.19999999999999996,
+        "clearance_above_reserved_m": 0.5300000000000002,
+        "nominal_inner_litres": 1200.0000000000002,
+        "fillable_geometry_excluding_headspace_litres": 1155.0,
+        "fill_60_90pct_litres": [
+          693.0,
+          1039.5
+        ],
+        "internal_volume_efficiency_before_fill": 0.12494793835901709,
+        "bin_sheet_m2_if_rigid": 11.100000000000001,
+        "full_mass_sensitivity_kg_for_density_100_300_600kgm3": [
+          120.00000000000001,
+          360.00000000000006,
+          720.0000000000001
+        ]
+      },
+      "1.2": {
+        "opening_z_m": 1.3,
+        "cassette_floor_z_m": 1.4000000000000001,
+        "lift_from_front_m": 0.6000000000000001,
+        "clearance_above_reserved_m": 0.13000000000000034,
+        "nominal_inner_litres": 1799.9999999999998,
+        "fillable_geometry_excluding_headspace_litres": 1755.0,
+        "fill_60_90pct_litres": [
+          1053.0,
+          1579.5
+        ],
+        "internal_volume_efficiency_before_fill": 0.18742190753852558,
+        "bin_sheet_m2_if_rigid": 15.899999999999999,
+        "full_mass_sensitivity_kg_for_density_100_300_600kgm3": [
+          179.99999999999997,
+          540.0,
+          1080.0
+        ]
+      }
+    }
+  },
+  "matrix": {
+    "W_D_H_m": [
+      1.4,
+      3.0999999999999996,
+      2.45
+    ],
+    "plan_m2": 4.339999999999999,
+    "service_rectangle_m2": 12.899999999999999,
+    "side_access_total_m": 1.6,
+    "shell_3d_m3": 10.633,
+    "runout_room_after_last_center_m": 0.7,
+    "slide_open_from_center_m": 0.64,
+    "X_travel_max_m": 2.0,
+    "Y_travel_max_m": 0.30000000000000004,
+    "pitch_clearance_m": 0.05999999999999994,
+    "rim_to_cassette_gap_each_side_m": 0.03,
+    "chassis_m_before_bracing": 56.5,
+    "chassis_m_with_bracing_15_to_25pct": [
+      64.975,
+      70.625
+    ],
+    "shell_sheet_sides_roof_m2": 26.39,
+    "optional_floor_sheet_m2": 4.339999999999999,
+    "configs": {
+      "0.8": {
+        "opening_z_m": 0.9,
+        "cassette_floor_z_m": 1.0,
+        "lift_from_front_m": 0.19999999999999996,
+        "clearance_above_reserved_m": 0.5300000000000002,
+        "nominal_inner_litres": 1200.0000000000002,
+        "fillable_geometry_excluding_headspace_litres": 1155.0,
+        "fill_60_90pct_litres": [
+          693.0,
+          1039.5
+        ],
+        "internal_volume_efficiency_before_fill": 0.11285620238878964,
+        "bin_sheet_m2_if_rigid": 11.100000000000001,
+        "full_mass_sensitivity_kg_for_density_100_300_600kgm3": [
+          120.00000000000001,
+          360.00000000000006,
+          720.0000000000001
+        ]
+      },
+      "1.2": {
+        "opening_z_m": 1.3,
+        "cassette_floor_z_m": 1.4000000000000001,
+        "lift_from_front_m": 0.6000000000000001,
+        "clearance_above_reserved_m": 0.13000000000000034,
+        "nominal_inner_litres": 1799.9999999999998,
+        "fillable_geometry_excluding_headspace_litres": 1755.0,
+        "fill_60_90pct_litres": [
+          1053.0,
+          1579.5
+        ],
+        "internal_volume_efficiency_before_fill": 0.16928430358318441,
+        "bin_sheet_m2_if_rigid": 15.899999999999999,
+        "full_mass_sensitivity_kg_for_density_100_300_600kgm3": [
+          179.99999999999997,
+          540.0,
+          1080.0
+        ]
+      }
+    }
+  },
+  "fixed_reception_m": 0.8,
+  "max_common_discharge_plane_m": 1.4000000000000001,
+  "max_common_z_lift_m": 0.6000000000000001,
+  "equilibrium_benchmark": {
+    "span_m": 1.4,
+    "force_N": 1000.0,
+    "reactions_N": [
+      499.99999999999994,
+      500.00000000000006
+    ],
+    "Mmax_Nm": 349.99999999999994
+  }
+}
