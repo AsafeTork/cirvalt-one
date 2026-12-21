@@ -1,0 +1,17 @@
+{
+  "scope_id": "Q-A14-04-EXTERNAL-1",
+  "description": "Registro independente da BOM de demonstração; não representa funções completas de equipamento real.",
+  "items": {
+    "MEC-PL": {"group":"MEC","quantity":1},
+    "MOV-EX": {"group":"MEC","quantity":8},
+    "FIX-SH": {"group":"MEC","quantity":13},
+    "EST-PL": {"group":"EST","quantity":1},
+    "RES-PL": {"group":"RES","quantity":1},
+    "ELE-PL": {"group":"ELE","quantity":1},
+    "ELE-AD": {"group":"ELE","quantity":3},
+    "SEG-PL": {"group":"SEG","quantity":1},
+    "FAB-PL": {"group":"FAB","quantity":1},
+    "LOG-O1": {"group":"LOG","quantity":1,"order_id":"ORDER-1"},
+    "LOG-O2": {"group":"LOG","quantity":1,"order_id":"ORDER-2"}
+  }
+}
