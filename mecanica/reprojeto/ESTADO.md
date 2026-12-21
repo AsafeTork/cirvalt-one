@@ -30,3 +30,6 @@ Avaliação do responsável acrescentou MEC-33–38 e EST-09–11. ADR-001 super
 
 ## Revisão integrada
 Evidências reproduzíveis e harmonização em [onda1-revisao](onda1-revisao/). A01/A06/A04/A14 executaram estudos limitados, não qualificação integral; o dossiê de A04 foi reconstruído a partir da evidência disponível. Estimativa central inicial E: R$ 43.218,38 incluindo estrutura e reserva; ciclo ilustrativo expandido 21,6 s somente transporte/expulsão. Não liberar CAD executivo.
+
+## 21/12/2026 — nova base aprovada pelo responsável
+Teto global R$3500, referência mecânica R$1000 buscando R$500. Onda 1 retorna ao planejamento e qualificação inicial; arquitetura E não é obrigatória. Planejamento rev.04 registrado; execução especializada e revisão independente desta rodada ainda não realizadas. Não liberar G1/G2 ou fabricação. Próximo passo: Q de A01/A05/A13/A14 com foco em interfaces, materiais/fabricação, segurança e custo comercial comprovável. Preservar histórico.
