@@ -1,0 +1,3 @@
+Release (128, 1, 7)
+Start (256, 1, 8)
+Asynchronous directed trace: assertions passed; server one-time grant and authentic transport are assumptions; post-reboot spent token rejection is server requirement, not proven here.

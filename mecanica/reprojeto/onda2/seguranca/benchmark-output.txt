@@ -1,0 +1,10 @@
+Electrical abstract: 64 combos; dangerous-power combos {2: 9, 3: 18, 4: 15, 5: 6, 6: 1} minimal cut sets [['K1', 'K2'], ['K1', 'L2'], ['K1', 'S2'], ['K2', 'L1'], ['K2', 'S1'], ['L1', 'L2'], ['L1', 'S2'], ['L2', 'S1'], ['S1', 'S2']]
+Common-cause guard actuator bypass or common logic corruption can defeat both paths; unmodeled power bridge also unsafe.
+Mechanical abstract: 16 combos, uncontained 5 minimal cut sets [['B', 'C', 'P'], ['C', 'T']]
+Shared support rupture defeats model independence; physical anti-fall response during powered descent still must be demonstrated.
+Mutation: motor-shaft brake only cannot stop carriage after traction break.
+ForceN,mkg,v_ms,h_m,s_m,Epre_J (367.875, 30.0, 0.0, 0.005, 0.02, 1.4715)
+ForceN,mkg,v_ms,h_m,s_m,Epre_J (5980.95, 45.0, 0.5, 0.05, 0.005, 27.6975)
+Representative (2212.0, 40.0, 0.25, 0.02, 0.005, 9.098)
+Potential energy over 0.2/0.6m, 40kg: 78.48000000000002 235.44 J
+PASS scoped arithmetic and fault tree; force peaks, real catch, timing, PL and wiring remain unknown.

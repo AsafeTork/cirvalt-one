@@ -68,3 +68,6 @@ O [ADR-002](decisoes/ADR-002.md) escolhe E como referência única de layout, su
 
 ## Terceira execução — rev.04 (21/12/2026)
 Exclusivamente planejamento G0/Q, sem arquitetura selecionada. [Checkpoint corrente e arquivos verificados](onda1-planejamento/README.md) substitui conclusões de referência históricas para o novo teto. Teto global R$3500; referência mecânica R$1000 buscando R$500, componentes novos comercialmente disponíveis. G0 entregue e conferido; quatro provas didáticas revisadas, Q parcial, não declarar Onda 1 integralmente concluída nem liberar G1/G2. Nenhuma fabricação ou CAD executivo iniciados.
+
+## Consolidação e transição — 21/12/2026
+G0 consolidado com a revisão 04 e evidências preservadas. A execução subsequente de triagem da Onda 2 foi recuperada após interrupção: [checkpoint](onda2/README.md), [ADR-003](decisoes/ADR-003.md). Q permanece parcial por papel; os benchmarks reexecutados não substituem dossiês completos ou revisão independente. G1/G2 bloqueados; nenhum avanço para CAD ou fabricação.
