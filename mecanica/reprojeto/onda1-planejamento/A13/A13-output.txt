@@ -1,0 +1,9 @@
+trace ['LOCKED', 'READY', 'P1', 'P2', 'P2', 'P2', 'P2', 'LOCKED', 'LOCKED', 'READY', 'P1', 'LOCKED', 'LOCKED', 'READY', 'P1', 'LOCKED', 'SERVICE', 'SERVICE_FAULT', 'SERVICE_FAULT', 'SERVICE', 'LOCKED', 'LOCKED']
+base {"cases": 1802240, "violations": 0, "first": null}
+ignore_guard {"cases": 1573671, "violations": 1, "first": ["P1", "NONE", "None", false, ["unsafe_drive", "detected_fault_or_timeout"]]}
+ignore_zone {"cases": 1798731, "violations": 1, "first": ["P1", "NONE", "None", false, ["unsafe_drive", "detected_fault_or_timeout"]]}
+service_command_only {"cases": 4, "violations": 1, "first": ["LOCKED", "SERVICE", "None", false, ["unsafe_service_access"]]}
+auto_start {"cases": 1801582, "violations": 1, "first": ["LOCKED", "RESET", "None", false, ["restart_without_separate_start"]]}
+generic_done {"cases": 1798955, "violations": 1, "first": ["P1", "NONE", "Event(cycle=1, phase='P1', fresh=True)", false, ["phase_without_fresh_matching_event"]]}
+ignore_timeout {"cases": 1798952, "violations": 1, "first": ["P1", "NONE", "None", true, ["detected_fault_or_timeout"]]}
+LIMIT: fabricated/stuck-safe sensor evidence can authorize access; physical architecture and diagnostic validation required.
