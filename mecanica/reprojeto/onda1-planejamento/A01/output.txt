@@ -1,0 +1,5 @@
+Trace: 49/49 IDs (48 R, 1 M); seven negative mutations detected
+Gate: {'ELIGIBLE_FOR_COMPARISON': 1, 'BLOCKED': 127, 'REJECT': 2059} and 3 invalid cases detected
+Budget: 10/10 boundaries, incomplete inputs and range checks
+Toy Pareto: A dominates B only; A/C incomparable; no selection
+Analytical mechanics: 6/6 ideal equilibrium examples (N)
