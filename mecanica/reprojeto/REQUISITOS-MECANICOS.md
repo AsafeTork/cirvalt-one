@@ -1,5 +1,5 @@
 # CIRVALT ONE · P01 — requisitos mecânicos
-**Revisão 06 | 20/12/2026 | Base de requisitos; não é desenho executivo nem autorização de fabricação/operação.**
+**Revisão 07 | 21/12/2026 | Base de requisitos; não é desenho executivo nem autorização de fabricação/operação.**
 
 Escopo: recepção, pesagem, contenção, transporte/elevação, compactação, descarga e interfaces com o armazenamento. O [modelo histórico](../p01/README.md) permanece intacto (hipótese de 10 kg, cálculos preliminares e trajetória incompleta). Este documento estabelece a nova meta de 25 kg, não declara a geometria anterior adequada. Nenhuma arquitetura ou compra é aprovada por este documento.
 
@@ -7,8 +7,8 @@ Legenda: **R** = requisito; **M** = meta de projeto a verificar; **P** = pendên
 
 ## 1. Engenharia e viabilidade
 - **MEC-01 R** Priorizar qualidade, eficiência, confiabilidade e segurança sobre conveniência de cumprir metas; justificar desvios e alternativas, sem dispensar requisitos de segurança.
-- **MEC-02 R** Reduzir custo total e complexidade; maximizar aproveitamento de componentes caros, eliminar movimentos e mecanismos redundantes sem comprometer função.
-- **MEC-03 R** Comparar arquiteturas alternativas com custo de aquisição, fabricação, logística, energia, manutenção, reposição, vida útil e evidência de desempenho. Não há teto financeiro aprovado; preço atraente, economia quantificada sobre alternativas equivalentes, não uma narrativa de economia sem base.
+- **MEC-02 R** Reduzir custo total e complexidade desnecessária; admitir complexidade funcional se gerar eficiência, confiabilidade e economia; maximizar aproveitamento de componentes caros, eliminar movimentos e mecanismos redundantes sem comprometer função.
+- **MEC-03 R** Comparar arquiteturas alternativas com custo de aquisição, fabricação, logística, energia, manutenção, reposição, vida útil e evidência de desempenho. Teto global aprovado R$ 3.500 (inclui estrutura, mecânica, reservatórios, eletrônica, segurança, fabricação, logística e reserva); R$ 1.000 é referência mecânica, buscar R$ 500 sem impor teto rígido por conta. Economia quantificada sobre alternativas equivalentes, não uma narrativa de economia sem base.
 - **MEC-04 R** Preservar modularidade: desenvolver bandeja, transporte, compactação, descarga e interfaces separadamente, com desenhos de interface, envelopes, cargas, fixações e protocolo de integração prévios; admitir compartilhamento eficaz de componentes.
 
 ## 2. Funções e desempenho
