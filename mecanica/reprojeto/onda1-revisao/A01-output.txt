@@ -1,0 +1,19 @@
+D h=0.80: gabinete=0.80x4.90x2.05m area=3.92m2 area_servico=9.76m2 (2 lados 14.64)
+ alcance X/Y/Z=3.80/0.00/0.20m t_seq=21.00s t_xy_paralelo=21.00s teto_bruto=8.036m3
+ volume geom=1.200 util_condicional=0.866m3 util/area=0.221m3/m2 massa_estoque_hipotetica=[43.3, 129.9, 259.9]kg
+ sweep=48 checks falhas=[] folga_lateral_ejecao=0.030m
+E h=0.80: gabinete=1.40x3.10x2.05m area=4.34m2 area_servico=12.90m2 (2 lados 12.90)
+ alcance X/Y/Z=2.00/0.30/0.20m t_seq=13.50s t_xy_paralelo=12.00s teto_bruto=8.897m3
+ volume geom=1.200 util_condicional=0.866m3 util/area=0.200m3/m2 massa_estoque_hipotetica=[43.3, 129.9, 259.9]kg
+ sweep=48 checks falhas=[] folga_lateral_ejecao=0.030m
+D h=1.20: gabinete=0.80x4.90x2.45m area=3.92m2 area_servico=9.76m2 (2 lados 14.64)
+ alcance X/Y/Z=3.80/0.00/0.60m t_seq=25.00s t_xy_paralelo=25.00s teto_bruto=9.604m3
+ volume geom=1.800 util_condicional=1.316m3 util/area=0.336m3/m2 massa_estoque_hipotetica=[65.8, 197.4, 394.9]kg
+ sweep=48 checks falhas=[] folga_lateral_ejecao=0.030m
+E h=1.20: gabinete=1.40x3.10x2.45m area=4.34m2 area_servico=12.90m2 (2 lados 12.90)
+ alcance X/Y/Z=2.00/0.30/0.60m t_seq=17.50s t_xy_paralelo=16.00s teto_bruto=10.633m3
+ volume geom=1.800 util_condicional=1.316m3 util/area=0.303m3/m2 massa_estoque_hipotetica=[65.8, 197.4, 394.9]kg
+ sweep=48 checks falhas=[] folga_lateral_ejecao=0.030m
+NEGATIVO sem runout 6x1: [(5, 'gate', 'outside')]
+NEGATIVO sem runout 3x2: [(4, 'gate', 'outside'), (5, 'gate', 'outside')]
+GEOMETRIA CONCEITUAL OK; interação materiais, estruturas, acionamento, tolerâncias reais e segurança não verificadas
