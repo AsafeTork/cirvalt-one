@@ -1,5 +1,5 @@
 # CIRVALT ONE · P01 — workflow de engenharia multiagente
-**Rev. 03 | 20/12/2026 | Planejamento da execução; não é GitHub Actions nem orquestrador automático.**
+**Rev. 04 | 21/12/2026 | Planejamento da execução; não é GitHub Actions nem orquestrador automático.**
 
 ## Missão e regras
 Aplicar [requisitos mecânicos](REQUISITOS-MECANICOS.md) e [estruturais](REQUISITOS-ESTRUTURAIS.md). Preservar [projeto histórico](../p01/README.md); não transformar hipótese em decisão, resultado calculado em teste físico ou animação em certificação. O coordenador responde ao usuário e controla gates, orçamento, dependências, interfaces e integração. Cada especialista tem escopo próprio; nenhum se autoaprova. Os agentes são assistentes de pesquisa/engenharia, não profissionais licenciados nem pessoas que receberam diplomas.
@@ -80,7 +80,7 @@ Não marcar "concluído" se faltar benchmark, propriedade física, teste, evidê
 
 ## 7. Protocolo de controle de recursos e retomada (Rev. 02)
 - Executar em ondas de até quatro especialistas simultâneos nesta estratégia inicial; coordenador revisa e integra. O limite efetivo depende do ambiente e da conta. Não presumir acesso a medidor de cota, não inventar tokens consumidos e não prometer concluir todas as fases antes do reset.
-- Definir escopo e entregável pequeno antes de delegar. Onda 1: A01 arquitetura, A05 materiais, A13 segurança/contingência, A14 orçamento/viabilidade. Infraestrutura e auditoria pelo coordenador; outras áreas permanecem pendentes. G1 completo só após qualificação das disciplinas relevantes.
+- Definir escopo e entregável pequeno antes de delegar. Onda 1: A01 planejamento de arquitetura/interfaces, A05 materiais, A13 segurança/contingência, A14 orçamento/viabilidade; exclusivamente planejamento e Q, conforme seção 9. Infraestrutura e auditoria pelo coordenador; outras áreas permanecem pendentes. G1 completo só após qualificação das disciplinas relevantes.
 - Reutilizar trilhas já documentadas e referências lidas mediante registro do que foi efetivamente estudado. Criar índice de pesquisas com URL, escopo, seções, responsável, data e evidência; evitar múltiplas buscas iguais. Ausência de prova prática não é dispensada pelo reaproveitamento de notas.
 - Dar prioridade a perguntas que invalidam arquiteturas (carga, percurso, riscos, fabricação e custo). Separar evidência em fatos com fonte, suposições, estimativas e pendências. Não pesquisar indefinidamente: quando duas tentativas de obtenção de uma informação essencial não resolverem, registrar bloqueio/alternativa e seguir apenas com partes independentes. Escalonar novas buscas se a decisão exigir.
 - Executar scripts e benchmarks reproduzíveis em ferramentas disponíveis, guardar entradas, saídas e versões, evitar repetir execução sem necessidade. Registrar inventário e testes de disponibilidade antes da simulação; presença de executável não prova funcionamento, nem modelo físico validado. Não instalar pacotes grandes sem justificativa e disponibilidade.
