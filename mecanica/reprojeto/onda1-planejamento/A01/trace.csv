@@ -1,0 +1,50 @@
+id;tipo;owner;gate;evidence;interface
+MEC-01;R;A15+A13;G2/G5;hard gates and decision rationale;I00
+MEC-02;R;A01+A14;G2/G5;equivalent cost and parts function allocation;I00/I08
+MEC-03;R;A14;G2/G5;integrated BOM new components and lifecycle cost;I08
+MEC-04;R;A01;G2/G3;functional interfaces and controlled changes;I00/I01-I09
+MEC-05;R;A02+A13;G2/G4;25 kg net + tare and irregular envelope;I01
+MEC-06;R;A02;G3/G4;eccentric calibration and isolated load path;I02
+MEC-07;R;A03+A10;G2/G4;containment mass balance and safe stop;I03
+MEC-08;R;A03+A06;G2/G4;all destinations and confirmed release;I03/I05/I06
+MEC-09;R;A04+A13;G2/G4;four-side compression and independent reaction;I04
+MEC-10;M;A09+A15;G4/G5;phased cycle time including return;I03/I05/I07
+MEC-11;R;A14;G2/G5;verified suppliers specs dates and freight;I08
+MEC-12;R;A11;G2/G6;confirmed workshop limits and supervised process;I08
+MEC-13;R;A11;G3/G6;part drawings cm/m and manufacturing route;I08
+MEC-14;R;A07+A14;G3/G5;stable IDs unified BOM quantities;I08
+MEC-15;R;A07;G3;editable assembly and views;I01-I06
+MEC-16;R;A05+A08+A09+A10;G3/G4;specified material properties and actuator curves;I02-I06
+MEC-17;R;A08+A09+A10;G4;FEA/MBD/contact verification;I02-I06
+MEC-18;R;A07+A09;G4/G5;swept envelope collisions and tolerances;I01-I06
+MEC-19;R;A15;G4/G7;normal adverse critical test matrix;I00
+MEC-20;R;A10+A04;G4/G7;challenge waste trajectory remnant and jams;I04/I05
+MEC-21;R;A15;G4/G5;inputs outputs versions convergence and replay;I00
+MEC-22;R;A15;G4/G6/G7;analytical verification and supervised measurement;I00
+MEC-23;R;A13;G2/G4/G6;risk reduction and guards interlocks review;I07
+MEC-24;R;A13+A16;G4/G6;power and communication fault safe retention;I07
+MEC-25;R;A05+A06;G2/G4;environmental envelope material and protection tests;I06/I09
+MEC-26;R;A16;G3/G5;technical interface server behavior and no persistent user queue;I07
+MEC-27;R;A12;G3/G5;wear classifications and life limits;I09
+MEC-28;R;A12+A14;G2/G5;maintainability lifecycle tradeoffs;I09/I08
+MEC-29;R;A12;G3/G5;lubrication compatibility dosage and economics;I09
+MEC-30;R;A12+A13;G3/G4;safe cleaning access and drainage;I09
+MEC-31;R;A12+A16;G3/G4;condition monitoring metrics calibrated;I07/I09
+MEC-32;R;A15;G5/G6;versioned evidence and build documents review;I00
+MEC-33;R;A01+A06;G2/G5;footprint and volume dead space service model;I00/I06
+MEC-34;R;A02+A06;G2/G6;fixed front height and access mockup;I01
+MEC-35;R;A03+A06;G2/G4;remove elevate select function reach for heights;I03/I06
+MEC-36;R;A04+A10;G2/G4;positive release and remnant detection;I04/I05
+MEC-37;R;A14+A06;G2/G5;unified BOM shared support once;I08
+MEC-38;R;A01+A15;G2;geometry cost and active-release feasibility plan;I00/I01/I03/I05
+EST-01;R;A06;G2/G3;cabinet compatibility and service access;I06/I09
+EST-02;R;A05+A06;G2/G3;local commercial material and load design;I06/I08
+EST-03;R;A06+A03;G2/G4;initial and expanded reach stability;I03/I06
+EST-04;R;A06;G2/G5;usable capacity and full mass scenarios;I06
+EST-05;R;A06+A12;G3/G6;removable bags and safe service route;I06/I09
+EST-06;R;A06+A08;G4/G6;tipping eccentric full mass and mounting;I06
+EST-07;R;A06+A14;G2/G5;height scenario unit cost and capacity;I06/I08
+EST-08;R;A07+A11;G3/G6;CAD drawings IDs and assembly manual;I08
+EST-09;R;A02+A06;G2/G6;fixed facade safe access and reach;I01
+EST-10;R;A06+A03;G2/G4;all height configurations and service clearance;I03/I06
+EST-11;R;A14+A06;G2/G5;shared structure-mechanism costing;I08
