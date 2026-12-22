@@ -1,0 +1,40 @@
+{
+  "cents": {
+    "EST": 61977,
+    "RES": 13848,
+    "SEG": 114941,
+    "ELE": 86583,
+    "FAB": 28000,
+    "LOG": 20000,
+    "RSV": 20000
+  },
+  "seg": {
+    "lock": 73150,
+    "relay": 46871,
+    "contactors": 34446,
+    "disconnect": 11488,
+    "estop": 6765,
+    "protection": 18000,
+    "panel": 10000,
+    "wiring": 5000
+  },
+  "a": 345349,
+  "s": 205720,
+  "b": 436128,
+  "cb": 231132,
+  "cf": 328084,
+  "deltaTetoB": 86128,
+  "marginA": 4651,
+  "totalBeltA": 576481,
+  "totalFloorA": 673433,
+  "totalBeltB": 667260,
+  "totalFloorB": 764212,
+  "section": {
+    "A": 151.4316,
+    "x": 7.515955480890383,
+    "Imin": 3736.3430311229413,
+    "euler": 3762.8803697908706,
+    "deflection500N": 3.0109655099357573
+  },
+  "caution": "Somar cenários incompatíveis é sensibilidade, não orçamento integrado nem mínimo universal; duas caixas 56 L e guardas não qualificadas."
+}

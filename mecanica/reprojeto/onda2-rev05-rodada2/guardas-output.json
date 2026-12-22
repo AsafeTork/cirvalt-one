@@ -1,0 +1,22 @@
+{
+  "states": 128,
+  "single": 14,
+  "oneBad": 1,
+  "twoBad": 0,
+  "multiTwoBad": 13,
+  "geom": [
+    {
+      "marginCm": 1,
+      "doubleOpenSamples": 0
+    },
+    {
+      "marginCm": -0.1,
+      "doubleOpenSamples": 11
+    },
+    {
+      "marginCm": 0,
+      "doubleOpenSamples": 1
+    }
+  ],
+  "warning": "Modelos lógicos e intervalos didáticos, não segurança física, categoria, PL ou dimensionamento. Duas verificações não garantem independência; falhas comuns e tempo não incluídos."
+}

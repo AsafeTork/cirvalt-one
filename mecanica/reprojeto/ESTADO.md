@@ -1,5 +1,10 @@
 # Estado do reprojeto — 22/12/2026
 
+**Corrente: Onda 2 rev.05 rodada 2 reprovada, Q parcial, G1/G2 bloqueados.** [Relatório](onda2-rev05-rodada2/README.md), [matriz dos 50 IDs](onda2-rev05-rodada2/MATRIZ.csv). Três grupos e coordenação investigaram correia reversível, piso retrátil/indexação e proteção comercial/dupla barreira/chave retida. Composição otimista não qualificada pré-MEC R$3453,49, sobra R$46,51; proteção industrial mais rastreável R$4361,28 sem MEC. Mecanismos parciais R$2311,32/3280,84, contraprovas de descarga e tração. Não selecionar arquitetura nem liberar CAD. Perguntas sobre seleção manual experimental e recursos reais IFPA enviadas; manter requisitos até resposta, não presumir disponibilidade ou doação. P02 somente plano. 100% critérios obrigatórios não demonstrados: Onda 2 reprovada, não concluir falsamente. Nova rodada condicionada às evidências explícitas do relatório; não repetir triagem idêntica.
+
+## Histórico
+# Estado do reprojeto — 22/12/2026
+
 **Corrente: G0 consolidado, Q parcial, Onda 2 rev.05 aberta; G1/G2 bloqueados.** [Retomada e evidências](onda2-rev05/README.md). Três grupos de especialistas retomaram estudos direcionados. Câmara fixa com expulsor bidirecional eliminada nesta composição: contraexemplo de folga/descarga, caixa incompatível com envelope e custo indicativo R$5839,44 com telão VGA proxy, incompleto. Subtotal pré-mecânica R$4462,62 já acima do teto. Não selecionar referência, não avançar CAD, compra ou fabricação. Próxima evidência: cotações integradas de estrutura, segurança, HMI e serviços; margem não-mecânica alvo ≤R$2500 (MEC referência R$1000) ou ≤R$3000 (MEC meta R$500); se caminho não demonstrado, solicitar decisão do responsável, não reduzir segurança/carga. Q específico complementar, estudos anteriores preservados. P02 apenas plano conforme ADR-004.
 
 ## Histórico
