@@ -12,6 +12,9 @@
 
 Não são cotações ou mínimos de mercado. A hipótese de fabricação gratuita não aprova o orçamento; não excluir proteções para alcançar números. Sem arquitetura ratificada, não liberar Onda 3. O estado de reprovação abaixo refere-se a resultados de rodada, não encerramento da onda. Nenhuma nova arquitetura, compra ou fabricação.
 
+### Confirmação do responsável — fabricação (22/12/2026)
+IFPA disponibiliza gratuitamente a máquina de corte; não há máquinas de dobra e soldagem disponíveis. Não presumir espessura, dimensões, materiais compatíveis ou capacidade de corte (a confirmar). Priorizar peças planas cortadas e montagem por fixadores/encaixes que sejam estruturalmente demonstrados; orçar dobra/soldagem externa quando indispensável, incluindo insumos e frete. Não descontar integralmente a provisão de fabricação: gabaritos, inspeção, fixadores, montagem, ensaios e serviços não confirmados permanecem. Operador do P01 significa membro treinado da equipe experimental sob supervisão, distinto do usuário que deposita; seleção manual do recipiente ainda NÃO autorizada. Manter seleção automática e proteções vigentes até decisão expressa. Onda 2 aberta; sem aprovação G2.
+
 ## Histórico preservado
 # Estado do reprojeto — 22/12/2026
 
