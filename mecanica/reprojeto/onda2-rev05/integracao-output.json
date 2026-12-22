@@ -1,0 +1,51 @@
+{
+  "moneyCents": {
+    "nonMec": {
+      "EST": 88661,
+      "SEG": 126489,
+      "RES": 19348,
+      "ELE": 133773,
+      "FAB": 44000,
+      "LOG": 35000,
+      "RSV": 20000
+    },
+    "mech": {
+      "motor": 40372,
+      "prensaMotor": 5150,
+      "corrente": 8160,
+      "came": 22000,
+      "faces": 15000,
+      "portaEjetor": 19000,
+      "desgaste": 8000,
+      "cassete": 20000
+    },
+    "s": 467271,
+    "m": 137682,
+    "saving": 21009,
+    "total": 604953,
+    "withVGA": 583944,
+    "nonMecVGA": 446262,
+    "deficitNonMecVGA": 96262,
+    "gapAtTargetMec1000": 196262,
+    "gapIntegratedVGA": 233944
+  },
+  "motion": {
+    "r": 0.015270906544562616,
+    "v": 0.13113157869174816,
+    "F": 458.38797975568986,
+    "P": 60.10913943868471,
+    "duration": 7.97654893722996,
+    "press": 4.923,
+    "partial": 12.899548937229959,
+    "margin": 7.1004510627700395,
+    "etaForCritical": 0.5439496911173204
+  },
+  "geom": {
+    "coverage": 0.9570000000000001,
+    "boxDepthCm": 24,
+    "rigidHeightCm": 30,
+    "nominalVolumeL": 56,
+    "minVolumeL": 48
+  },
+  "scope": "triagem, não equivalência, sem CAD nem validação física; fontes e provisões no relatório"
+}

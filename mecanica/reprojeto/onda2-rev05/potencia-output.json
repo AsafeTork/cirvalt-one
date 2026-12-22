@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "F": 79.05,
+      "Nm": 5.4,
+      "outputW": 42.355,
+      "maxRadiusCm": 4.7818,
+      "maxV": 0.5358,
+      "oneWayMinS": 0.859,
+      "roundTripMinS": 1.717,
+      "forceAtRadius1_6cm": 236.25
+    },
+    {
+      "F": 192.625,
+      "Nm": 5.4,
+      "outputW": 42.355,
+      "maxRadiusCm": 1.9624,
+      "maxV": 0.2199,
+      "oneWayMinS": 2.092,
+      "roundTripMinS": 4.184,
+      "forceAtRadius1_6cm": 236.25
+    },
+    {
+      "F": 356.2,
+      "Nm": 5.4,
+      "outputW": 42.355,
+      "maxRadiusCm": 1.0612,
+      "maxV": 0.1189,
+      "oneWayMinS": 3.869,
+      "roundTripMinS": 7.737,
+      "forceAtRadius1_6cm": 236.25
+    }
+  ],
+  "scenario": {
+    "structure": 886.61,
+    "relay": 305.59,
+    "interlock": 319.3,
+    "otherSecurity": 520,
+    "reserve": 200,
+    "subtotal": 2231.5,
+    "remaining": 1268.5
+  },
+  "limits": "Proxy motor nominal, eficiência hipotética, sem aceleração, perdas adicionais, duty, pressão residual, espaço, paradas, tolerâncias. Não comprova descarga nem proteção. Segurança uma trava é sensibilidade, não seleção."
+}
