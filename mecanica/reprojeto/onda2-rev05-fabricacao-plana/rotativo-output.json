@@ -1,0 +1,15 @@
+{
+  "r": 0.3661966684720111,
+  "T": 89.80973294276072,
+  "avail": 117,
+  "remaining": 27.190267057239282,
+  "omega": 0.47705666221178333,
+  "travel": 8.04878048780488,
+  "withPress": 12.97178048780488,
+  "tension10cm": 387.7742980781474,
+  "tension5cm": 745.8987552778192,
+  "cost": 2321.72,
+  "optimisticTotal": 5535.21,
+  "industrialTotal": 6443,
+  "scope": "Cálculo ideal, sem dinâmica, tara, retenção ou força adesiva medida; custo parcial. Economia máxima hipotética de toda provisão corte/dobra/solda é irrealista."
+}

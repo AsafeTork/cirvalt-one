@@ -1,5 +1,10 @@
 # Estado do reprojeto — 22/12/2026
 
+**Onda 2 aberta; G2 ainda não aprovado.** Decisão confirmada: seleção e descarga automáticas, verificação de enchimento e retirada pela equipe, corte IFPA gratuito, sem dobra/solda, preferência peças planas aparafusadas. Responsável não conhece modelo da máquina, trará depois; não presumir corte de aço. [Triagem fabricação plana](onda2-rev05-fabricacao-plana/README.md): cálculo ideal de travessa dupla reduz flecha mas juntas não validadas; EST+FAB plano indicativo R$1021,61 vs R$899,77; custo só diminui se evitar mais R$121,84 de serviços. Cassete rotativo com forro de expulsão reprovado como implementação: R$2321,72 MEC parcial, torque/descarga/travas não comprovados. Q parcial, nenhuma arquitetura ratificada; não liberar CAD. Nenhuma compra/fabricação. Histórico abaixo.
+
+## Histórico
+# Estado do reprojeto — 22/12/2026
+
 **Onda 2 aberta (G2 não aprovado).** Responsável confirmou seleção e despejo automáticos, acompanhamento de enchimento e retirada pela equipe treinada, corte gratuito IFPA e ausência de dobra/soldagem, preferência por montagem de peças planas aparafusadas. [ADR-004 atualizado](decisoes/ADR-004.md). Não presumir capacidade de corte, recursos ou frete gratuitos; capacidade/modelo solicitado. Recalcular estrutura e custo com essas restrições, sem reduzir carga (25kg), proteção, teto R$3500 ou confirmação de descarga. Critérios continuam 100% antes de aprovar. Histórico abaixo.
 
 ## Histórico
