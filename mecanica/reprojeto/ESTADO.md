@@ -1,5 +1,20 @@
 # Estado do reprojeto — 22/12/2026
 
+**Atual: Onda 2 aberta; não encerrada; G2 não aprovado.** Esclarecimento do responsável: reprovação de um candidato não encerra a execução da onda. Continuar iterativamente no mesmo gate até atender 100% dos critérios aplicáveis. No momento a próxima iteração eficaz depende de duas confirmações externas solicitadas: autorização (ou não) de seleção manual do recipiente pelo operador no P01, mantendo descarga/confirmação automáticas e proteções; acesso real a fabricação institucional sem custo ou contratação paga. Até resposta, preservar seleção automática, teto R$3500, não presumir recurso gratuito. [Rodada anterior e matriz](onda2-rev05-rodada2/README.md).
+
+### Sensibilidade de resolução financeira
+| Cenário | Pré-MEC | Saldo para MEC | Déficit para MEC R$500 |
+|---|---:|---:|---:|
+| Otimista não qualificado, fabricação paga | 3453,49 | 46,51 | 453,49 |
+| Proteções industriais mais rastreáveis, fabricação paga | 4361,28 | -861,28 | 1361,28 |
+| Otimista se fabricação gratuita confirmada | 3173,49 | 326,51 | 173,49 |
+| Proteções industriais se fabricação gratuita confirmada | 4081,28 | -581,28 | 1081,28 |
+
+Não são cotações ou mínimos de mercado. A hipótese de fabricação gratuita não aprova o orçamento; não excluir proteções para alcançar números. Sem arquitetura ratificada, não liberar Onda 3. O estado de reprovação abaixo refere-se a resultados de rodada, não encerramento da onda. Nenhuma nova arquitetura, compra ou fabricação.
+
+## Histórico preservado
+# Estado do reprojeto — 22/12/2026
+
 **Corrente: Onda 2 rev.05 rodada 2 reprovada, Q parcial, G1/G2 bloqueados.** [Relatório](onda2-rev05-rodada2/README.md), [matriz dos 50 IDs](onda2-rev05-rodada2/MATRIZ.csv). Três grupos e coordenação investigaram correia reversível, piso retrátil/indexação e proteção comercial/dupla barreira/chave retida. Composição otimista não qualificada pré-MEC R$3453,49, sobra R$46,51; proteção industrial mais rastreável R$4361,28 sem MEC. Mecanismos parciais R$2311,32/3280,84, contraprovas de descarga e tração. Não selecionar arquitetura nem liberar CAD. Perguntas sobre seleção manual experimental e recursos reais IFPA enviadas; manter requisitos até resposta, não presumir disponibilidade ou doação. P02 somente plano. 100% critérios obrigatórios não demonstrados: Onda 2 reprovada, não concluir falsamente. Nova rodada condicionada às evidências explícitas do relatório; não repetir triagem idêntica.
 
 ## Histórico
