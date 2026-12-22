@@ -1,0 +1,16 @@
+{
+  "simple": {
+    "A": 151.4316,
+    "centroid": 7.515955480890383,
+    "Imin": 3736.3430311229413,
+    "deflectionMm": 3.0109655099357573
+  },
+  "pairedIdeal": {
+    "Ixx": 18108.317417242943,
+    "Iyy": 35216.934439360004,
+    "Imin": 18108.317417242943,
+    "deflectionMm": 0.6212614756403388,
+    "stressMPa": 74.07111925573035
+  },
+  "note": "Seção dupla em T ideal, conexão perfeita, carga central, sem torção, folgas, flambagem local, furos, juntas ou carga real. Não aprovado nem elimina ensaio."
+}
