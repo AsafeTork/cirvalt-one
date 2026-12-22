@@ -1,5 +1,10 @@
 # Estado do reprojeto — 22/12/2026
 
+**Onda 2 aberta (G2 não aprovado).** Responsável confirmou seleção e despejo automáticos, acompanhamento de enchimento e retirada pela equipe treinada, corte gratuito IFPA e ausência de dobra/soldagem, preferência por montagem de peças planas aparafusadas. [ADR-004 atualizado](decisoes/ADR-004.md). Não presumir capacidade de corte, recursos ou frete gratuitos; capacidade/modelo solicitado. Recalcular estrutura e custo com essas restrições, sem reduzir carga (25kg), proteção, teto R$3500 ou confirmação de descarga. Critérios continuam 100% antes de aprovar. Histórico abaixo.
+
+## Histórico
+# Estado do reprojeto — 22/12/2026
+
 **Atual: Onda 2 aberta; não encerrada; G2 não aprovado.** Esclarecimento do responsável: reprovação de um candidato não encerra a execução da onda. Continuar iterativamente no mesmo gate até atender 100% dos critérios aplicáveis. No momento a próxima iteração eficaz depende de duas confirmações externas solicitadas: autorização (ou não) de seleção manual do recipiente pelo operador no P01, mantendo descarga/confirmação automáticas e proteções; acesso real a fabricação institucional sem custo ou contratação paga. Até resposta, preservar seleção automática, teto R$3500, não presumir recurso gratuito. [Rodada anterior e matriz](onda2-rev05-rodada2/README.md).
 
 ### Sensibilidade de resolução financeira
