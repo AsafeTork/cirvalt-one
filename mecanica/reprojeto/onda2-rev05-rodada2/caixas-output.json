@@ -1,0 +1,83 @@
+{
+  "block": [
+    40,
+    40,
+    30
+  ],
+  "result": [
+    {
+      "id": "56L-outer",
+      "size": [
+        60,
+        40,
+        24
+      ],
+      "kind": "external",
+      "price": 46.74,
+      "fit": false,
+      "minMargAlongOrdered": [
+        20,
+        0,
+        -6
+      ]
+    },
+    {
+      "id": "CN6435",
+      "size": [
+        56.5,
+        36.5,
+        33.75
+      ],
+      "kind": "internal",
+      "price": null,
+      "fit": false,
+      "minMargAlongOrdered": [
+        16.5,
+        -3.5,
+        3.75
+      ]
+    },
+    {
+      "id": "CN90F",
+      "size": [
+        64,
+        42,
+        36.3
+      ],
+      "kind": "internal",
+      "price": 259.2,
+      "fit": true,
+      "minMargAlongOrdered": [
+        24,
+        2,
+        6.3
+      ]
+    },
+    {
+      "id": "supported-bag-frame",
+      "size": [
+        45,
+        45,
+        40
+      ],
+      "kind": "concept",
+      "price": null,
+      "fit": true,
+      "minMargAlongOrdered": [
+        5,
+        5,
+        10
+      ]
+    }
+  ],
+  "bag": {
+    "flatWidthCm": 95,
+    "circumferenceNominalCm": 190,
+    "squarePerimeterCm": 180,
+    "slackNominalCm": 10,
+    "grossFrameLiters": 81,
+    "impactEnergy25kgDrop20cm": 49.050000000000004,
+    "load25kgN": 245.25
+  },
+  "limit": "Só encaixe ortogonal nominal; não garante fundo afunilado, tolerâncias, abertura, saco folgado, inserção com resíduos nem resistência. CN90F tem preço, não ficha de carga. Saco requer suporte integral, retirada sem levantamento e ensaio."
+}

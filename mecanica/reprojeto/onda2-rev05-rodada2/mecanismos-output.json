@@ -1,0 +1,33 @@
+{
+  "index": {
+    "mass": 76,
+    "accel": 0.2,
+    "f": [
+      30.111200000000004,
+      74.8448
+    ],
+    "v": 0.10890854532444616,
+    "t": 5.824201896497605,
+    "availableF": 131.24999999999997
+  },
+  "floor": {
+    "v": 0.13113157869174816,
+    "roundtrip": 7.82403037381806,
+    "withIndexAndPress": 18.57123227031566,
+    "withParallelIndexPress": 13.648232270315663
+  },
+  "belt": {
+    "length": 1.83,
+    "diameter": 0.1,
+    "centres": 0.7579203673205104,
+    "speed": 0.18675022996339327,
+    "force": 226.8,
+    "time": 4.370485225846521,
+    "critical": 269.72,
+    "tractionRatio": 1.369107770624847,
+    "T1": 741.8471674585135,
+    "T2": 541.8471674585135,
+    "radial": 1283.694334917027
+  },
+  "massLimit": "25kg/bin assumed for index; no validation of floor adhesion, guias, loaded bin impact, motor duty or simultaneous safe movements."
+}

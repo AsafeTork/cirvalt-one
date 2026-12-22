@@ -1,0 +1,71 @@
+{
+  "eIn": 0.05,
+  "eResidual": 0.05,
+  "eBin": 0.1,
+  "output": [
+    {
+      "id": "nominal",
+      "mIn": 25,
+      "res": 0,
+      "dest": 25,
+      "other": 0,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "wrong_destination",
+      "mIn": 25,
+      "res": 0,
+      "dest": 0,
+      "other": 25,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "id": "lost_between",
+      "mIn": 25,
+      "res": 0,
+      "dest": 0,
+      "other": 0,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "id": "adhered",
+      "mIn": 25,
+      "res": 1,
+      "dest": 24,
+      "other": 0,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "id": "mixed_bins",
+      "mIn": 25,
+      "res": 0,
+      "dest": 24,
+      "other": 1,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "id": "tiny_item_below_uncertainty",
+      "mIn": 0.007,
+      "res": 0,
+      "dest": 0.007,
+      "other": 0,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "id": "small_remnant_below_uncertainty",
+      "mIn": 25,
+      "res": 0.02,
+      "dest": 24.98,
+      "other": 0,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "conclusion": "Massa balanceada detecta contraprovas macroscópicas, mas pode aceitar resíduo pequeno abaixo da incerteza; não garante ausência de filme/fio ou destino físico. Usar inspeção/rota contida independente e calibrar, não creditar item abaixo da resolução sem procedimento validado."
+}
